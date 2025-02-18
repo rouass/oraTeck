@@ -11,8 +11,8 @@ class Report extends Model
     protected $fillable = [ 'content', 'diagnostic', 'period', 'consultation_date'];
     protected $casts = [
         'consultation_date' => 'timestamp',
-        'created_at' => 'integer',
-        'updated_at' => 'integer',
+        'created_at' => 'bigInteger',
+        'updated_at' => 'bigInteger',
     ];
     public function document() {
         return $this->belongsTo(Document::class);

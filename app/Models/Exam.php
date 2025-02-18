@@ -14,8 +14,8 @@ class Exam extends Model
         return $this->belongsTo(Document::class);
     }
     protected $casts = [
-        'date_examen' => 'integer',
-        'created_at' => 'integer',
-        'updated_at' => 'integer',
+        'date_examen' => 'bigInteger',
+        'created_at' => 'bigInteger',
+        'updated_at' => 'bigInteger',
     ];
 }

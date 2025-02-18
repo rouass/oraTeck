@@ -22,8 +22,8 @@ class User extends Authenticatable
         'date_of_birth' => 'timestamp',
         'email_verified_at' => 'timestamp',
         'password' => 'hashed',
-        'created_at' => 'integer',
-        'updated_at' => 'integer',
+        'created_at' => 'bigInteger',
+        'updated_at' => 'bigInteger',
     ];
     protected $hidden = [
         'password',

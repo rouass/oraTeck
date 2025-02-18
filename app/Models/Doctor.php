@@ -33,7 +33,7 @@ class Doctor extends Model
     //     return $this->belongsToMany(Document::class, 'document_doctor', 'doctor_id', 'document_id');
     // }
     protected $casts = [
-        'created_at' => 'integer',
-        'updated_at' => 'integer',
+        'created_at' => 'bigInteger',
+        'updated_at' => 'bigInteger',
     ];
 }

@@ -26,8 +26,8 @@ class Appointment extends Model
         return $this->belongsTo(Department::class);
     }
     protected $casts = [
-        'date' => 'timestamp',
-        'hour' => 'timestamp',
+        'date' => 'bigInteger',
+        'hour' => 'bigInteger',
     ];
 
 }

@@ -16,7 +16,7 @@ class Assistant extends Model
         return $this->belongsTo(User::class);
     }
     protected $casts = [
-        'created_at' => 'integer',
-        'updated_at' => 'integer',
+        'created_at' => 'bigInteger',
+        'updated_at' => 'bigInteger',
     ];
 }

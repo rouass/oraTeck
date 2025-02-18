@@ -39,7 +39,7 @@ class Document extends Model
         return $this->hasOne(Exam::class);
     }
     protected $casts = [
-        'created_at' => 'integer',
-        'updated_at' => 'integer',
+        'created_at' => 'bigInteger',
+        'updated_at' => 'bigInteger',
     ];
 }

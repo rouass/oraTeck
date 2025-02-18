@@ -28,7 +28,7 @@ class Patient extends Model
         return $this->hasOne(MedicalRecord::class, 'patient_id');
     }
     protected $casts = [
-        'created_at' => 'integer',
-        'updated_at' => 'integer',
+        'created_at' => 'bigInteger',
+        'updated_at' => 'bigInteger',
     ];
 }

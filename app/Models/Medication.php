@@ -16,7 +16,7 @@ class Medication extends Model
         return $this->belongsToMany(Prescription::class)->withPivot('dosage', 'frequency', 'duration');
     }
     protected $casts = [
-        'created_at' => 'integer',
-        'updated_at' => 'integer',
+        'created_at' => 'bigInteger',
+        'updated_at' => 'bigInteger',
     ];
 }
