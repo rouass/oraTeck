@@ -16,7 +16,7 @@ return new class extends Migration
         //     $table->bigInteger('updated_at')->change();
         // });
         Schema::table('appointments', function (Blueprint $table) {
-            $table->bigInteger('created_at')->change();
+            $table->bigInteger('date')->change();
             $table->bigInteger('updated_at')->change();
             $table->timestamp('date')->change();
             $table->timestamp('hour')->change();

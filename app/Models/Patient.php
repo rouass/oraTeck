@@ -31,4 +31,6 @@ class Patient extends Model
         'created_at' => 'bigInteger',
         'updated_at' => 'bigInteger',
     ];
+    public $timestamps = false;
+
 }

@@ -20,4 +20,6 @@ class Allergy extends Model
         'created_at' => 'bigInteger',
         'updated_at' => 'bigInteger',
     ];
+    public $timestamps = false;
+
 }
