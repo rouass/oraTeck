@@ -15,22 +15,24 @@ class Patient extends Model
     {
         return $this->belongsTo(User::class);
     }
+
     public function appointments()
     {
         return $this->hasMany(Appointment::class);
     }
+
     public function prescriptions()
     {
         return $this->hasMany(Prescription::class);
     }
+
     public function medicalRecord()
     {
         return $this->hasOne(MedicalRecord::class, 'patient_id');
     }
-    protected $casts = [
-        'created_at' => 'bigInteger',
-        'updated_at' => 'bigInteger',
-    ];
-    public $timestamps = false;
 
+    protected $casts = [
+        'created_at' => 'unsignedBigInteger',
+        'updated_at' => 'unsignedBigInteger',
+    ];
 }

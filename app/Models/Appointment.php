@@ -9,7 +9,7 @@ class Appointment extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['date', 'hour', 'status', 'doctor_id', 'patient_id', 'department_id'];
+    protected $fillable = ['date_hour', 'status', 'doctor_id', 'patient_id', 'department_id'];
 
     public function doctor()
     {
@@ -25,10 +25,9 @@ class Appointment extends Model
     {
         return $this->belongsTo(Department::class);
     }
-    // protected $casts = [
-    //     'date' => 'bigInteger',
-    //     'hour' => 'bigInteger',
-    // ];
-    public $timestamps = false;
+
+    protected $casts = [
+        'date_hour' => 'unsignedBigInteger',
+    ];
 
 }
