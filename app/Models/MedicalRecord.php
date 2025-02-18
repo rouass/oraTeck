@@ -20,8 +20,10 @@ class MedicalRecord extends Model
     {
         return $this->hasMany(Document::class);
     }
+
     protected $casts = [
-        'created_at' => 'bigInteger',
-        'updated_at' => 'bigInteger',
+        'created_at' => 'unsignedBigInteger',
+        'updated_at' => 'unsignedBigInteger',
     ];
+
 }

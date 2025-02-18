@@ -6,26 +6,21 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
-    public function up(): void
+    public function up()
     {
         Schema::create('reports', function (Blueprint $table) {
             $table->id();
+            $table->text('content');
+            $table->string('diagnostic');
+            $table->string('period');
+            $table->timestamp('consultation_date');
+            $table->unsignedBigInteger('created_at')->nullable();
+            $table->unsignedBigInteger('updated_at')->nullable();
             $table->foreignId('document_id')->constrained()->onDelete('cascade');
-            $table->text('content')->nullable();
-            $table->string('diagnostic')->nullable();
-            $table->string('period')->nullable();
-            $table->date('consultation_date')->nullable();
-            $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
+    public function down()
     {
         Schema::dropIfExists('reports');
     }

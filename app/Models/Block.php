@@ -20,8 +20,9 @@ class Block extends Model
     {
         return $this->hasMany(Department::class);
     }
+
     protected $casts = [
-        'created_at' => 'bigInteger',
-        'updated_at' => 'bigInteger',
+        'created_at' => 'unsignedBigInteger',
+        'updated_at' => 'unsignedBigInteger',
     ];
 }
