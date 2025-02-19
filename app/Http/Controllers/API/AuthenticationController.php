@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\API;
 
+use Illuminate\Support\Facades\Http;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -89,4 +90,25 @@ class AuthenticationController extends Controller
             ], 500);
         }
     }
+    public function logout(Request $request)
+    {
+        $user = Auth::guard('api')->user();
+
+        if ($user) {
+            $user->tokens->each(function ($token) {
+                $token->delete();
+            });
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Logged out successfully.',
+            ], 204);
+        }
+
+        return response()->json([
+            'success' => false,
+            'message' => 'No user authenticated.',
+        ], 400);
+    }
+
 }
