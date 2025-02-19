@@ -17,7 +17,7 @@ class AuthenticationController extends Controller
             'password' => 'required|string',
         ]);
 
-        if (Auth::attempt(['email' => $validated['email'], 'password' => $validated['password']])) {
+        if (Auth::attempt($validated)) {
             $user = Auth::user();
 
             $response = Http::post(env('APP_URL') . '/oauth/token', [
