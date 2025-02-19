@@ -10,10 +10,11 @@ use Laravel\Passport\HasApiTokens;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable, HasApiTokens;
+    use HasFactory, Notifiable;
 
     protected $fillable = [
-        'first_name','last_name','email','password','date_of_birth','phone_number'
+        'first_name','last_name','email','password','date_of_birth','phone_number' , 'role',
+
     ];
 
     protected $casts = [

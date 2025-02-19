@@ -13,7 +13,8 @@ return new class extends Migration
             $table->string('last_name');
             $table->string('email')->unique();
             $table->string('password');
-            $table->timestamp('date_of_birth');
+            $table->unsignedBigInteger('date_of_birth')->nullable();
+            $table->string('role');
             $table->string('phone_number');
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
