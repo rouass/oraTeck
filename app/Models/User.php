@@ -53,20 +53,6 @@ class User extends Authenticatable
         };
     }
 
-    protected static function boot()
-    {
-        parent::boot();
-
-        self::creating(function ($model) {
-            $latestUser = self::orderBy('user_id', 'desc')->first();
-
-            $nextID = $latestUser ? intval(substr($latestUser->user_id, 3)) + 1 : 1;
-
-            do {
-                $model->user_id = 'KH_' . sprintf("%03d", $nextID++);
-            } while (self::where('user_id', $model->user_id)->exists());
-        });
-    }
     public $timestamps = false;
 
 }
