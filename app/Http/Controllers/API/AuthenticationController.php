@@ -3,35 +3,92 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Http\Request;
 
 class AuthenticationController extends Controller
 {
-    public function login(Request $request)
+    public function login(Request $request): JsonResponse
     {
-        $credentials = $request->validate([
-            'email'    => 'required|email',
+        $validated = $request->validate([
+            'email' => 'required|email',
             'password' => 'required|string',
         ]);
 
-        if (!Auth::attempt($credentials)) {
+        if (Auth::attempt(['email' => $validated['email'], 'password' => $validated['password']])) {
+            $user = Auth::user();
+
+            $response = Http::post(env('APP_URL') . '/oauth/token', [
+                'grant_type' => 'password',
+                'client_id' => env('PASSPORT_PASSWORD_CLIENT_ID'),
+                'client_secret' => env('PASSPORT_PASSWORD_SECRET'),
+                'username' => $validated['email'],
+                'password' => $validated['password'],
+            ]);
+
+            if ($response->successful()) {
+                $tokenData = $response->json();
+                $userData = [
+                    'id' => $user->id,
+                ];
+
+                return response()->json([
+                    'success' => true,
+                    'statusCode' => 200,
+                    'message' => 'User has been logged in successfully.',
+                    'data' => [
+                        'user' => $userData,
+                        'token' => $tokenData['access_token'],
+                        'expires_in' => $tokenData['expires_in'],
+                    ],
+                ], 200);
+            } else {
+                return response()->json([
+                    'success' => false,
+                    'statusCode' => 500,
+                    'message' => 'Failed to obtain tokens.',
+                    'errors' => $response->json(),
+                ], 500);
+            }
+        } else {
             return response()->json([
-                'status'  => 'error',
-                'message' => 'Invalid credentials',
+                'success' => false,
+                'statusCode' => 401,
+                'message' => 'Unauthorized.',
+                'errors' => 'Invalid credentials provided.',
             ], 401);
         }
+    }
 
-        $user = Auth::user();
-        $accessToken = $user->createToken('authToken')->accessToken;
+    public function refreshToken(Request $request)
+    {
+        $validated = $request->validate([
+            'refresh_token' => 'required|string',
+        ]);
 
-        return response()->json([
-            'status'  => 'success',
-            'message' => 'Login successful',
-            'data'    => [
-                'user'          => $user,
-                'access_token'  => $accessToken,
-            ],
-        ], 200);
+        $response = Http::asForm()->post(env('APP_URL') . '/oauth/token', [
+            'grant_type' => 'refresh_token',
+            'refresh_token' => $validated['refresh_token'],
+            'client_id' => env('PASSPORT_PASSWORD_CLIENT_ID'),
+            'client_secret' => env('PASSPORT_PASSWORD_SECRET'),
+        ]);
+
+        if ($response->successful()) {
+            return response()->json([
+                'success' => true,
+                'statusCode' => 200,
+                'message' => 'Token refreshed successfully.',
+                'data' => $response->json(),
+            ], 200);
+        } else {
+            return response()->json([
+                'success' => false,
+                'statusCode' => 500,
+                'message' => 'Failed to refresh token.',
+                'errors' => $response->json(),
+            ], 500);
+        }
     }
 }
