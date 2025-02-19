@@ -15,12 +15,12 @@ class AdminSeeder extends Seeder
         $timestamp = Carbon::now()->timestamp;
 
         $user = User::create([
-            'first_name' => 'Admin',
-            'last_name' => 'Admin',
-            'email' => 'rouasoussou@gmail.com',
-            'password' => Hash::make('rouass'),
-            'date_of_birth' => Carbon::parse('2002-02-21')->format('Y-m-d'),
-            'phone_number' => '28095780',
+            'first_name' => env('ADMIN_FIRST_NAME'),
+            'last_name' => env('ADMIN_LAST_NAME'),
+            'email' => env('ADMIN_EMAIL'),
+            'password' => Hash::make(env('ADMIN_PASSWORD')),
+            'date_of_birth' =>Carbon::parse(env('ADMIN_DOB'))->timestamp,
+            'phone_number' => env('ADMIN_PHONE'),
             'role' => 'admin',
             'created_at' => $timestamp,
             'updated_at' => $timestamp,
@@ -32,5 +32,4 @@ class AdminSeeder extends Seeder
             'updated_at' => $timestamp,
         ]);
     }
-    
 }
