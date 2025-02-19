@@ -16,9 +16,4 @@ class Hospital extends Model
         return $this->hasMany(Block::class);
     }
 
-    protected $casts = [
-        'created_at' => 'unsignedBigInteger',
-        'updated_at' => 'unsignedBigInteger',
-    ];
-
 }

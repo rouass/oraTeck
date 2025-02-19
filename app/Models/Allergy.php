@@ -16,9 +16,4 @@ class Allergy extends Model
         return $this->belongsToMany(Patient::class);
     }
 
-    protected $casts = [
-        'created_at' => 'unsignedBigInteger',
-        'updated_at' => 'unsignedBigInteger',
-    ];
-
 }

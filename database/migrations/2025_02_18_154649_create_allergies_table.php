@@ -22,4 +22,5 @@ class CreateAllergiesTable extends Migration
     {
         Schema::dropIfExists('allergies');
     }
+
 }

@@ -17,11 +17,7 @@ class User extends Authenticatable
     ];
 
     protected $casts = [
-        'date_of_birth' => 'timestamp',
-        'email_verified_at' => 'timestamp',
         'password' => 'hashed',
-        'created_at' => 'unsignedBigInteger',
-        'updated_at' => 'unsignedBigInteger',
     ];
 
     protected $hidden = [
@@ -44,12 +40,13 @@ class User extends Authenticatable
         return $this->hasOne(Assistant::class);
     }
 
-    public function profil()
+    public function profile()
     {
         return match ($this->role) {
             'medecin' => $this->medecin,
             'patient' => $this->patient,
             'assistant' => $this->assistant,
+            'admin' => $this->admin,
             default => null
         };
     }

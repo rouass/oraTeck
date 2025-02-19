@@ -12,7 +12,7 @@ class AdminSeeder extends Seeder
 {
     public function run()
     {
-        $timestamp = Carbon::now()->timestamp; // Get current UNIX timestamp
+        $timestamp = Carbon::now()->timestamp;
 
         $user = User::create([
             'first_name' => 'Admin',
@@ -32,4 +32,5 @@ class AdminSeeder extends Seeder
             'updated_at' => $timestamp,
         ]);
     }
+    
 }

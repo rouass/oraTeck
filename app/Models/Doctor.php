@@ -26,9 +26,4 @@ class Doctor extends Model
         return $this->hasMany(Appointment::class);
     }
 
-    protected $casts = [
-        'created_at' => 'unsignedBigInteger',
-        'updated_at' => 'unsignedBigInteger',
-    ];
-
 }
