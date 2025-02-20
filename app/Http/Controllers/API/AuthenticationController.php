@@ -6,6 +6,14 @@ use Illuminate\Support\Facades\Http;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+
+
+
 
 class AuthenticationController extends Controller
 {
@@ -19,10 +27,10 @@ class AuthenticationController extends Controller
         if (Auth::attempt($validated)) {
             $user = Auth::user();
 
-            $response = Http::post(env('APP_URL') . '/oauth/token', [
+            $response = Http::post(config('app.url') . '/oauth/token', [
                 'grant_type' => 'password',
-                'client_id' => env('PASSPORT_PASSWORD_CLIENT_ID'),
-                'client_secret' => env('PASSPORT_PASSWORD_SECRET'),
+                'client_id' => "2",
+                'client_secret' => "MjrTZyNJ2gkw7TTe1AjFsOsdbRMd0NrWRrXJi6AZ",
                 'username' => $validated['email'],
                 'password' => $validated['password'],
             ]);
@@ -90,6 +98,7 @@ class AuthenticationController extends Controller
             ], 500);
         }
     }
+
     public function logout(Request $request)
     {
         $user = Auth::guard('api')->user();
@@ -110,5 +119,7 @@ class AuthenticationController extends Controller
             'message' => 'No user authenticated.',
         ], 400);
     }
+
+
 
 }
