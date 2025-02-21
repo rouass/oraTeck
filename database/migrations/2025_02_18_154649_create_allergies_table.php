@@ -15,6 +15,7 @@ class CreateAllergiesTable extends Migration
             $table->string('document_path');
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
+            
         });
     }
 
