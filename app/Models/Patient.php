@@ -28,7 +28,7 @@ class Patient extends Model
 
     public function medicalRecord()
     {
-        return $this->hasOne(MedicalRecord::class, 'user_id');
+        return $this->hasOne(MedicalRecord::class, 'id','medical_record_id');
     }
 
     public function allergies()

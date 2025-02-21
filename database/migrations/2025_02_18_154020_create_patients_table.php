@@ -14,6 +14,8 @@ class CreatePatientsTable extends Migration
             $table->string('blood_group');
             $table->unsignedBigInteger('user_id');
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+            $table->unsignedBigInteger('medical_record_id')->nullable();
+            $table->foreign('medical_record_id')->references('id')->on('medical_records')->onDelete('set null');
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
         });
