@@ -16,21 +16,14 @@ class Document extends Model
         return $this->belongsTo(MedicalRecord::class);
     }
 
-    public function prescription() {
-        return $this->hasOne(Prescription::class);
-    }
-
-    public function report() {
+    public function report()
+    {
         return $this->hasOne(Report::class);
     }
 
-    public function exam() {
+    public function exam()
+    {
         return $this->hasOne(Exam::class);
     }
-
-    protected $casts = [
-        'created_at' => 'unsignedBigInteger',
-        'updated_at' => 'unsignedBigInteger',
-    ];
 
 }

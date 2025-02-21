@@ -10,7 +10,7 @@ class CreateAppointmentsTable extends Migration
     {
         Schema::create('appointments', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('date_hour'); // store combined date and hour
+            $table->unsignedBigInteger('date_hour'); 
             $table->string('status');
             $table->unsignedBigInteger('doctor_id');
             $table->unsignedBigInteger('patient_id');

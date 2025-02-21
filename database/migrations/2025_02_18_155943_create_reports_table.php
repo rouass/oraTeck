@@ -13,7 +13,7 @@ return new class extends Migration
             $table->text('content');
             $table->string('diagnostic');
             $table->string('period');
-            $table->timestamp('consultation_date');
+            $table->unsignedBigInteger('consultation_date');
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
             $table->foreignId('document_id')->constrained()->onDelete('cascade');

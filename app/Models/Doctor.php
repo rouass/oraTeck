@@ -9,7 +9,7 @@ class Doctor extends Model
 {
     use HasFactory;
 
-    protected $fillable = [ 'speciality',];
+    protected $fillable = [ 'speciality','user_id'];
 
     public function user()
     {
@@ -25,10 +25,5 @@ class Doctor extends Model
     {
         return $this->hasMany(Appointment::class);
     }
-
-    protected $casts = [
-        'created_at' => 'unsignedBigInteger',
-        'updated_at' => 'unsignedBigInteger',
-    ];
 
 }

@@ -9,16 +9,16 @@ class Allergy extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name' , 'severity' , 'document_path'];
+    protected $fillable = ['name' , 'severity'];
+    
+    public function medications()
+    {
+        return $this->belongsToMany(Medication::class, 'allergy_medication');
+    }
 
     public function patients()
     {
-        return $this->belongsToMany(Patient::class);
+        return $this->belongsToMany(Patient::class, 'allergy_patient')->withPivot(['document_path']);
     }
-
-    protected $casts = [
-        'created_at' => 'unsignedBigInteger',
-        'updated_at' => 'unsignedBigInteger',
-    ];
 
 }

@@ -9,6 +9,7 @@ return new class extends Migration {
     {
         Schema::create('allergy_patient', function (Blueprint $table) {
             $table->id();
+            $table->string('document_path');
             $table->foreignId('patient_id')->constrained()->onDelete('cascade');
             $table->foreignId('allergy_id')->constrained()->onDelete('cascade');
             $table->unsignedBigInteger('created_at')->nullable();

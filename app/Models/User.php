@@ -6,22 +6,20 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Laravel\Passport\HasApiTokens;
 
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable,  HasApiTokens;
 
     protected $fillable = [
-        'first_name','last_name','email','password','date_of_birth','phone_number'
+        'first_name','last_name','email','password','date_of_birth','phone_number' , 'role',
+
     ];
 
     protected $casts = [
-        'date_of_birth' => 'timestamp',
-        'email_verified_at' => 'timestamp',
         'password' => 'hashed',
-        'created_at' => 'unsignedBigInteger',
-        'updated_at' => 'unsignedBigInteger',
     ];
 
     protected $hidden = [
@@ -44,14 +42,22 @@ class User extends Authenticatable
         return $this->hasOne(Assistant::class);
     }
 
-    public function profil()
+    public function admin(): HasOne
+    {
+        return $this->hasOne(Admin::class);
+    }
+
+    public function profile()
     {
         return match ($this->role) {
             'medecin' => $this->medecin,
             'patient' => $this->patient,
             'assistant' => $this->assistant,
+            'admin' => $this->admin,
             default => null
         };
     }
+
+    public $timestamps = false;
 
 }
