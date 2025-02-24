@@ -20,10 +20,10 @@ class AuthenticationController extends Controller
         if (Auth::attempt($validated)) {
             $user = Auth::user();
 
-            $response = Http::post(env('APP_URL') . '/oauth/token', [
+            $response = Http::post(config('constants.app_url') . '/oauth/token', [
                 'grant_type' => 'password',
-                'client_id' => env('PASSPORT_PASSWORD_CLIENT_ID'),
-                'client_secret' => env('PASSPORT_PASSWORD_SECRET'),
+                'client_id' => config('constants.passport_password_client_id'),
+                'client_secret' => config('constants.passport_password_secret'),
                 'username' => $validated['email'],
                 'password' => $validated['password'],
             ]);

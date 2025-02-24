@@ -15,6 +15,7 @@ class CreateExamsTable extends Migration
             $table->unsignedBigInteger('date_examen');
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
+            $table->foreignId('document_id')->constrained()->onDelete('cascade');
         });
     }
 
@@ -22,5 +23,4 @@ class CreateExamsTable extends Migration
     {
         Schema::dropIfExists('exams');
     }
-
 }

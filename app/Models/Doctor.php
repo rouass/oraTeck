@@ -9,7 +9,7 @@ class Doctor extends Model
 {
     use HasFactory;
 
-    protected $fillable = [ 'speciality',];
+    protected $fillable = [ 'speciality','user_id'];
 
     public function user()
     {

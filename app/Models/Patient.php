@@ -9,7 +9,7 @@ class Patient extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['gender', 'blood_group'];
+    protected $fillable = ['user_id','gender', 'blood_group','medical_record_id'];
 
     public function user()
     {
@@ -28,7 +28,12 @@ class Patient extends Model
 
     public function medicalRecord()
     {
-        return $this->hasOne(MedicalRecord::class, 'patient_id');
+        return $this->hasOne(MedicalRecord::class, 'id','medical_record_id');
+    }
+
+    public function allergies()
+    {
+        return $this->belongsToMany(Allergy::class, 'allergy_patient')->withPivot(['document_path']);
     }
 
 }

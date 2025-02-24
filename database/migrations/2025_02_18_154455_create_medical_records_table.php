@@ -12,7 +12,7 @@ class CreateMedicalRecordsTable extends Migration
             $table->id();
             $table->text('description_summ');
             $table->unsignedBigInteger('patient_id');
-            $table->foreign('patient_id')->references('id')->on('users')->onDelete('cascade');
+            $table->foreign('patient_id')->references('id')->on('patients')->onDelete('cascade');
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
         });
@@ -22,5 +22,4 @@ class CreateMedicalRecordsTable extends Migration
     {
         Schema::dropIfExists('medical_records');
     }
-
 }
