@@ -5,33 +5,59 @@ namespace App\Http\Controllers\API;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
 
 class AuthenticationController extends Controller
 {
     public function login(Request $request)
     {
-        $credentials = $request->validate([
-            'email'    => 'required|email',
+        $validated = $request->validate([
+            'email' => 'required|email',
             'password' => 'required|string',
         ]);
 
-        if (!Auth::attempt($credentials)) {
+        if (Auth::attempt($validated)) {
+            $user = Auth::user();
+
+            $response = Http::post(config('constants.app_url') . '/oauth/token', [
+                'grant_type' => 'password',
+                'client_id' => config('constants.passport_password_client_id'),
+                'client_secret' => config('constants.passport_password_secret'),
+                'username' => $validated['email'],
+                'password' => $validated['password'],
+            ]);
+
+            if ($response->successful()) {
+                $tokenData = $response->json();
+                $userData = [
+                    'id' => $user->id,
+                ];
+
+                return response()->json([
+                    'success' => true,
+                    'statusCode' => 200,
+                    'message' => 'User has been logged in successfully.',
+                    'data' => [
+                        'user' => $userData,
+                        'token' => $tokenData['access_token'],
+                        'expires_in' => $tokenData['expires_in'],
+                    ],
+                ], 200);
+            } else {
+                return response()->json([
+                    'success' => false,
+                    'statusCode' => 500,
+                    'message' => 'Failed to obtain tokens.',
+                    'errors' => $response->json(),
+                ], 500);
+            }
+        } else {
             return response()->json([
-                'status'  => 'error',
-                'message' => 'Invalid credentials',
+                'success' => false,
+                'statusCode' => 401,
+                'message' => 'Unauthorized.',
+                'errors' => 'Invalid credentials provided.',
             ], 401);
         }
-
-        $user = Auth::user();
-        $accessToken = $user->createToken('authToken')->accessToken;
-
-        return response()->json([
-            'status'  => 'success',
-            'message' => 'Login successful',
-            'data'    => [
-                'user'          => $user,
-                'access_token'  => $accessToken,
-            ],
-        ], 200);
     }
 }
