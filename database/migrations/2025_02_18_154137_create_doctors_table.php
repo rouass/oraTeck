@@ -22,5 +22,4 @@ class CreateDoctorsTable extends Migration
     {
         Schema::dropIfExists('doctors');
     }
-
 }

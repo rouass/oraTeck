@@ -6,14 +6,16 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Laravel\Passport\HasApiTokens;
 
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable,  HasApiTokens;
 
     protected $fillable = [
-        'first_name','last_name','email','password','date_of_birth','phone_number'
+        'first_name','last_name','email','password','date_of_birth','phone_number' , 'role',
+
     ];
 
     protected $casts = [
@@ -38,6 +40,11 @@ class User extends Authenticatable
     public function assistant(): HasOne
     {
         return $this->hasOne(Assistant::class);
+    }
+
+    public function admin(): HasOne
+    {
+        return $this->hasOne(Admin::class);
     }
 
     public function profile()

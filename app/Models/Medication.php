@@ -11,6 +11,11 @@ class Medication extends Model
 
     protected $fillable = ['name', 'description'];
 
+    public function allergies()
+    {
+        return $this->belongsToMany(Allergy::class, 'allergy_medication');
+    }
+
     public function prescriptions()
     {
         return $this->belongsToMany(Prescription::class)->withPivot('dosage', 'frequency', 'duration');

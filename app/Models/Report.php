@@ -15,4 +15,5 @@ class Report extends Model
     {
         return $this->belongsTo(Document::class);
     }
+
 }
