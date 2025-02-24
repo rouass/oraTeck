@@ -16,14 +16,19 @@ class Department extends Model
         return $this->belongsTo(Block::class);
     }
 
-    public function doctors()
-    {
-        return $this->belongsToMany(Doctor::class);
-    }
-
     public function assistants()
     {
         return $this->hasMany(Assistant::class);
+    }
+
+    public function appointments()
+    {
+        return $this->hasMany(Appointment::class);
+    }
+
+    public function doctors()
+    {
+        return $this->belongsToMany(Doctor::class, 'department_doctor');
     }
 
 }
