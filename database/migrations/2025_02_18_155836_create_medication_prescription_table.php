@@ -24,5 +24,4 @@ class CreateMedicationPrescriptionTable extends Migration
     {
         Schema::dropIfExists('medication_prescription');
     }
-
 }

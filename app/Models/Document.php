@@ -16,11 +16,6 @@ class Document extends Model
         return $this->belongsTo(MedicalRecord::class);
     }
 
-    public function prescription()
-    {
-        return $this->hasOne(Prescription::class);
-    }
-
     public function report()
     {
         return $this->hasOne(Report::class);
@@ -30,5 +25,4 @@ class Document extends Model
     {
         return $this->hasOne(Exam::class);
     }
-
 }

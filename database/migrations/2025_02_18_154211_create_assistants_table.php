@@ -23,5 +23,4 @@ class CreateAssistantsTable extends Migration
     {
         Schema::dropIfExists('assistants');
     }
-
 }

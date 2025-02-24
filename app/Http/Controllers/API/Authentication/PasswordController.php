@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\API;
+namespace App\Http\Controllers\API\Authentication;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -13,9 +13,9 @@ class PasswordController extends Controller
     public function sendResetLinkEmail(Request $request)
     {
         $request->validate(['email' => 'required|email|exists:users,email']);
-
+    
         $status = Password::sendResetLink($request->only('email'));
-
+    
         if ($status == Password::RESET_LINK_SENT) {
             return response()->json([
                 'message' => 'Password reset link sent successfully.',
@@ -55,7 +55,6 @@ class PasswordController extends Controller
         $user = User::where('email', $request->email)->first();
         if (!$user) {
             return response()->json([
-                'success' => false,
                 'message' => 'User not found.',
             ], 404);
         }
@@ -70,12 +69,10 @@ class PasswordController extends Controller
 
         if ($status == Password::PASSWORD_RESET) {
             return response()->json([
-                'success' => true,
                 'message' => 'Password reset successful.',
             ], 200);
         } else {
             return response()->json([
-                'success' => false,
                 'message' => __($status),
             ], 500);
         }
