@@ -7,7 +7,6 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Database\Seeder;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
-use Config\config ;
 
 class AdminSeeder extends Seeder
 {
@@ -16,14 +15,13 @@ class AdminSeeder extends Seeder
         $timestamp = Carbon::now()->timestamp;
 
         try {
-
             $user = User::create([
-                'first_name' => config('constants.ADMIN_FIRST_NAME'),
-                'last_name' => config('constants.ADMIN_LAST_NAME'),
-                'email' => config('constants.ADMIN_EMAIL'),
-                'password' => Hash::make(config('constants.ADMIN_PASSWORD')),
-                'date_of_birth' => Carbon::parse(config('constants.ADMIN_DOB'))->timestamp,
-                'phone_number' => config('constants.ADMIN_PHONE'),
+                'first_name' => config('constants.admin_first_name'),
+                'last_name' => config('constants.admin_last_name'),
+                'email' => config('constants.admin_email'),
+                'password' => Hash::make(config('constants.admin_password')),
+                'date_of_birth' => Carbon::parse(config('constants.admin_dob'))->timestamp,
+                'phone_number' => config('constants.admin_phone'),
                 'role' => 'admin',
                 'created_at' => $timestamp,
                 'updated_at' => $timestamp,
@@ -38,7 +36,7 @@ class AdminSeeder extends Seeder
             Log::info('Admin user created successfully.');
 
         } catch (\Exception $e) {
-            $this->command->error('Failed to create admin user. Please ensure to be all the variables filled.');
+            $this->command->error('Failed to create admin user. Please ensure all variables are filled.');
         }
     }
 }

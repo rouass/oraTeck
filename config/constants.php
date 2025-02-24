@@ -1,10 +1,10 @@
 <?php
 
 return [
-    'ADMIN_FIRST_NAME'=> env('ADMIN_FIRST_NAME'),
-    'ADMIN_LAST_NAME'=> env('ADMIN_LAST_NAME'),
-    'ADMIN_EMAIL'=> env('ADMIN_EMAIL'),
-    'ADMIN_PASSWORD'=> env('ADMIN_PASSWORD'),
-    'ADMIN_DOB'=> env('ADMIN_DOB'),
-    'ADMIN_PHONE'=> env('ADMIN_PHONE'),
+    'admin_first_name' => env('ADMIN_FIRST_NAME'),
+    'admin_last_name' => env('ADMIN_LAST_NAME'),
+    'admin_email' => env('ADMIN_EMAIL'),
+    'admin_password' => env('ADMIN_PASSWORD'),
+    'admin_dob' => env('ADMIN_DOB'),
+    'admin_phone' => env('ADMIN_PHONE'),
 ];
