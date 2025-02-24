@@ -15,6 +15,6 @@ Route::prefix('auth')->group(function ()
 Route::prefix('password')->group(function ()
 {
     Route::post('/email', [PasswordController::class, 'sendResetLinkEmail']);
-    Route::get('/reset/{token}', [PasswordController::class, 'showResetForm'])->name('password.reset');
+    Route::get('/reset/{token}', [PasswordController::class, 'showResetForm']);
     Route::post('/reset', [PasswordController::class, 'reset']);    
 });
