@@ -16,10 +16,10 @@ class AuthenticationController extends Controller
             'email' => 'required|email',
             'password' => 'required|string',
         ]);
-
+    
         if (Auth::attempt($validated)) {
             $user = Auth::user();
-
+    
             $response = Http::post(config('constants.app_url') . '/oauth/token', [
                 'grant_type' => 'password',
                 'client_id' => config('constants.passport_password_client_id'),
@@ -27,13 +27,13 @@ class AuthenticationController extends Controller
                 'username' => $validated['email'],
                 'password' => $validated['password'],
             ]);
-
+    
             if ($response->successful()) {
                 $tokenData = $response->json();
                 $userData = [
                     'id' => $user->id,
                 ];
-
+    
                 return response()->json([
                     'success' => true,
                     'statusCode' => 200,
@@ -41,6 +41,7 @@ class AuthenticationController extends Controller
                     'data' => [
                         'user' => $userData,
                         'token' => $tokenData['access_token'],
+                        'refresh_token' => $tokenData['refresh_token'], // Added refresh token
                         'expires_in' => $tokenData['expires_in'],
                     ],
                 ], 200);
@@ -67,14 +68,14 @@ class AuthenticationController extends Controller
         $validated = $request->validate([
             'refresh_token' => 'required|string',
         ]);
-
-        $response = Http::asForm()->post(env('APP_URL') . '/oauth/token', [
+    
+        $response = Http::asForm()->post(config('constants.app_url') . '/oauth/token', [
             'grant_type' => 'refresh_token',
             'refresh_token' => $validated['refresh_token'],
-            'client_id' => env('PASSPORT_PASSWORD_CLIENT_ID'),
-            'client_secret' => env('PASSPORT_PASSWORD_SECRET'),
+            'client_id' => config('constants.passport_password_client_id'),
+            'client_secret' => config('constants.passport_password_secret'),
         ]);
-
+    
         if ($response->successful()) {
             return response()->json([
                 'success' => true,
@@ -91,4 +92,5 @@ class AuthenticationController extends Controller
             ], 500);
         }
     }
+    
 }
