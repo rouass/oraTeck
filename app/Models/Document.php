@@ -3,13 +3,10 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Document extends Model
 {
-    use HasFactory;
-
-    protected $fillable = ['title', 'file_path', 'medical_record_id', ];
+    protected $fillable = ['title', 'file_path', 'medical_record_id',' document_type'];
 
     public function medicalRecord()
     {

@@ -13,8 +13,9 @@ return new class extends Migration
             $table->string('last_name');
             $table->string('email')->unique();
             $table->string('password');
-            $table->timestamp('date_of_birth');
+            $table->unsignedBigInteger('date_of_birth');
             $table->string('phone_number');
+            $table->enum('role', ['admin', 'doctor', 'patient', 'assistant'])->default('patient');
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
         });
@@ -24,4 +25,5 @@ return new class extends Migration
     {
         Schema::dropIfExists('users');
     }
+    
 };

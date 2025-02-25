@@ -2,13 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Assistant extends Model
 {
-    use HasFactory;
-
     protected $fillable = ['user_id', 'department_id'];
 
     public function user()
@@ -20,6 +17,5 @@ class Assistant extends Model
     {
         return $this->belongsTo(Department::class);
     }
-
 
 }

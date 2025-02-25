@@ -2,13 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class MedicationPrescription extends Model
 {
-    use HasFactory;
-
     protected $fillable = ['medication_id','prescription_id','dosage','frequency','duration'];
 
     public function medication()
@@ -20,4 +17,5 @@ class MedicationPrescription extends Model
     {
         return $this->belongsTo(Prescription::class);
     }
+
 }
