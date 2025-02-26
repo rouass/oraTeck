@@ -2,28 +2,19 @@
 
 namespace App\Http\Controllers\API\Authentication;
 
-use Illuminate\Support\Facades\Http;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\Authentication\LogoutRequest;
+use App\Repositories\Authentication\LogoutRepository;
+use Illuminate\Http\JsonResponse;
 
 class LogoutController extends Controller
 {
-    public function logout(Request $request)
+    public function __construct(private LogoutRepository $logoutRepository) {}
+
+    public function __invoke(LogoutRequest $request): JsonResponse
     {
-        $user = Auth::guard('api')->user();
+        $data = $this->logoutRepository->logout();
 
-        if ($user) {
-            $request->user()->token()->revoke(); 
-
-            return response()->json([
-                'message' => 'Logged out successfully.',
-            ], 204);
-        }
-
-        return response()->json([
-            'message' => 'No user authenticated.',
-        ], 400);
+        return response()->json($data, $data['statusCode']);
     }
-
 }
