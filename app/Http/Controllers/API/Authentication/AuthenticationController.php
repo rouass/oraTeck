@@ -2,84 +2,21 @@
 
 namespace App\Http\Controllers\API\Authentication;
 
-use Illuminate\Support\Facades\Http;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Password;
+use App\Http\Requests\Authentication\LoginRequest;
+use App\Repositories\Authentication\AuthRepository;
+use Illuminate\Http\JsonResponse;
+use Symfony\Component\HttpFoundation\Response; 
 
 class AuthenticationController extends Controller
 {
-    public function login(Request $request)
-    {
-        $validated = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required|string',
-        ]);
-    
-        if (Auth::attempt($validated)) {
-            $user = Auth::user();
-    
-            $response = Http::post(config('constants.app_url') . '/oauth/token', [
-                'grant_type' => 'password',
-                'client_id' => config('constants.passport_password_client_id'),
-                'client_secret' => config('constants.passport_password_secret'),
-                'username' => $validated['email'],
-                'password' => $validated['password'],
-            ]);
-    
-            if ($response->successful()) {
-                $tokenData = $response->json();
-                $userData = [
-                    'id' => $user->id,
-                ];
-    
-                return response()->json([
-                    'message' => 'User has been logged in successfully.',
-                    'data' => [
-                        'user' => $userData,
-                        'token' => $tokenData['access_token'],
-                        'refresh_token' => $tokenData['refresh_token'], 
-                        'expires_in' => $tokenData['expires_in'],
-                    ],
-                ], 200);
-            } else {
-                return response()->json([
-                    'message' => 'Failed to obtain tokens.',
-                    'errors' => $response->json(),
-                ], 500);
-            }
-        } else {
-            return response()->json([
-                'message' => 'Unauthorized.',
-                'errors' => 'Invalid credentials provided.',
-            ], 401);
-        }
-    }
+    public function __construct(private AuthRepository $authRepository) {}
 
-    public function refreshToken(Request $request)
+    public function __invoke(LoginRequest $request): JsonResponse
     {
-        $validated = $request->validate([
-            'refresh_token' => 'required|string',
-        ]);
-    
-        $response = Http::asForm()->post(config('constants.app_url') . '/oauth/token', [
-            'grant_type' => 'refresh_token',
-            'refresh_token' => $validated['refresh_token'],
-            'client_id' => config('constants.passport_password_client_id'),
-            'client_secret' => config('constants.passport_password_secret'),
-        ]);
-    
-        if ($response->successful()) {
-            return response()->json([
-                'message' => 'Token refreshed successfully.',
-                'data' => $response->json(),
-            ], 200);
-        } else {
-            return response()->json([
-                'message' => 'Failed to refresh token.',
-                'errors' => $response->json(),
-            ], 500);
-        }
+        $data = $this->authRepository->login($request->validated());
+
+        return response()->json($data, $data['statusCode']);
     }
+   
 }

@@ -8,8 +8,9 @@ return [
     'admin_dob' => env('ADMIN_DOB'),
     'admin_phone' => env('ADMIN_PHONE'),
 
-    'app_url' => env('APP_URL'),
-    'passport_password_client_id' => env('PASSPORT_PASSWORD_CLIENT_ID'),
-    'passport_password_secret' => env('PASSPORT_PASSWORD_SECRET'),
-    'passport_refresh_token_secret' => env('PASSPORT_REFRESH_TOKEN_SECRET'), 
+    'appurl' => env('APP_URL'),
+    'passporturl'=> env('PASSPORT_URL'),
+    'passportpassword_client_id' => env('PASSPORT_PASSWORD_CLIENT_ID'),
+    'passportpassword_secret' => env('PASSPORT_PASSWORD_SECRET'),
+    'passportrefresh_token_secret' => env('PASSPORT_REFRESH_TOKEN_SECRET'), 
 ];
