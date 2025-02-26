@@ -20,8 +20,11 @@ class AuthRepository
 
         $response = Http::post(config('constants.app_url') . '/oauth/token', [
             'grant_type' => 'password',
-            'client_id' => config('constants.passport_password_client_id'),
-            'client_secret' => config('constants.passport_password_client_secret'),
+            // 'client_id' => config('constants.passport_password_client_id'),
+            // 'client_secret' => config('constants.passport_password_client_secret'),
+            'client_id' => '2',
+            'client_secret' => 'MjrTZyNJ2gkw7TTe1AjFsOsdbRMd0NrWRrXJi6AZ',
+
             'username' => $credentials['email'],
             'password' => $credentials['password'],
         ]);
@@ -34,7 +37,7 @@ class AuthRepository
                 'statusCode' => Response::HTTP_OK, 
                 'message' => trans('messages.login_success'),
                 'data' => [
-                    'user' => $user,
+                    'user_id' => $user->id, 
                     'token' => $tokenData['access_token'],
                     'refresh_token' => $tokenData['refresh_token'],
                     'expires_in' => $tokenData['expires_in'],
@@ -49,27 +52,5 @@ class AuthRepository
         }
     }
 
-    public function refreshToken(string $refreshToken): array
-    {
-        $response = Http::post(config('constants.app_url') . '/oauth/token', [
-            'grant_type' => 'refresh_token',
-            'client_id' => config('constants.passport_password_client_id'),
-            'client_secret' => config('constants.passport_password_client_secret'),
-            'refresh_token' => $refreshToken,
-        ]);
-
-        if ($response->successful()) {
-            return [
-                'statusCode' => Response::HTTP_OK, 
-                'message' => trans('messages.token_refreshed'),
-                'data' => $response->json(),
-            ];
-        } else {
-            return [
-                'statusCode' => Response::HTTP_INTERNAL_SERVER_ERROR,
-                'message' => trans('messages.failed_to_refresh_token'),
-                'data' => $response->json(),
-            ];
-        }
-    }
+   
 }

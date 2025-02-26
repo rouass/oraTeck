@@ -26,7 +26,6 @@ class LoginRequest extends FormRequest
     protected function failedValidation(Validator $validator)
     {
         throw new ValidationException($validator, response()->json([
-            'success' => false,
             'statusCode' => Response::HTTP_UNPROCESSABLE_ENTITY, 
             'message' => trans('messages.validation_failed'),
             'errors' => $validator->errors(),
