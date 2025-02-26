@@ -19,4 +19,5 @@ return new class extends Migration
     {
         Schema::dropIfExists('oauth_personal_access_clients');
     }
+    
 };
