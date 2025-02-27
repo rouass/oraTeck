@@ -2,9 +2,9 @@
 
 return [
     'roles' => [
-        'Admin' => 'admin',
-        'Doctor' => 'doctor',
-        'Patient' => 'patient',
-        'Assistant' => 'assistant',
+        'admin' => 'admin',
+        'doctor' => 'doctor',
+        'patient' => 'patient',
+        'assistant' => 'assistant',
     ],
 ];
