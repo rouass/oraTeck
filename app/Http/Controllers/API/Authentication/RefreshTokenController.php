@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Authentication\RefreshTokenRequest;
 use App\Repositories\Authentication\RefreshTokenRepository;
 use Illuminate\Http\JsonResponse;
-use Symfony\Component\HttpFoundation\Response;
 
 class RefreshTokenController extends Controller
 {

@@ -5,7 +5,6 @@ namespace App\Http\Requests\Authentication;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Validation\ValidationException;
-use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response;
 
 class RefreshTokenRequest extends FormRequest
