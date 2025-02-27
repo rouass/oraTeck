@@ -7,4 +7,10 @@ return [
     'admin_password' => env('ADMIN_PASSWORD'),
     'admin_dob' => env('ADMIN_DOB'),
     'admin_phone' => env('ADMIN_PHONE'),
+    'roles' => [
+        'admin' => 'admin',
+        'doctor' => 'doctor',
+        'patient' => 'patient',
+        'assistant' => 'assistant',
+    ],
 ];
