@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Repositories\PasswordReset;
 
 use Illuminate\Support\Facades\Password;
@@ -18,18 +17,18 @@ class ResetPasswordRepository
             }
         );
 
-        if ($status == Password::PASSWORD_RESET) {
-            return [
-                'success' => true,
-                'statusCode' => Response::HTTP_OK,
-                'message' => trans('messages.password_reset_success'),
-            ];
-        } else {
+        if ($status != Password::PASSWORD_RESET) {
             return [
                 'success' => false,
-                'statusCode' => Response::HTTP_INTERNAL_SERVER_ERROR,
+                'statusCode' => Response::HTTP_UNPROCESSABLE_ENTITY,
                 'message' => trans($status),
             ];
         }
+
+        return [
+            'success' => true,
+            'statusCode' => Response::HTTP_OK,
+            'message' => trans('messages.password_reset_success'),
+        ];
     }
 }
