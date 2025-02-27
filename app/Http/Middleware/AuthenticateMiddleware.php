@@ -1,27 +1,22 @@
 <?php
+
 namespace App\Http\Middleware;
 
-// use Illuminate\Auth\Middleware as Middleware;
+use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 
-class AuthenticateMiddleware extends Middleware
+class AuthenticateMiddleware
 {
-    /**
-     * Handle an unauthenticated user.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  array  $guards
-     * @return void
-     *
-     * @throws \Illuminate\Auth\AuthenticationException
-     */
-    protected function redirectTo($request)
+    public function handle(Request $request, Closure $next)
     {
-        // Always return a JSON response for API requests
-        return response()->json([
-            'success' => false,
-            'message' => 'Unauthenticated.',
-        ], 401);
+        if (!$request->user()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthenticated.',
+            ], 401);
+        }
+
+        return $next($request);
     }
 }

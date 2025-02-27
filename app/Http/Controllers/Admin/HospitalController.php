@@ -3,32 +3,26 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\Admin\StoreHospitalRequest;
+use App\Repositories\Admin\HospitalRepository;
+use Illuminate\Http\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 class HospitalController extends Controller
 {
-    public function store(Request $request)
+    public function __construct(private HospitalRepository $hospitalRepository) {}
+
+    public function store(StoreHospitalRequest $request): JsonResponse
     {
-        $this->authorize('isAdmin'); 
+        $data = $this->hospitalRepository->createHospital($request->validated());
 
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'address' => 'required|string|max:255',
-            'email' => 'required|email|unique:hospitals,email',
-        ]);
-
-        $hospital = Hospital::create($validated);
-
-        return response()->json(['message' => 'Hospital added successfully', 'hospital' => $hospital], 201);
+        return response()->json($data, $data['statusCode']);
     }
 
-    public function destroy(Hospital $hospital)
+    public function destroy(Hospital $hospital): JsonResponse
     {
-        $this->authorize('isAdmin');
+        $data = $this->hospitalRepository->deleteHospital($hospital);
 
-        $hospital->delete();
-
-        return response()->json(['message' => 'Hospital deleted successfully']);
+        return response()->json($data, $data['statusCode']);
     }
-
 }

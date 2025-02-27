@@ -18,4 +18,4 @@ class AuthServiceProvider extends ServiceProvider
             return $user->role === 'admin';
         });
     }
-}
+}    

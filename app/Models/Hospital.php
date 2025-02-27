@@ -13,4 +13,5 @@ class Hospital extends Model
         return $this->hasMany(Block::class);
     }
 
+    public $timestamps = false;
 }
