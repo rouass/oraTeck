@@ -11,7 +11,7 @@ class LogoutRepository
     public function logout(): array
     {
         try {
-            if (!Auth::check()) {
+            if (!auth('api')->check()) {
                 return [
                     'success' => false,
                     'statusCode' => Response::HTTP_UNAUTHORIZED, 
@@ -20,7 +20,7 @@ class LogoutRepository
                 ];
             }
 
-            Auth::user()->token()->revoke();
+            auth('api')->user()->token()->revoke();
 
             return [
                 'success' => true,
