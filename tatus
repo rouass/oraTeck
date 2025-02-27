@@ -1,0 +1,88 @@
+[33mcommit c2aabcb4294cf6deae1899f7567073bcc59f2b97[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mOT-4[m[33m, [m[1;31morigin/OT-4[m[33m, [m[1;32mOT-5[m[33m)[m
+Author: rouass <rouasoussou@gmail.com>
+Date:   Wed Feb 19 09:14:19 2025 +0100
+
+    OT-4: Add the admin seeder and manage the migrations
+
+[33mcommit cf502cd81749965eeb602f0b69a43bb03dea2c75[m
+Author: rouass <rouasoussou@gmail.com>
+Date:   Tue Feb 18 17:44:16 2025 +0100
+
+    OT4: moved migration and model (ot3->ot4)
+
+[33mcommit 30dbfa970f1081ef72cfbaa1f74748a865488c16[m
+Author: rouass <rouasoussou@gmail.com>
+Date:   Tue Feb 18 16:20:37 2025 +0100
+
+    OT-4: Add the seeder of the admin
+
+[33mcommit c975df759017c14572fd0c7fddc7e0b945c78ad3[m
+Author: rouass <rouasoussou@gmail.com>
+Date:   Tue Feb 18 09:34:58 2025 +0100
+
+    OT-3 : RemovecachePackage
+
+[33mcommit e8a634bf5f8d35deae9c7f704c7e2ab92e124f8b[m
+Author: rouass <rouasoussou@gmail.com>
+Date:   Tue Feb 18 09:28:42 2025 +0100
+
+    OT-3 : Changed the type of bigint instead int
+
+[33mcommit b7637b0d69396310c733521b6a07327e71f27e8b[m
+Author: rouass <rouasoussou@gmail.com>
+Date:   Tue Feb 18 09:04:35 2025 +0100
+
+    OT-3 : Add the models and make the migration
+
+[33mcommit 3533abcfb0728810a089bed135ad9f4b73e0816c[m[33m ([m[1;31morigin/develop[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mdevelop[m[33m)[m
+Merge: 7261619 f43551e
+Author: RouaSoussou <rouasoussou@gmail.com>
+Date:   Mon Feb 17 08:01:58 2025 +0000
+
+    Merged in OT-2 (pull request #3)
+    
+    add the configuration of docker
+
+[33mcommit f43551efd53b8209c18af31427331a577fde0981[m[33m ([m[1;31morigin/OT-2[m[33m, [m[1;32mOT-2[m[33m)[m
+Author: rouass <rouasoussou@gmail.com>
+Date:   Sat Feb 15 21:02:52 2025 +0100
+
+    add the configuration of docker
+
+[33mcommit 72616192f180be7cc23e6f7147c68079420ff3f1[m
+Merge: 442baf2 d2ffcac
+Author: RouaSoussou <rouasoussou@gmail.com>
+Date:   Fri Feb 14 14:55:12 2025 +0000
+
+    Merged in OT-1 (pull request #2)
+    
+    OT-1: clean code
+
+[33mcommit d2ffcacaebe00e150af747cd513dcbb6699948e4[m[33m ([m[1;31morigin/OT-1[m[33m, [m[1;32mOT-1[m[33m)[m
+Author: rouass <rouasoussou@gmail.com>
+Date:   Fri Feb 14 15:54:48 2025 +0100
+
+    OT-1: clean code
+
+[33mcommit 442baf2751f2dcaff13133aab7b51d232c1497da[m
+Merge: c9c0c95 da0cd41
+Author: RouaSoussou <rouasoussou@gmail.com>
+Date:   Fri Feb 14 14:49:27 2025 +0000
+
+    Merged in OT-1 (pull request #1)
+    
+    OT-1: create the backend repo(sail laravel : curl -s https://laravel.build/ora-teck-api)
+    
+    Approved-by: Mohamed Boujneh
+
+[33mcommit da0cd414d8ae089bc2b18e517d8c6cdd346c07e8[m
+Author: rouass <rouasoussou@gmail.com>
+Date:   Fri Feb 14 15:45:35 2025 +0100
+
+    OT-1: create the backend repo(sail laravel : curl -s https://laravel.build/ora-teck-api)
+
+[33mcommit c9c0c953eb46e9571ddb5dbace042257f7ab0763[m
+Author: Mohamed Boujneh <mboujneh@anypli.com>
+Date:   Mon Feb 10 16:22:49 2025 +0000
+
+    Initial commit
