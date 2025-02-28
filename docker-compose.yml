@@ -1,11 +1,11 @@
 services:
     laravel.test:
         build:
-            context: './vendor/laravel/sail/runtimes/8.4'
+            context: './vendor/laravel/sail/runtimes/8.2'
             dockerfile: Dockerfile
             args:
                 WWWGROUP: "${WWWGROUP:-1000}"
-        image: 'sail-8.4/app'
+        image: 'sail-8.2/app'
         extra_hosts:
             - 'host.docker.internal:host-gateway'
         ports:
@@ -53,7 +53,7 @@ services:
         ports:
             - "8080:80"
         networks:
-            - sail  
+            - sail
         restart: always
 
 networks:

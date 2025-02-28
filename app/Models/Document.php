@@ -22,5 +22,4 @@ class Document extends Model
     {
         return $this->hasOne(Exam::class);
     }
-
 }
