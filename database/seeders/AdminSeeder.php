@@ -31,7 +31,7 @@ class AdminSeeder extends Seeder
         }
 
         if (!empty($missingConfigs)) {
-            $this->command->error(trans('messages.missing_config'));
+            $this->command->error(trans('messages.missing_config') . implode(', ', $missingConfigs));
             return;
         }
 
