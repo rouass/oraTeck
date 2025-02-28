@@ -8,4 +8,7 @@ return [
     'hospital_created' => 'Hospital added successfully.',
     'hospital_deleted' => 'Hospital deleted successfully.',
     'unauthorized' => 'Unauthorized.',
+    'not_authenticated' => 'Unauthorized. User not authenticated.',
+    'not_admin' => 'Unauthorized. User is not an admin.',
+
 ];

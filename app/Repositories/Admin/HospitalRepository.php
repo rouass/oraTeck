@@ -9,24 +9,42 @@ class HospitalRepository
 {
     public function createHospital(array $data): array
     {
-        $hospital = Hospital::create($data);
-
-        return [
-            'success' => true,
-            'statusCode' => Response::HTTP_CREATED,
-            'message' => trans('messages.hospital_created'),
-            'data' => $hospital,
-        ];
+        try {
+            $hospital = Hospital::create($data);
+    
+            return [
+                'success' => true,
+                'statusCode' => Response::HTTP_CREATED,
+                'message' => trans('messages.hospital_created'),
+                'data' => $hospital,
+            ];
+        } catch (\Exception $e) {
+            return [
+                'success' => false,
+                'statusCode' => Response::HTTP_INTERNAL_SERVER_ERROR,
+                'message' => trans('messages.server_error'),
+                'error' => $e->getMessage(),
+            ];
+        }
     }
-
+    
     public function deleteHospital(Hospital $hospital): array
     {
-        $hospital->delete();
-
-        return [
-            'success' => true,
-            'statusCode' => Response::HTTP_OK,
-            'message' => trans('messages.hospital_deleted'),
-        ];
+        try {
+            $hospital->delete();
+    
+            return [
+                'success' => true,
+                'statusCode' => Response::HTTP_OK,
+                'message' => trans('messages.hospital_deleted'),
+            ];
+        } catch (\Exception $e) {
+            return [
+                'success' => false,
+                'statusCode' => Response::HTTP_INTERNAL_SERVER_ERROR,
+                'message' => trans('messages.server_error'),
+                'error' => $e->getMessage(),
+            ];
+        }
     }
 }

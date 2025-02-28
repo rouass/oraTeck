@@ -7,7 +7,7 @@ use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
 
-class StoreHospitalRequest extends FormRequest
+class AddHospitalRequest extends FormRequest
 {
     public function authorize(): bool
     {
