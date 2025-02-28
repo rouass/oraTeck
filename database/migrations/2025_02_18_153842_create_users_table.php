@@ -6,7 +6,9 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     public function up()
-    {
+    {   
+        $roles = config('constants.roles');
+
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('first_name');
@@ -16,6 +18,7 @@ return new class extends Migration
             $table->unsignedBigInteger('date_of_birth')->nullable();
             $table->string('role');
             $table->string('phone_number');
+            $table->enum('role', array_values($roles))->default('patient');
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
         });

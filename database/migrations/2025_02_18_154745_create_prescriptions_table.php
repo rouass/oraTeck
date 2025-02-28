@@ -17,6 +17,8 @@ class CreatePrescriptionsTable extends Migration
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
             $table->foreign('patient_id')->references('id')->on('patients')->onDelete('cascade');
+            $table->unsignedBigInteger('doctor_id');
+            $table->foreign('doctor_id')->references('id')->on('doctors')->onDelete('cascade');
         });
     }
 
@@ -24,4 +26,5 @@ class CreatePrescriptionsTable extends Migration
     {
         Schema::dropIfExists('prescriptions');
     }
+    
 }
