@@ -5,7 +5,7 @@ return [
     'admin_last_name' => env('ADMIN_LAST_NAME'),
     'admin_email' => env('ADMIN_EMAIL'),
     'admin_password' => env('ADMIN_PASSWORD'),
-    'admin_dob' => env('ADMIN_DOB'),
+    'admin_date_of_birth' => env('ADMIN_DATE_OF_BIRTH'),
     'admin_phone' => env('ADMIN_PHONE'),
 
     'app_url' => env('APP_URL'),
