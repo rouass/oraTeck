@@ -13,6 +13,7 @@ class CreateDocumentsTable extends Migration
             $table->string('title');
             $table->string('file_path');
             $table->unsignedBigInteger('medical_record_id');
+            $table->enum('document_type', ['exam', 'report','other'])->default('report');
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
             $table->foreign('medical_record_id')->references('id')->on('medical_records')->onDelete('cascade');
@@ -23,4 +24,5 @@ class CreateDocumentsTable extends Migration
     {
         Schema::dropIfExists('documents');
     }
+    
 }
