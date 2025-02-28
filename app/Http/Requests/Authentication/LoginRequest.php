@@ -27,7 +27,7 @@ class LoginRequest extends FormRequest
     {
         throw new ValidationException($validator, response()->json([
             'statusCode' => Response::HTTP_UNPROCESSABLE_ENTITY, 
-            'message' => trans('messages.validation_failed'),
+            'message' =>trans('messages.validation_failed'),
             'errors' => $validator->errors(),
         ], Response::HTTP_UNPROCESSABLE_ENTITY));
     }

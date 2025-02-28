@@ -2,14 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Exam extends Model
 {
-    use HasFactory;
-
-    protected $fillable = ['type','result','date_examen'];
+    protected $fillable = ['type', 'result' , 'date_examen'];
 
     public function document()
     {

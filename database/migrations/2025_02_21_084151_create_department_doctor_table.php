@@ -9,6 +9,7 @@ return new class extends Migration {
     {
         Schema::create('department_doctor', function (Blueprint $table) {
             $table->id();
+            $table->boolean('is_active')->default(false);
             $table->foreignId('doctor_id')->constrained()->onDelete('cascade');
             $table->foreignId('department_id')->constrained()->onDelete('cascade');
             $table->unsignedBigInteger('created_at')->nullable();
@@ -20,4 +21,5 @@ return new class extends Migration {
     {
         Schema::dropIfExists('department_doctor');
     }
+    
 };

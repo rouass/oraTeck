@@ -12,6 +12,7 @@ class CreateAllergiesTable extends Migration
             $table->id();
             $table->string('name');
             $table->string('severity');
+            $table->text('description')->nullable();
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
             
@@ -22,4 +23,5 @@ class CreateAllergiesTable extends Migration
     {
         Schema::dropIfExists('allergies');
     }
+    
 }
