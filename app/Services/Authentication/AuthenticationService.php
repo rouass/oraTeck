@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Services\Authentication;
+
+use App\Repositories\Authentication\AuthenticationRepository;
+use App\Exceptions\InvalidCredentialsException;
+use Illuminate\Support\Facades\Log;
+use Symfony\Component\HttpFoundation\Response; 
+
+class AuthenticationService
+{
+    protected AuthenticationRepository $authRepository;
+
+    public function __construct(AuthenticationRepository $authRepository)
+    {
+        $this->authRepository = $authRepository;
+    }
+
+    public function login(array $credentials): array
+    {
+        $data = $this->authRepository->login($credentials);
+
+        if (!$data) {
+            throw new InvalidCredentialsException(trans('messages.invalid_credentials'),Response::HTTP_UNAUTHORIZED);
+        }
+
+        return $data;
+    }
+}

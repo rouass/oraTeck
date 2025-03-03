@@ -1,9 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\API\Authentication\AuthenticationController;
+use App\Http\Controllers\API\Authentication\LoginController;
 
 Route::prefix('auth')->group(function ()
     {
-        Route::post('/login', AuthenticationController::class)->name('auth.login');
+        Route::post('/login', LoginController::class);
     });
