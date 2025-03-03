@@ -6,6 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Contracts\Validation\Validator;
 use Symfony\Component\HttpFoundation\Response; 
+use App\Classes\ApiResponseClass;
 
 class BaseRequest extends FormRequest
 {
@@ -16,10 +17,6 @@ class BaseRequest extends FormRequest
 
     public function failedValidation(Validator $validator)
     {
-        throw new HttpResponseException(response()->json([
-            'success' => false,
-            'message' => trans('messages.validation_errors'),
-            'data' => '',
-        ],  Response::HTTP_UNPROCESSABLE_ENTITY));
+        throw new HttpResponseException(ApiResponseClass::sendResponse(null, trans('messages.validation_errors'),Response::HTTP_UNPROCESSABLE_ENTITY,  false));  
     }
 }
