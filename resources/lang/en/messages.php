@@ -1,8 +1,12 @@
 <?php
 
 return [
-    'missing_config' => 'The following configuration(s) are missing: ',
-    'invalid_email' => 'The email format is invalid.',
-    'admin_creation_failed' => 'Failed to create admin user.',
-    'admin_created' => 'Admin user created successfully!',
+    'auth' => [
+        'login_success' => 'Login successful.',
+    ],
+    'success' => 'Operation successful',
+    'error_occurred' => 'An error occurred',
+    'invalid_credentials' => 'Invalid credentials, please try again.',
+    'validation_errors' => 'An error in validation , fill all data'
+
 ];
