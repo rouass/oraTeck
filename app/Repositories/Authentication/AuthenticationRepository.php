@@ -13,7 +13,8 @@ class AuthenticationRepository implements AuthenticationRepositoryInterface
     {
         $user = User::where('email', $credentials['email'])->first();
 
-        $response = Http::post(config('constants.app_url') . config('constants.passport_url'), [
+        $response = Http::post (/*'http://172.28.49.79:8000/oauth/token'*/
+        config('constants.app_url') . config('constants.passport_url'), [
             'grant_type' => 'password',
             'client_id' => config('constants.passport_password_client_id'),
             'client_secret' => config('constants.passport_password_secret'),

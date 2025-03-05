@@ -26,7 +26,7 @@ class LoginController extends Controller
         } catch (InvalidCredentialsException $ex) {
             return ApiResponseClass::sendResponse(null, $ex->getMessage(), $ex->getCode(),false);
         } catch (\Exception $ex) {
-            return ApiResponseClass::rollback($ex);
+            return ApiResponseClass::rollback($ex, trans('messages.error_occurred'));
         }
     }
 }

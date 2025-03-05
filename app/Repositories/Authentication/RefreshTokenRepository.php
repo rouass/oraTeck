@@ -4,39 +4,30 @@ namespace App\Repositories\Authentication;
 
 use Illuminate\Support\Facades\Http;
 use Symfony\Component\HttpFoundation\Response;
+use App\Interfaces\Authentication\RefreshTokenRepositoryInterface;
 
-class RefreshTokenRepository
+class RefreshTokenRepository implements RefreshTokenRepositoryInterface 
 {
     public function refreshToken(string $refreshToken): array
     {
-        try {
-            $response = Http::post(config('constants.appurl') . config('constants.passporturl'), [
+            $response = Http::post(config('constants.app_url') . config('constants.passport_url'), [
                 'grant_type' => 'refresh_token',
                 'refresh_token' => $refreshToken,
-                'client_id' => config('constants.passportpassword_client_id'),
-                'client_secret' => config('constants.passportpassword_secret'),
+                'client_id' => config('constants.passport_password_client_id'),
+                'client_secret' => config('constants.passport_password_secret'),
             ]);
 
-            if ($response->successful()) {
+            if ($response->failed()) {
                 return [
-                    'statusCode' => Response::HTTP_OK,
-                    'message' => trans('messages.token_refreshed'),
-                    'data' => $response->json(),
+                    'data' => null,
+                    'message' => trans('messages.auth.invalid_refresh_token'), 
+                    'statusCode' => Response::HTTP_UNAUTHORIZED, 
                 ];
             }
-
             return [
-                'statusCode' => Response::HTTP_BAD_REQUEST,
-                'message' => trans('messages.invalid_refresh_token'),
                 'data' => $response->json(),
+                'message' => trans('messages.auth.token_refreshed'),
+                'statusCode' => Response::HTTP_OK,
             ];
-
-        } catch (\Exception $e) {
-            return [
-                'statusCode' => Response::HTTP_BAD_REQUEST, 
-                'message' => trans('messages.invalid_refresh_token'),
-                'data' => [],
-            ];
-        }
     }
 }

@@ -11,12 +11,6 @@ class ApiResponseClass
 {
     public static function rollback($e, $message)
     {
-        DB::rollBack();
-        self::throw($e, $message);
-    }
-
-    public static function throw($e, $message)
-    {
         $message = $message ?? trans('messages.error_occurred');
 
         Log::error('Error: ' . $e->getMessage());
@@ -24,7 +18,7 @@ class ApiResponseClass
         throw new HttpResponseException(response()->json([
             'success' => false,
             'message' => $message,
-        ], Response::HTTP_INTERNAL_SERVER_ERROR));
+        ], Response::HTTP_BAD_REQUEST));
     }
 
     public static function sendResponse($result, $message, $code, $success)
