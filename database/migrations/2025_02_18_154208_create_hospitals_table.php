@@ -22,4 +22,5 @@ class CreateHospitalsTable extends Migration
     {
         Schema::dropIfExists('hospitals');
     }
+    
 }

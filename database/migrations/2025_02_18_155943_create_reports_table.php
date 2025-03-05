@@ -17,6 +17,8 @@ return new class extends Migration
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
             $table->foreignId('document_id')->constrained()->onDelete('cascade');
+            $table->unsignedBigInteger('doctor_id');
+            $table->foreign('doctor_id')->references('id')->on('doctors')->onDelete('cascade');
         });
     }
 
@@ -24,5 +26,5 @@ return new class extends Migration
     {
         Schema::dropIfExists('reports');
     }
-
+    
 };
