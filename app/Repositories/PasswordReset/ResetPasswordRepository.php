@@ -1,34 +1,27 @@
 <?php
+
 namespace App\Repositories\PasswordReset;
 
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Hash;
-use Symfony\Component\HttpFoundation\Response;
+use App\Interfaces\PasswordReset\ResetPasswordRepositoryInterface;
+use App\Exceptions\InvalidCredentialsException;
+use Symfony\Component\HttpFoundation\Response; 
 
-class ResetPasswordRepository
+class ResetPasswordRepository implements ResetPasswordRepositoryInterface
 {
-    public function resetPassword(array $credentials): array
+    public function resetPassword(array $credentials): void
     {
         $status = Password::reset(
             $credentials,
-            function ($user) use ($credentials) {
-                $user->password = Hash::make($credentials['password']);
+            function ($user, $password) {
+                $user->password = Hash::make($password);
                 $user->save();
             }
         );
 
-        if ($status != Password::PASSWORD_RESET) {
-            return [
-                'success' => false,
-                'statusCode' => Response::HTTP_UNPROCESSABLE_ENTITY,
-                'message' => trans($status),
-            ];
+        if ($status !== Password::PASSWORD_RESET) {
+            throw new InvalidCredentialsException(trans($status),Response::HTTP_UNAUTHORIZED);
         }
-
-        return [
-            'success' => true,
-            'statusCode' => Response::HTTP_OK,
-            'message' => trans('messages.password_reset_success'),
-        ];
     }
 }

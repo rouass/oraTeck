@@ -3,6 +3,12 @@
 return [
     'auth' => [
         'login_success' => 'Login successful.',
+        'password_reset_success' => 'Password reset successfully',
+        'password_reset_failed' => 'Password reset failed',
+        'reset_link_sent' => 'Password reset link sent successfully',
+        'reset_link_valid' => 'Reset token is valid',
+        'invalid_token' => 'Invalid reset token',
+        'reset_link_failed' => 'Failed to send reset link'
     ],
     'success' => 'Operation successful',
     'error_occurred' => 'An error occurred',

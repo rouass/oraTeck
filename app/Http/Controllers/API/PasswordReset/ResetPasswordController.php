@@ -3,19 +3,28 @@
 namespace App\Http\Controllers\API\PasswordReset;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\PasswordReset\ResetPasswordRequest;
-use App\Repositories\PasswordReset\ResetPasswordRepository;
-use Illuminate\Http\JsonResponse;
+use App\Services\PasswordReset\ResetPasswordService;
+use App\Classes\ApiResponseClass;
 use Symfony\Component\HttpFoundation\Response;
+use App\Exceptions\InvalidCredentialsException;
+use App\Http\Requests\PasswordReset\ResetPasswordRequest;
 
 class ResetPasswordController extends Controller
 {
-    public function __construct(private ResetPasswordRepository $resetPasswordRepository) {}
 
-    public function __invoke(ResetPasswordRequest $request): JsonResponse
+    public function __construct(private ResetPasswordService $resetPasswordService)
+    {}
+
+    public function __invoke(ResetPasswordRequest $request): Response
     {
-        $data = $this->resetPasswordRepository->resetPassword($request->validated());
-
-        return response()->json($data, $data['statusCode']);
+        try {
+            $this->resetPasswordService->resetPassword($request->validated());
+            
+            return ApiResponseClass::sendResponse(null,trans('messages.auth.password_reset_success'), Response::HTTP_OK, true);
+        } catch (InvalidCredentialsException $ex) {
+            return ApiResponseClass::sendResponse(null, trans('messages.invalid_credentials'), Response::HTTP_UNAUTHORIZED, false);  
+        } catch (\Exception $e) {
+            return ApiResponseClass::rollback($ex);
+        }
     }
 }
