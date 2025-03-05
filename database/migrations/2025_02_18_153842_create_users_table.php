@@ -16,7 +16,6 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('password');
             $table->unsignedBigInteger('date_of_birth')->nullable();
-            $table->string('role');
             $table->string('phone_number');
             $table->enum('role', array_values($roles))->default('patient');
             $table->unsignedBigInteger('created_at')->nullable();
