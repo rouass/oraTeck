@@ -72,7 +72,7 @@ return [
                 'content' => [
                     'application/json' => [
                         'schema' => [
-                            '$ref' => '#/components/schemas/ApiResponse'
+                            '$ref' => '/components/schemas/ApiResponse'
                         ]
                     ]
                 ]
@@ -82,7 +82,7 @@ return [
                 'content' => [
                     'application/json' => [
                         'schema' => [
-                            '$ref' => '#/components/schemas/ApiResponse'
+                            '$ref' => '/components/schemas/ApiResponse'
                         ]
                     ]
                 ]

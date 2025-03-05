@@ -57,17 +57,17 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/ApiResponse"
+                                    "$ref": "/components/schemas/ApiResponse"
                                 }
                             }
                         }
                     },
                     "401": {
-                        "description": "invalid credentials",
+                        "description": "invalid redentials",
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/ApiResponse"
+                                    "$ref": "/components/schemas/ApiResponse"
                                 }
                             }
                         }
@@ -77,7 +77,7 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/ApiResponse"
+                                    "$ref": "/components/schemas/ApiResponse"
                                 }
                             }
                         }

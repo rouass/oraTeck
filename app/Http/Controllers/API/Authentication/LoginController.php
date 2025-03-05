@@ -26,17 +26,17 @@ use Symfony\Component\HttpFoundation\Response;
  *     @OA\Response(
  *         response=Response::HTTP_OK,
  *         description="login success",
- *         @OA\JsonContent(ref="#/components/schemas/ApiResponse")
+ *         @OA\JsonContent(ref="/components/schemas/ApiResponse")
  *     ),
  *     @OA\Response(
  *         response=Response::HTTP_UNAUTHORIZED,
- *         description="invalid credentials",
- *         @OA\JsonContent(ref="#/components/schemas/ApiResponse")
+ *         description="invalid redentials",
+ *         @OA\JsonContent(ref="/components/schemas/ApiResponse")
  *     ),
  *     @OA\Response(
  *         response=Response::HTTP_INTERNAL_SERVER_ERROR,
  *         description="error_occurred",
- *         @OA\JsonContent(ref="#/components/schemas/ApiResponse")
+ *         @OA\JsonContent(ref="/components/schemas/ApiResponse")
  *     )
  * )
  * 
