@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\API\PasswordReset;
+namespace App\Http\Controllers\PasswordReset;
 
 use App\Http\Controllers\Controller;
 use App\Services\PasswordReset\ResetPasswordService;
@@ -24,7 +24,7 @@ class ResetPasswordController extends Controller
         } catch (InvalidCredentialsException $ex) {
             return ApiResponseClass::sendResponse(null, trans('messages.invalid_credentials'), Response::HTTP_UNAUTHORIZED, false);  
         } catch (\Exception $e) {
-            return ApiResponseClass::rollback($ex);
+            return ApiResponseClass::rollback($ex,trans('messages.error_occurred'));
         }
     }
 }

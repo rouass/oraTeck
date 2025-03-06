@@ -8,7 +8,13 @@ return [
         'reset_link_sent' => 'Password reset link sent successfully',
         'reset_link_valid' => 'Reset token is valid',
         'invalid_token' => 'Invalid reset token',
-        'reset_link_failed' => 'Failed to send reset link'
+        'reset_link_failed' => 'Failed to send reset link',
+        'logout_success'=> 'logout success',
+        'unauthenticated'=>'Unauthenticated',
+        'logout_failed'=>'Logout failed',
+        'invalid_refresh_token' =>'invalid refresh token',
+        'token_refreshed' =>'Token refreshed',
+        'failed_to_refresh_token'=>'failed to refresh token'
     ],
     'success' => 'Operation successful',
     'error_occurred' => 'An error occurred',

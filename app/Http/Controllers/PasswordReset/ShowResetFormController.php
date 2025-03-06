@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\API\PasswordReset;
+namespace App\Http\Controllers\PasswordReset;
 
 use App\Http\Controllers\Controller;
 use App\Classes\ApiResponseClass;
