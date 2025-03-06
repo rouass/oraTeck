@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\API\Authentication;
+namespace App\Http\Controllers\Authentication;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Authentication\LoginRequest;
@@ -72,7 +72,7 @@ class LoginController extends Controller
         } catch (InvalidCredentialsException $ex) {
             return ApiResponseClass::sendResponse(null, trans('messages.invalid_credentials'), Response::HTTP_UNAUTHORIZED, false);
         } catch (\Exception $ex) {
-            return ApiResponseClass::rollback($ex);
+            return ApiResponseClass::rollback($ex, trans('messages.error_occurred'));
         }
     }
 }

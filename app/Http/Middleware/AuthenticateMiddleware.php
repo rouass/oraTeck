@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Classes\ApiResponseClass;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Http\JsonResponse; 
+
 
 class AuthenticateMiddleware
 {
