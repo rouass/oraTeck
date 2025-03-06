@@ -34,4 +34,21 @@ class AuthenticationRepository implements AuthenticationRepositoryInterface
             'refresh_token' => $tokenData['refresh_token'],
         ];
     }
+
+    public function refreshToken(string $refreshToken): ?array
+    {
+        $response = Http::post(config('constants.app_url') . config('constants.passport_url'), [
+            'grant_type' => 'refresh_token',
+            'refresh_token' => $refreshToken,
+            'client_id' => config('constants.passport_password_client_id'),
+            'client_secret' => config('constants.passport_password_secret'),
+            'scope' => '',
+        ]);
+
+        if ($response->successful()) {
+            return $response->json();
+        }
+
+        return null;
+    }
 }

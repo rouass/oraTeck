@@ -26,4 +26,16 @@ class AuthenticationService
 
         return $data;
     }
+
+    public function refreshToken(string $refreshToken): array
+    {
+        $response = $this->authRepository->refreshToken($refreshToken);
+
+        if ($response) {
+            return $response;
+        }
+
+        throw new InvalidCredentialsException(trans('messages.auth.failed_to_refresh_token'), Response::HTTP_BAD_REQUEST);
+    }
+
 }

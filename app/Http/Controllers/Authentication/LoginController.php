@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\API\Authentication;
+namespace App\Http\Controllers\Authentication;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Authentication\LoginRequest;

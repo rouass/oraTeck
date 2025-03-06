@@ -1,8 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\API\Authentication\LoginController;
-use App\Http\Controllers\API\Authentication\RefreshTokenController;
+use App\Http\Controllers\Authentication\LoginController;
+use App\Http\Controllers\Authentication\RefreshTokenController;
 
 Route::prefix('auth')->group(function ()
     {
