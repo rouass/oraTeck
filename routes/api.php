@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\API\Authentication\LoginController;
+use App\Http\Controllers\Authentication\LoginController;
 
 Route::prefix('auth')->group(function ()
     {

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\API\Authentication;
+namespace App\Http\Controllers\Authentication;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Authentication\LoginRequest;
@@ -18,28 +18,22 @@ use OpenApi\Attributes as OA;
 )]
 #[OA\RequestBody(
     required: true,
-    content: new OA\JsonContent(
-        required: ['email', 'password'],
-        properties: [
-            new OA\Property(property: 'email', type: 'string', example: 'user@example.com'),
-            new OA\Property(property: 'password', type: 'string', example: 'password123'),
-        ]
-    )
+    content: new OA\JsonContent(ref: '#/components/schemas/LoginRequest')
 )]
 #[OA\Response(
     response: Response::HTTP_OK,
     description: 'Login success',
-    content: new OA\JsonContent(ref: '/components/schemas/ApiResponse')
+    content: new OA\JsonContent(ref: '#/components/schemas/ApiResponse')
 )]
 #[OA\Response(
     response: Response::HTTP_UNAUTHORIZED,
     description: 'Invalid credentials',
-    content: new OA\JsonContent(ref: '/components/schemas/ApiResponse')
+    content: new OA\JsonContent(ref: '#/components/schemas/ApiResponse')
 )]
 #[OA\Response(
     response: Response::HTTP_INTERNAL_SERVER_ERROR,
     description: 'Error occurred',
-    content: new OA\JsonContent(ref: '/components/schemas/ApiResponse')
+    content: new OA\JsonContent(ref: '#/components/schemas/ApiResponse')
 )]
 class LoginController extends Controller
 {
