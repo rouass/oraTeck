@@ -7,54 +7,40 @@ use App\Http\Requests\Authentication\LoginRequest;
 use App\Services\Authentication\AuthenticationService;
 use App\Classes\ApiResponseClass;
 use App\Exceptions\InvalidCredentialsException;
-use Symfony\Component\HttpFoundation\Response; 
+use Symfony\Component\HttpFoundation\Response;
+use OpenApi\Attributes as OA;
 
-/**
- * @OA\Post(
- *     path="/api/auth/login",
- *     summary="User login",
- *     description="Authenticate a user and return an access token.",
- *     tags={"Authentication"},
- *     @OA\RequestBody(
- *         required=true,
- *         @OA\JsonContent(
- *             required={"email", "password"},
- *             @OA\Property(property="email", type="string", example="user@example.com"),
- *             @OA\Property(property="password", type="string", example="password123")
- *         )
- *     ),
- *     @OA\Response(
- *         response=Response::HTTP_OK,
- *         description="login success",
- *         @OA\JsonContent(ref="#/components/schemas/ApiResponse")
- *     ),
- *     @OA\Response(
- *         response=Response::HTTP_UNAUTHORIZED,
- *         description="invalid credentials",
- *         @OA\JsonContent(ref="#/components/schemas/ApiResponse")
- *     ),
- *     @OA\Response(
- *         response=Response::HTTP_INTERNAL_SERVER_ERROR,
- *         description="error_occurred",
- *         @OA\JsonContent(ref="#/components/schemas/ApiResponse")
- *     )
- * )
- * 
- * @OA\Schema(
- *     schema="ApiResponse",
- *     type="object",
- *     @OA\Property(property="success", type="boolean", example=true),
- *     @OA\Property(property="message", type="string", example="Login successful"),
- *     @OA\Property(
- *         property="data",
- *         type="object",
- *         @OA\Property(property="user_id", type="integer", example=1),
- *         @OA\Property(property="role", type="string", example="admin"),
- *         @OA\Property(property="token", type="string", example="ey.."),
- *         @OA\Property(property="refresh_token", type="string", example="e2..")
- *     )
- * )
- */
+#[OA\Post(
+    path: '/api/auth/login',
+    summary: 'User login',
+    description: 'Authenticate a user and return an access token.',
+    tags: ['Authentication'],
+)]
+#[OA\RequestBody(
+    required: true,
+    content: new OA\JsonContent(
+        required: ['email', 'password'],
+        properties: [
+            new OA\Property(property: 'email', type: 'string', example: 'user@example.com'),
+            new OA\Property(property: 'password', type: 'string', example: 'password123'),
+        ]
+    )
+)]
+#[OA\Response(
+    response: Response::HTTP_OK,
+    description: 'Login success',
+    content: new OA\JsonContent(ref: '/components/schemas/ApiResponse')
+)]
+#[OA\Response(
+    response: Response::HTTP_UNAUTHORIZED,
+    description: 'Invalid credentials',
+    content: new OA\JsonContent(ref: '/components/schemas/ApiResponse')
+)]
+#[OA\Response(
+    response: Response::HTTP_INTERNAL_SERVER_ERROR,
+    description: 'Error occurred',
+    content: new OA\JsonContent(ref: '/components/schemas/ApiResponse')
+)]
 class LoginController extends Controller
 {
     protected AuthenticationService $authService;
