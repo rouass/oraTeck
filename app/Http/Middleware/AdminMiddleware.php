@@ -6,6 +6,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
+use App\Classes\ApiResponseClass;
 
 class AdminMiddleware
 {
@@ -14,19 +15,11 @@ class AdminMiddleware
         $user = Auth::guard('api')->user();
 
         if (!$user) {
-            return response()->json([
-                'success' => false,
-                'statusCode' => Response::HTTP_FORBIDDEN,
-                'message' => trans('messages.not_authenticated'),
-            ], Response::HTTP_FORBIDDEN);
+            return ApiResponseClass::sendResponse(null, trans('messages.auth.not_authenticated'), Response::HTTP_FORBIDDEN, false);
         }
 
         if ($user->role !== 'admin') {
-            return response()->json([
-                'success' => false,
-                'statusCode' => Response::HTTP_FORBIDDEN,
-                'message' => trans('messages.not_admin'),
-            ], Response::HTTP_FORBIDDEN);
+            return ApiResponseClass::sendResponse(null, trans('messages.admin.not_admin'), Response::HTTP_FORBIDDEN, false);
         }
 
         return $next($request);

@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\API\Authentication\LoginController;
+use App\Http\Controllers\Authentication\LoginController;
 use App\Http\Controllers\Admin\Hospital\AddHospitalController;
 use App\Http\Controllers\Admin\Hospital\DeleteHospitalController;
 

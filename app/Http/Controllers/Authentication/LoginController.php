@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\API\Authentication;
+namespace App\Http\Controllers\Authentication;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Authentication\LoginRequest;
@@ -26,17 +26,17 @@ use Symfony\Component\HttpFoundation\Response;
  *     @OA\Response(
  *         response=Response::HTTP_OK,
  *         description="login success",
- *         @OA\JsonContent(ref="/components/schemas/ApiResponse")
+ *         @OA\JsonContent(ref="#/components/schemas/ApiResponse")
  *     ),
  *     @OA\Response(
  *         response=Response::HTTP_UNAUTHORIZED,
- *         description="invalid redentials",
- *         @OA\JsonContent(ref="/components/schemas/ApiResponse")
+ *         description="invalid credentials",
+ *         @OA\JsonContent(ref="#/components/schemas/ApiResponse")
  *     ),
  *     @OA\Response(
  *         response=Response::HTTP_INTERNAL_SERVER_ERROR,
  *         description="error_occurred",
- *         @OA\JsonContent(ref="/components/schemas/ApiResponse")
+ *         @OA\JsonContent(ref="#/components/schemas/ApiResponse")
  *     )
  * )
  * 

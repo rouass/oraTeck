@@ -3,18 +3,28 @@
 namespace App\Http\Controllers\Admin\Hospital;
 
 use App\Http\Controllers\Controller;
-use App\Repositories\Admin\HospitalRepository;
+use App\Services\Admin\HospitalService;
 use Illuminate\Http\JsonResponse;
-use App\Models\Hospital as HospitalModel ;
+use App\Models\Hospital;
+use App\Classes\ApiResponseClass;
+use Symfony\Component\HttpFoundation\Response;
 
 class DeleteHospitalController extends Controller
 {
-    public function __construct(private HospitalRepository $hospitalRepository) {}
+    private HospitalService $hospitalService;
 
-    public function __invoke(HospitalModel $hospital): JsonResponse
+    public function __construct(HospitalService $hospitalService)
     {
-        $data = $this->hospitalRepository->deleteHospital($hospital);
+        $this->hospitalService = $hospitalService;
+    }
 
-        return response()->json($data, $data['statusCode']);
+    public function __invoke(int $hospitalId): JsonResponse
+    {
+        try {
+        $data= $this->hospitalService->removeHospital($hospitalId);
+        return ApiResponseClass::sendResponse($data, trans('messages.admin.hospital_deleted'), Response::HTTP_OK, true);
+        } catch (\Exception $ex) {
+            return ApiResponseClass::rollback($ex,trans('messages.error_occurred'));
+        }
     }
 }

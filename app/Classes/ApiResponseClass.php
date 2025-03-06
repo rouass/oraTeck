@@ -13,7 +13,7 @@ class ApiResponseClass
     {
         $message = $message ?? trans('messages.error_occurred');
 
-        Log::error('Error: ' . $e->getMessage());
+        Log::error('Error: '. $e->getMessage());
 
         throw new HttpResponseException(response()->json([
             'success' => false,

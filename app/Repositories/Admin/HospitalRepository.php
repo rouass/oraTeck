@@ -4,47 +4,20 @@ namespace App\Repositories\Admin;
 
 use App\Models\Hospital;
 use Symfony\Component\HttpFoundation\Response;
+use App\Interfaces\Admin\HospitalRepositoryInterface;
+use Illuminate\Http\JsonResponse; 
+use App\Exceptions\InvalidCredentialsException;
 
-class HospitalRepository
+class HospitalRepository implements HospitalRepositoryInterface 
 {
-    public function createHospital(array $data): array
+    public function createHospital(array $data): Hospital
     {
-        try {
-            $hospital = Hospital::create($data);
-    
-            return [
-                'success' => true,
-                'statusCode' => Response::HTTP_CREATED,
-                'message' => trans('messages.hospital_created'),
-                'data' => $hospital,
-            ];
-        } catch (\Exception $e) {
-            return [
-                'success' => false,
-                'statusCode' => Response::HTTP_INTERNAL_SERVER_ERROR,
-                'message' => trans('messages.server_error'),
-                'error' => $e->getMessage(),
-            ];
-        }
+        return Hospital::create($data);
     }
-    
-    public function deleteHospital(Hospital $hospital): array
+
+    public function deleteHospital(int $hospitalId): void
     {
-        try {
-            $hospital->delete();
-    
-            return [
-                'success' => true,
-                'statusCode' => Response::HTTP_OK,
-                'message' => trans('messages.hospital_deleted'),
-            ];
-        } catch (\Exception $e) {
-            return [
-                'success' => false,
-                'statusCode' => Response::HTTP_INTERNAL_SERVER_ERROR,
-                'message' => trans('messages.server_error'),
-                'error' => $e->getMessage(),
-            ];
-        }
+        $hospital = Hospital::findOrFail($hospitalId);
+        $hospital->delete();
     }
 }
