@@ -7,3 +7,5 @@ Route::prefix('auth')->group(function ()
     {
         Route::post('/login', LoginController::class);
     });
+
+    require __DIR__ . '/admin/hospital.php';

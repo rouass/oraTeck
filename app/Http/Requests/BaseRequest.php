@@ -17,6 +17,12 @@ class BaseRequest extends FormRequest
 
     public function failedValidation(Validator $validator)
     {
-        throw new HttpResponseException(ApiResponseClass::sendResponse(null, trans('messages.validation_errors'),Response::HTTP_UNPROCESSABLE_ENTITY,  false));  
+        throw new HttpResponseException(
+            response()->json([
+                'success' => false,
+                'message' => 'Validation errors',
+                'errors' => $validator->errors(),
+            ], Response::HTTP_UNPROCESSABLE_ENTITY)
+        );
     }
 }
