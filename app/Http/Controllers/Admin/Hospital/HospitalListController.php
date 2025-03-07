@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers\Admin\Hospital;
 
-use App\Http\Requests\Admin\HospitalListRequest;
-use App\Services\HospitalService;
+use App\Http\Requests\Admin\Hospital\HospitalListRequest;
+use App\Services\Admin\HospitalService;
 use Illuminate\Http\JsonResponse;
+use App\Classes\ApiResponseClass;
 use Symfony\Component\HttpFoundation\Response;
 
 class HospitalListController
@@ -24,7 +25,7 @@ class HospitalListController
             $hospitals = $this->hospitalService->getAllHospitals($filters, $perPage);
             return ApiResponseClass::sendResponse($hospitals, trans('messages.admin.hospital_list'), Response::HTTP_OK, true);
         } catch (\Exception $e) {
-        return ApiResponseClass::rollback($e, trans('messages.error_occurred'));
+            return ApiResponseClass::rollback($e, trans('messages.error_occurred'));
         }
     }
 }

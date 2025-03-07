@@ -21,7 +21,7 @@ class BaseService
     }
 
     public function findById($id)
-    {
+    {   
         $record = $this->repository->findById($id);
         if (!$record) {
             throw new HandlerException("Record not found");
@@ -31,15 +31,18 @@ class BaseService
 
     public function create(array $data)
     {
+        DB::beginTransaction();
         try {
             return $this->repository->create($data);
+            DB::commit();
         } catch (\Exception $e) {
-            ApiResponseClass::rollback($e, "Failed to create record");
+            DB::rollback();
+            throw new \Exception(trans('messages.error_occurred'));
         }
     }
 
     public function update($id, array $data)
-    {
+    {   
         $record = $this->findById($id);
         return $this->repository->update($id, $data);
     }

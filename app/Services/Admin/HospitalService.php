@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use App\Exceptions\InvalidCredentialsException;
+use Symfony\Component\HttpFoundation\Response;
 
 class HospitalService
 {
@@ -24,11 +25,11 @@ class HospitalService
 
     public function getHospitalById(int $id): ?Model
     {
-        $hospital = $this->hospitalRepository->find($id);
+        $hospital = $this->hospitalRepository->findById($id);
         if (!$hospital) {
-            throw new InvalidCredentialsException(trans('messages.admin.hospital_not_found'));
+            throw new InvalidCredentialsException(trans('messages.admin.hospital_not_found'), Response::HTTP_BAD_REQUEST);
         }
-        return $hospital;
+        return $hospital; 
     }
 
     public function createHospital(array $data): Model
