@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers\Admin\Hospital;
 
-use  App\Http\Requests\Admin\Hospital\HospitalCreateRequest;
-use App\Services\HospitalService;
+use App\Http\Requests\Admin\Hospital\HospitalCreateRequest;
+use App\Services\Admin\HospitalService;
 use Illuminate\Http\JsonResponse;
 use App\Classes\ApiResponseClass;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Validation\ValidationException;
 
 class HospitalCreateController
 {
@@ -22,6 +23,8 @@ class HospitalCreateController
         try {
             $hospital = $this->hospitalService->createHospital($request->validated());
             return ApiResponseClass::sendResponse($hospital, trans('messages.admin.hospital_created'), Response::HTTP_CREATED, true);
+        } catch (ValidationException $e) {
+            return ApiResponseClass::sendResponse(['errors' => $e->errors()],trans('messages.validation_errors'),Response::HTTP_UNPROCESSABLE_ENTITY,false);
         } catch (\Exception $e) {
             return ApiResponseClass::rollback($e, trans('messages.error_occurred'));
         }

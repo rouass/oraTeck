@@ -2,9 +2,10 @@
 
 namespace App\Http\Requests\Admin\Hospital;
 
-use Illuminate\Foundation\Http\FormRequest;
+use App\Http\Requests\BaseRequest;
 
-class HospitalCreateRequest extends FormRequest
+
+class HospitalCreateRequest extends BaseRequest
 {
     public function authorize(): bool
     {
@@ -15,7 +16,7 @@ class HospitalCreateRequest extends FormRequest
     {
         return [
             'name'    => 'required|string|max:255',
-            'address' => 'required|string|max:500',
+            'address' => 'required|string|max:255',
             'email'   => 'required|email|unique:hospitals,email',
         ];
     }

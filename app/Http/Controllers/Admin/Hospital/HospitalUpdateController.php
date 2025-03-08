@@ -3,8 +3,9 @@
 namespace App\Http\Controllers\Admin\Hospital;
 
 use  App\Http\Requests\Admin\Hospital\HospitalUpdateRequest;
-use App\Services\HospitalService;
+use App\Services\Admin\HospitalService;
 use Illuminate\Http\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
 use App\Classes\ApiResponseClass;
 
 class HospitalUpdateController
