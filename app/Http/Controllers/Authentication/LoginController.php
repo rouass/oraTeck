@@ -18,28 +18,22 @@ use OpenApi\Attributes as OA;
 )]
 #[OA\RequestBody(
     required: true,
-    content: new OA\JsonContent(
-        required: ['email', 'password'],
-        properties: [
-            new OA\Property(property: 'email', type: 'string', example: 'user@example.com'),
-            new OA\Property(property: 'password', type: 'string', example: 'password123'),
-        ]
-    )
+    content: new OA\JsonContent(ref: '#/components/schemas/LoginRequest')
 )]
 #[OA\Response(
     response: Response::HTTP_OK,
     description: 'Login success',
-    content: new OA\JsonContent(ref: '/components/schemas/ApiResponse')
+    content: new OA\JsonContent(ref: '#/components/schemas/ApiResponse')
 )]
 #[OA\Response(
     response: Response::HTTP_UNAUTHORIZED,
     description: 'Invalid credentials',
-    content: new OA\JsonContent(ref: '/components/schemas/ApiResponse')
+    content: new OA\JsonContent(ref: '#/components/schemas/ApiResponse')
 )]
 #[OA\Response(
     response: Response::HTTP_INTERNAL_SERVER_ERROR,
     description: 'Error occurred',
-    content: new OA\JsonContent(ref: '/components/schemas/ApiResponse')
+    content: new OA\JsonContent(ref: '#/components/schemas/ApiResponse')
 )]
 class LoginController extends Controller
 {
@@ -58,7 +52,7 @@ class LoginController extends Controller
         } catch (InvalidCredentialsException $ex) {
             return ApiResponseClass::sendResponse(null, trans('messages.invalid_credentials'), Response::HTTP_UNAUTHORIZED, false);
         } catch (\Exception $ex) {
-            return ApiResponseClass::rollback($ex);
+            return ApiResponseClass::rollback($ex, trans('messages.invalid_credentials'));
         }
     }
 }

@@ -3,21 +3,13 @@
 namespace App\Repositories\Admin;
 
 use App\Models\Hospital;
-use Symfony\Component\HttpFoundation\Response;
-use App\Interfaces\Admin\HospitalRepositoryInterface;
-use Illuminate\Http\JsonResponse; 
-use App\Exceptions\InvalidCredentialsException;
+use App\Repositories\BaseRepository;
+use Illuminate\Pagination\LengthAwarePaginator;
 
-class HospitalRepository implements HospitalRepositoryInterface 
+class HospitalRepository extends BaseRepository
 {
-    public function createHospital(array $data): Hospital
+    public function __construct(Hospital $hospital)
     {
-        return Hospital::create($data);
-    }
-
-    public function deleteHospital(int $hospitalId): void
-    {
-        $hospital = Hospital::findOrFail($hospitalId);
-        $hospital->delete();
+        parent::__construct($hospital);
     }
 }

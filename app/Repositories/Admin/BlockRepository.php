@@ -3,30 +3,13 @@
 namespace App\Repositories\Admin;
 
 use App\Models\Block;
-use Symfony\Component\HttpFoundation\Response;
+use App\Repositories\BaseRepository;
+use Illuminate\Pagination\LengthAwarePaginator;
 
-class BlockRepository
+class BlockRepository extends BaseRepository
 {
-    public function createBlock(array $data): array
+    public function __construct(Block $block)
     {
-        $block = Block::create($data);
-
-        return [
-            'success' => true,
-            'statusCode' => Response::HTTP_CREATED,
-            'message' => trans('messages.block_created'),
-            'data' => $block,
-        ];
-    }
-
-    public function deleteBlock(Block $block): array
-    {
-        $block->delete();
-
-        return [
-            'success' => true,
-            'statusCode' => Response::HTTP_OK,
-            'message' => trans('messages.block_deleted'),
-        ];
+        parent::__construct($block);
     }
 }
