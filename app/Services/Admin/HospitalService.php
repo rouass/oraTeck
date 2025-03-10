@@ -38,7 +38,7 @@ class HospitalService
     {
         $hospital = $this->hospitalRepository->update($id, $data);
         if (!$hospital) {
-            throw new InvalidCredentialsException(trans('messages.admin.hospital_not_found'));
+            throw new InvalidCredentialsException(trans('messages.admin.hospital_not_found'), Response::HTTP_BAD_REQUEST);
         }
         return $hospital;
     }
@@ -47,7 +47,7 @@ class HospitalService
     {
         $deleted = $this->hospitalRepository->delete($id);
         if (!$deleted) {
-            throw new InvalidCredentialsException(trans('messages.admin.hospital_not_found'));
+            throw new InvalidCredentialsException(trans('messages.admin.hospital_not_found'), Response::HTTP_BAD_REQUEST);
         }
         return $deleted;
     }
