@@ -31,7 +31,7 @@ use OpenApi\Attributes as OA;
     content: new OA\JsonContent(ref: '#/components/schemas/ApiResponse')
 )]
 #[OA\Response(
-    response: Response::HTTP_INTERNAL_SERVER_ERROR,
+    response: Response::HTTP_BAD_REQUEST,
     description: 'Error occurred',
     content: new OA\JsonContent(ref: '#/components/schemas/ApiResponse')
 )]
@@ -52,7 +52,7 @@ class LoginController extends Controller
         } catch (InvalidCredentialsException $ex) {
             return ApiResponseClass::sendResponse(null, trans('messages.invalid_credentials'), Response::HTTP_UNAUTHORIZED, false);
         } catch (\Exception $ex) {
-            return ApiResponseClass::throwError($ex, trans('messages.error_occurred'));
+            return ApiResponseClass::throwError($ex);
         }
     }
 }
