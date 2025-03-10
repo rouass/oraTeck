@@ -8,20 +8,10 @@ use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 use App\Classes\ApiResponseClass;
 
-class AdminMiddleware
+class AdminMiddleware extends RoleMiddleware 
 {
     public function handle(Request $request, Closure $next)
     {
-        $user = Auth::guard('api')->user();
-
-        if (!$user) {
-            return ApiResponseClass::sendResponse(null, trans('messages.auth.not_authenticated'), Response::HTTP_FORBIDDEN, false);
-        }
-
-        if ($user->role !== 'admin') {
-            return ApiResponseClass::sendResponse(null, trans('messages.admin.not_admin'), Response::HTTP_FORBIDDEN, false);
-        }
-
-        return $next($request);
+        return parent::handle($request, $next, 'admin');
     }
 }
