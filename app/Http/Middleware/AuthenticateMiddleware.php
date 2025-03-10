@@ -12,14 +12,10 @@ class AuthenticateMiddleware
 {
     public function handle(Request $request, Closure $next)
     {
-        try {
-            if (!auth('api')->check()) {
-                return ApiResponseClass::sendResponse(null, trans('messages.auth.unauthenticated'), Response::HTTP_UNAUTHORIZED, false);
-            }
-
-            return $next($request); 
-        } catch (\Exception $e) {
-            return ApiResponseClass::sendResponse(null, trans('messages.error_occurred'), Response::HTTP_BAD_REQUEST, false);
+        if (Auth::guard('api')->user()->role !== 'admin') {
+            return ApiResponseClass::sendResponse(null,trans('messages.admin.not_admin'),Response::HTTP_FORBIDDEN,false);
         }
+
+        return $next($request);
     }
 }
