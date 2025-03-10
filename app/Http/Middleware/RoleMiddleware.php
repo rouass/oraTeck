@@ -10,7 +10,7 @@ use App\Classes\ApiResponseClass;
 
 class RoleMiddleware
 {
-    public function handle(Request $request, Closure $next, $role)
+    public function handle(Request $request, $role)
     {
         $user = Auth::guard('api')->user();
 

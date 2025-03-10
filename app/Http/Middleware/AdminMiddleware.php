@@ -12,6 +12,6 @@ class AdminMiddleware extends RoleMiddleware
 {
     public function handle(Request $request, Closure $next)
     {
-        return parent::handle($request, $next, 'admin');
+        return parent::handle($request, 'admin');
     }
 }

@@ -14,9 +14,5 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
         Passport::routes();
-
-        Gate::define('isAdmin', function (User $user) {
-            return $user->role === 'admin';
-        });
     }
 }    
