@@ -26,7 +26,7 @@ class BlockUpdateController
         } catch (InvalidCredentialsException $e) {
             return ApiResponseClass::sendResponse(null,$e->getMessage(),Response::HTTP_NOT_FOUND,false);
         } catch (\Exception $e) {
-            return ApiResponseClass::rollback($e, trans('messages.error_occurred'));
+            return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }
     }
 }

@@ -26,7 +26,7 @@ class HospitalCreateController
         } catch (ValidationException $e) {
             return ApiResponseClass::sendResponse(['errors' => $e->errors()],trans('messages.validation_errors'),Response::HTTP_UNPROCESSABLE_ENTITY,false);
         } catch (\Exception $e) {
-            return ApiResponseClass::rollback($e, trans('messages.error_occurred'));
+            return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }
     }
 }

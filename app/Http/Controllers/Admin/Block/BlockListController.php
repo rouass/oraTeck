@@ -25,7 +25,7 @@ class BlockListController
         $blocks = $this->blockService->getAllBlocks($filters, $perPage);
         return ApiResponseClass::sendResponse($blocks, trans('messages.admin.block_list'),Response::HTTP_OK,true);
     }catch (\Exception $e) {
-        return ApiResponseClass::rollback($e, trans('messages.error_occurred'));
+        return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
     }
 }
 }
