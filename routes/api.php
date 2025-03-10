@@ -12,3 +12,4 @@ Route::prefix('auth')->group(function ()
         Route::post('/logout', LogoutController::class)->middleware(AuthenticateMiddleware::class);
         Route::post('/refresh-token', RefreshTokenController::class);
     });
+    require __DIR__ . '/admin/hospital.php';

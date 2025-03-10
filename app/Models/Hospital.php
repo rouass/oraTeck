@@ -12,5 +12,16 @@ class Hospital extends Model
     {
         return $this->hasMany(Block::class);
     }
+    protected $casts = [
+        'created_at' => 'integer',
+        'updated_at' => 'integer',
+    ];
+
+    public $timestamps = true;
+    
+    public function fromDateTime($value)
+    {
+        return $value ? strtotime($value) : null;
+    }
 
 }
