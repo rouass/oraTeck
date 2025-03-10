@@ -20,7 +20,7 @@ class SendResetLinkController extends Controller
         } catch (InvalidCredentialsException $e) { 
             return ApiResponseClass::sendResponse(null,$e->getMessage(),$e->getCode(),false);
         } catch (\Exception $e) {
-            return ApiResponseClass::rollback($e);
+            return ApiResponseClass::throwError($e);
         }
     }
 }
