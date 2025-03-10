@@ -5,6 +5,12 @@ return [
         'login_success' => 'Login successful.',
         'unauthorized' => 'Unauthorized.',
         'not_authenticated' => 'Unauthorized. User not authenticated.',
+        'logout_success'=> 'logout success',
+        'unauthenticated'=>'Unauthenticated',
+        'logout_failed'=>'Logout failed',
+        'invalid_refresh_token' =>'invalid refresh token',
+        'token_refreshed' =>'Token refreshed',
+        'failed_to_refresh_token'=>'failed to refresh token'
     ],
     'admin' => [
         'not_admin' => 'Unauthorized. User is not an admin.',
