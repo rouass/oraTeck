@@ -18,13 +18,7 @@ use OpenApi\Attributes as OA;
 )]
 #[OA\RequestBody(
     required: true,
-    content: new OA\JsonContent(
-        required: ['email', 'password'],
-        properties: [
-            new OA\Property(property: 'email', type: 'string', example: 'user@example.com'),
-            new OA\Property(property: 'password', type: 'string', example: 'password123'),
-        ]
-    )
+    content: new OA\JsonContent(ref: '#/components/schemas/LoginRequest')
 )]
 #[OA\Response(
     response: Response::HTTP_OK,

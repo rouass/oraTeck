@@ -52,7 +52,7 @@ class AuthenticationRepository implements AuthenticationRepositoryInterface
         return null;
     }
 
-    public function logout(): array
+    public function logout():void
     {
         if (!auth('api')->check()) {
             throw new InvalidCredentialsException(trans('messages.auth.logout_failed'),Response::HTTP_UNAUTHORIZED);
@@ -60,6 +60,5 @@ class AuthenticationRepository implements AuthenticationRepositoryInterface
 
         auth('api')->user()->token()->revoke();
 
-        return [];
     }
 }

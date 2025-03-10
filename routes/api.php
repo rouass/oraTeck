@@ -5,15 +5,19 @@ use App\Http\Controllers\Authentication\LoginController;
 use App\Http\Controllers\PasswordReset\SendResetLinkController;
 use App\Http\Controllers\PasswordReset\ShowResetFormController;
 use App\Http\Controllers\PasswordReset\ResetPasswordController;
+use App\Http\Controllers\Authentication\RefreshTokenController;
+use App\Http\Controllers\Authentication\LogoutController;
+use App\Http\Middleware\AuthenticateMiddleware ;
 
 Route::prefix('auth')->group(function ()
     {
         Route::post('/login', LoginController::class);
+        Route::post('/logout', LogoutController::class)->middleware(AuthenticateMiddleware::class);
+        Route::post('/refresh-token', RefreshTokenController::class);
     });
 
-
 Route::prefix('password')->group(function () {
-        Route::post('/send-reset-link', SendResetLinkController::class)->name('password.email');
-        Route::get('/reset/{token}', ShowResetFormController::class)->name('password.reset');
+        Route::post('/send-reset-link', SendResetLinkController::class);
+        Route::get('/reset/{token}', ShowResetFormController::class);
         Route::post('/reset', ResetPasswordController::class);
     });
