@@ -23,7 +23,7 @@ class RefreshTokenController extends Controller
             $data = $this->AuthenticationService->refreshToken($request->validated()['refresh_token']);
             return ApiResponseClass::sendResponse($data, 'Token refreshed successfully', Response::HTTP_OK, true);
         } catch (\Exception $ex) {
-            return ApiResponseClass::rollback($ex, trans('messages.error_occurred'));
+            return ApiResponseClass::throwError($ex, trans('messages.error_occurred'));
         }
     }
     

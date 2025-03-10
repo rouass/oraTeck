@@ -45,7 +45,7 @@ class LogoutController extends Controller
                 true
             );
         } catch (\Exception $ex) {
-            return ApiResponseClass::rollback($ex);
+            return ApiResponseClass::throwError($ex);
         }
     }
 }
