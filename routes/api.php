@@ -21,3 +21,5 @@ Route::prefix('password')->group(function () {
         Route::get('/reset/{token}', ShowResetFormController::class);
         Route::post('/reset', ResetPasswordController::class);
     });
+
+    require __DIR__ . '/admin/hospital.php';

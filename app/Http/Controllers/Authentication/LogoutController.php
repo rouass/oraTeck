@@ -38,14 +38,9 @@ class LogoutController extends Controller
     {
         try {
             $result = $this->AuthenticationService->logout();
-            return ApiResponseClass::sendResponse(
-                null,
-                trans('messages.auth.logout_success'),
-                Response::HTTP_OK,
-                true
-            );
+            return ApiResponseClass::sendResponse(null,trans('messages.auth.logout_success'),Response::HTTP_OK,true);
         } catch (\Exception $ex) {
-            return ApiResponseClass::throwError($ex);
+            return ApiResponseClass::throwError($ex,trans('messages.error_occurred'));
         }
     }
 }
