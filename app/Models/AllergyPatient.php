@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class AllergyPatient extends Models
+class AllergyPatient extends Model
 {
     protected $fillable = ['patient_id', 'allergy_id', 'document_path'];
 
