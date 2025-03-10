@@ -3,6 +3,9 @@
 return [
     'auth' => [
         'login_success' => 'Login successful.',
+        'logout_success'=> 'logout success',
+        'unauthenticated'=>'Unauthenticated',
+        'logout_failed'=>'Logout failed',
         'invalid_refresh_token' =>'invalid refresh token',
         'token_refreshed' =>'Token refreshed',
         'failed_to_refresh_token'=>'failed to refresh token'

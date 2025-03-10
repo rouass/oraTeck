@@ -31,7 +31,7 @@ use OpenApi\Attributes as OA;
     content: new OA\JsonContent(ref: '#/components/schemas/ApiResponse')
 )]
 #[OA\Response(
-    response: Response::HTTP_INTERNAL_SERVER_ERROR,
+    response: Response::HTTP_BAD_REQUEST,
     description: 'Error occurred',
     content: new OA\JsonContent(ref: '#/components/schemas/ApiResponse')
 )]

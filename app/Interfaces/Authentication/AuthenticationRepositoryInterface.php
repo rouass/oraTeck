@@ -8,4 +8,5 @@ interface AuthenticationRepositoryInterface
 {
     public function login(array $credentials): ?array;
     public function refreshToken(string $refreshToken): ?array;
+    public function logout():void;
 }

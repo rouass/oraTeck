@@ -38,4 +38,13 @@ class AuthenticationService
         throw new InvalidCredentialsException(trans('messages.auth.failed_to_refresh_token'), Response::HTTP_BAD_REQUEST);
     }
 
+    public function logout(): array
+    {
+        try {
+            return $this->authRepository->logout()?? [];
+        } catch (\Exception $e) {
+            throw new InvalidCredentialsException(trans('messages.auth.logout_failed'),Response::Response::HTTP_BAD_REQUEST);
+        }
+    }
+
 }

@@ -26,5 +26,4 @@ class RefreshTokenController extends Controller
             return ApiResponseClass::throwError($ex, trans('messages.error_occurred'));
         }
     }
-    
 }
