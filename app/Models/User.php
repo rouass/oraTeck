@@ -56,7 +56,7 @@ class User extends Authenticatable
             default => null
         };
     }
-
+    
     public $timestamps = false;
 
 }
