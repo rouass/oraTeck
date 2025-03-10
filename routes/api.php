@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Authentication\LoginController;
 use App\Http\Controllers\Authentication\RefreshTokenController;
+use App\Http\Controllers\Authentication\LogoutController;
 
 Route::prefix('auth')->group(function ()
     {
