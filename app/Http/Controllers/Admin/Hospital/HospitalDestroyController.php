@@ -23,9 +23,9 @@ class HospitalDestroyController
             $this->hospitalService->deleteHospital($id);
             return ApiResponseClass::sendResponse(null, trans('messages.admin.hospital_deleted'), Response::HTTP_OK, true);
         } catch (InvalidCredentialsException $e) {
-            ApiResponseClass::rollback($e, trans('messages.admin.hospital_not_found'));
+            ApiResponseClass::throwError($e, trans('messages.admin.hospital_not_found'));
         } catch (\Exception $e) {
-            ApiResponseClass::rollback($e, trans('messages.admin.hospital_delete_failed'));
+            ApiResponseClass::throwError($e, trans('messages.admin.hospital_delete_failed'));
         }
     }
 }

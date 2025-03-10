@@ -8,7 +8,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class ApiResponseClass
 {
-    public static function rollback($e, $message)
+    public static function throwError($e, $message)
     {
         $message = $message ?? trans('messages.error_occurred');
 

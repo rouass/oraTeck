@@ -25,7 +25,7 @@ class HospitalShowController
         } catch (InvalidCredentialsException $e) {
             return ApiResponseClass::sendResponse(null, trans('messages.admin.hospital_not_found'), Response::HTTP_NOT_FOUND, false);
         } catch (\Exception $e) {
-            return ApiResponseClass::rollback($e, trans('messages.error_occurred'));
+            return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }
     }
 }

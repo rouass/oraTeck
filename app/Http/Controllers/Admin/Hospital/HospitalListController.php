@@ -25,7 +25,7 @@ class HospitalListController
             $hospitals = $this->hospitalService->getAllHospitals($filters, $perPage);
             return ApiResponseClass::sendResponse($hospitals, trans('messages.admin.hospital_list'), Response::HTTP_OK, true);
         } catch (\Exception $e) {
-            return ApiResponseClass::rollback($e, trans('messages.error_occurred'));
+            return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }
     }
 }

@@ -24,7 +24,7 @@ class DeleteHospitalController extends Controller
         $data= $this->hospitalService->removeHospital($hospitalId);
         return ApiResponseClass::sendResponse($data, trans('messages.admin.hospital_deleted'), Response::HTTP_OK, true);
         } catch (\Exception $ex) {
-            return ApiResponseClass::rollback($ex,trans('messages.error_occurred'));
+            return ApiResponseClass::throwError($ex,trans('messages.error_occurred'));
         }
     }
 }

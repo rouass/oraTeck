@@ -24,7 +24,7 @@ class AddHospitalController extends Controller
             $hospital = $this->hospitalService->addHospital($request->validated());
             return ApiResponseClass::sendResponse($hospital, trans('messages.hospital_created'), Response::HTTP_CREATED, true);
         } catch (\Exception $ex) {
-            return ApiResponseClass::rollback($ex, trans('messages.error_occurred'));
+            return ApiResponseClass::throwError($ex, trans('messages.error_occurred'));
         }
     }
     

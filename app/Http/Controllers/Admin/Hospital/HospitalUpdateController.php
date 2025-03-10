@@ -23,7 +23,7 @@ class HospitalUpdateController
             $hospital = $this->hospitalService->updateHospital($id, $request->validated());
             return ApiResponseClass::sendResponse($hospital, trans('messages.admin.hospital_updated'), Response::HTTP_OK, true);
         } catch (\Exception $e) {
-            return ApiResponseClass::rollback($e, trans('messages.admin.error_occurred'));
+            return ApiResponseClass::throwError($e, trans('messages.admin.error_occurred'));
         }
     }
 }
