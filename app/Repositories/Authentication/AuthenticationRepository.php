@@ -61,4 +61,5 @@ class AuthenticationRepository implements AuthenticationRepositoryInterface
         auth('api')->user()->token()->revoke();
 
     }
+
 }

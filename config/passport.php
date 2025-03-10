@@ -71,4 +71,5 @@ return [
         'id' => env('PASSPORT_PASSWORD_CLIENT_ID'),
         'secret' => env('PASSPORT_PASSWORD_SECRET'),
     ],
+
 ];
