@@ -3,17 +3,14 @@
 return [
     'auth' => [
         'login_success' => 'Login successful.',
-<<<<<<< HEAD
         'password_reset_success' => 'Password reset successfully',
         'password_reset_failed' => 'Password reset failed',
         'reset_link_sent' => 'Password reset link sent successfully',
         'reset_link_valid' => 'Reset token is valid',
         'invalid_token' => 'Invalid reset token',
         'reset_link_failed' => 'Failed to send reset link',
-=======
         'unauthorized' => 'Unauthorized.',
         'not_authenticated' => 'Unauthorized. User not authenticated.',
->>>>>>> develop
         'logout_success'=> 'logout success',
         'unauthenticated'=>'Unauthenticated',
         'logout_failed'=>'Logout failed',
