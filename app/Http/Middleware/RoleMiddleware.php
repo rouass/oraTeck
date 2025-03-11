@@ -12,10 +12,10 @@ class RoleMiddleware
 {
     public function handle(Request $request, Closure $next, $role)
     {
-        $user = Auth::guard('api')->user();
+        $user = getAuthenticatedUser();
 
         if (!$user) {
-            return ApiResponseClass::sendResponse(null, trans('messages.auth.not_authenticated'), Response::HTTP_FORBIDDEN, false);
+            return ApiResponseClass::sendResponse(null, trans('messages.auth.not_authenticated'), Response::HTTP_UNAUTHORIZED, false);
         }
 
         if ($user->role !== $role) {

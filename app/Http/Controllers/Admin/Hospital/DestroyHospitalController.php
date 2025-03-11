@@ -8,7 +8,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Database\Eloquent\ModelNotFoundException; 
 use App\Interfaces\Admin\HospitalRepositoryInterface;
 
-class HospitalDestroyController
+class DestroyHospitalController
 {
     protected $hospitalService;
     

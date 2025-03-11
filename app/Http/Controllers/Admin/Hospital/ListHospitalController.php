@@ -11,7 +11,7 @@ use App\Models\Hospital;
 use App\Repositories\Admin\HospitalRepository;
 use App\Interfaces\Admin\HospitalRepositoryInterface;
 
-class HospitalListController
+class ListHospitalController
 {
     protected $hospitalRepositoryInterface;
 

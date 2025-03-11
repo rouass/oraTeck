@@ -8,7 +8,7 @@ use Symfony\Component\HttpFoundation\Response;
 use App\Classes\ApiResponseClass;
 use App\Interfaces\Admin\HospitalRepositoryInterface;
 
-class HospitalUpdateController
+class UpdateHospitalController
 {
     protected $hospitalRepositoryInterface;
 

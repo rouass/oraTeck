@@ -13,10 +13,8 @@ class AuthenticateMiddleware
     public function handle(Request $request, Closure $next)
     {
         try {
-            if (!auth('api')->check()) {
-                return ApiResponseClass::sendResponse(null, trans('messages.auth.unauthenticated'), Response::HTTP_UNAUTHORIZED, false);
-            }
-
+            $user = getAuthenticatedUser();
+            
             return $next($request); 
         } catch (\Exception $e) {
             return ApiResponseClass::sendResponse(null, trans('messages.error_occurred'), Response::HTTP_BAD_REQUEST, false);

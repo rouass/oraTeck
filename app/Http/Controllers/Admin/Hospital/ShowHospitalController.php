@@ -8,7 +8,7 @@ use App\Classes\ApiResponseClass;
 use Symfony\Component\HttpFoundation\Response;
 use App\Exceptions\InvalidCredentialsException;
 
-class HospitalShowController
+class ShowHospitalController
 {
     protected $hospitalRepositoryInterface;
 
