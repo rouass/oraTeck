@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin\Hospital;
 
 use App\Http\Requests\Admin\Hospital\HospitalListRequest;
-use App\Services\BaseService;
+use App\Services\Admin\HospitalService;
 use Illuminate\Http\JsonResponse;
 use App\Classes\ApiResponseClass;
 use Symfony\Component\HttpFoundation\Response;
@@ -12,11 +12,11 @@ use App\Repositories\Admin\HospitalRepository;
 
 class HospitalListController
 {
-    protected $baseService;
+    protected $hospitalService;
 
-    public function __construct(BaseService $baseService)
+    public function __construct(HospitalService $hospitalService)
     {
-        $this->baseService = $baseService;
+        $this->hospitalService = $hospitalService;
     }
 
     public function __invoke(HospitalListRequest $request): JsonResponse
@@ -25,7 +25,7 @@ class HospitalListController
             $filters = $request->validated();
             $perPage = $filters['per_page'] ?? 10;
 
-            $hospitals = $this->baseService->getAllPaginated($filters, $perPage);
+            $hospitals = $this->hospitalService->getAllPaginated($filters, $perPage);
 
             return ApiResponseClass::sendResponse($hospitals, trans('messages.admin.hospital_list'), Response::HTTP_OK, true);
         } catch (\Exception $e) {

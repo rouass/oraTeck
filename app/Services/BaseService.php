@@ -31,8 +31,8 @@ class BaseService
     {
         DB::beginTransaction();
         try {
-            return $this->repository->create($data);
             DB::commit();
+            return $this->repository->create($data);
         } catch (\Exception $e) {
             DB::rollback();
             throw new \Exception(trans('messages.error_occurred'));
@@ -54,6 +54,4 @@ class BaseService
     {
         return $this->repository->getAllPaginated($filters, $perPage);
     }
-
-
 }
