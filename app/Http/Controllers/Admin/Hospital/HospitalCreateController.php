@@ -9,20 +9,21 @@ use Illuminate\Http\JsonResponse;
 use App\Classes\ApiResponseClass;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Validation\ValidationException;
+use App\Interfaces\Admin\HospitalRepositoryInterface;
 
 class HospitalCreateController
 {
-    protected $hospitalService;
+    protected $hospitalRepositoryInterface;
 
-    public function __construct(HospitalService $hospitalService)
+    public function __construct(HospitalRepositoryInterface $hospitalRepositoryInterface)
     {
-        $this->hospitalService = $hospitalService;
+        $this->hospitalRepositoryInterface = $hospitalRepositoryInterface;
     }
 
     public function __invoke(HospitalCreateRequest $request): JsonResponse
     {
         try {
-            $hospital = $this->hospitalService->create($request->validated());
+            $hospital = $this->hospitalRepositoryInterface->create($request->validated());
             return ApiResponseClass::sendResponse($hospital, trans('messages.admin.hospital_created'), Response::HTTP_CREATED, true);
         } catch (ValidationException $e) {
             return ApiResponseClass::sendResponse([$e->errors()], trans('messages.validation_errors'), Response::HTTP_UNPROCESSABLE_ENTITY, false);

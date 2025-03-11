@@ -7,6 +7,7 @@ use App\Interfaces\Admin\HospitalRepositoryInterface;
 use App\Models\Hospital;
 use App\Interfaces\BaseRepositoryInterface;
 use App\Repositories\BaseRepository;
+use App\Repositories\Admin\HospitalRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
