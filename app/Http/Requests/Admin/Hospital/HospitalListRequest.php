@@ -1,7 +1,7 @@
 <?php
 namespace App\Http\Requests\Admin\Hospital;
-use Illuminate\Foundation\Http\FormRequest;
-class HospitalListRequest extends FormRequest
+use App\Http\Requests\BaseRequest;
+class HospitalListRequest extends BaseRequest
 {
     public function authorize(): bool
     {

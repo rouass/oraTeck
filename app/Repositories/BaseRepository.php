@@ -6,6 +6,7 @@ use App\Interfaces\BaseRepositoryInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\ModelNotFoundException; 
 
 class BaseRepository implements BaseRepositoryInterface
 {
@@ -36,9 +37,9 @@ class BaseRepository implements BaseRepositoryInterface
         return $query->paginate($perPage);
     }
 
-    public function findById($id): ?Model
+    public function findById($id): Model
     {
-        return $this->model->find($id);
+        return $this->model->findOrFail($id);
     }
 
     public function create(array $data): Model
@@ -60,10 +61,13 @@ class BaseRepository implements BaseRepositoryInterface
 
     public function delete($id): bool
     {
-        $record = $this->findById($id);
-        if ($record) {
-            return $record->delete();
+        $record = $this->model->find($id);
+        
+        if (!$record) {
+            throw new ModelNotFoundException("Record with ID $id not found.");
         }
-        return false;
+        
+        return $record->delete();
     }
+    
 }

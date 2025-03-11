@@ -1,29 +1,30 @@
 <?php
 namespace App\Http\Controllers\Admin\Hospital;
-use App\Services\Admin\HospitalService;
+use App\Services\BaseService;
 use App\Classes\ApiResponseClass;
 use App\Exceptions\InvalidCredentialsException;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Database\Eloquent\ModelNotFoundException; 
 
 class HospitalDestroyController
 {
-    protected $hospitalService;
+    protected $baseService;
     
-    public function __construct(HospitalService $hospitalService)
+    public function __construct(BaseService $baseService)
     {
-        $this->hospitalService = $hospitalService;
+        $this->baseService = $baseService;
     }
 
     public function __invoke($id): JsonResponse
     {
         try {
-            $this->hospitalService->deleteHospital($id);
+            $this->baseService->delete($id);
             return ApiResponseClass::sendResponse(null, trans('messages.admin.hospital_deleted'), Response::HTTP_OK, true);
-        } catch (InvalidCredentialsException $e) {
-            ApiResponseClass::throwError($e, trans('messages.admin.hospital_not_found'));
+        } catch (ModelNotFoundException $e) {
+            return ApiResponseClass::sendResponse(null, trans('messages.admin.hospital_not_found'), Response::HTTP_NOT_FOUND, false);
         } catch (\Exception $e) {
-            ApiResponseClass::throwError($e, trans('messages.admin.hospital_delete_failed'));
+            return ApiResponseClass::sendResponse(null, trans('messages.admin.hospital_delete_failed'), Response::HTTP_BAD_REQUEST, false);
         }
     }
 

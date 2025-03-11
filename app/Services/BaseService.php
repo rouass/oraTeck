@@ -2,9 +2,11 @@
 
 namespace App\Services;
 
-use App\Repositories\Contracts\BaseRepositoryInterface;
+use App\Interfaces\BaseRepositoryInterface;
+
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use App\Classes\ApiResponseClass;
+use Illuminate\Support\Facades\DB;
 
 class BaseService
 {
@@ -22,11 +24,7 @@ class BaseService
 
     public function findById($id)
     {   
-        $record = $this->repository->findById($id);
-        if (!$record) {
-            throw new HandlerException("Record not found");
-        }
-        return $record;
+        return $this->repository->findById($id);
     }
 
     public function create(array $data)
@@ -49,7 +47,13 @@ class BaseService
 
     public function delete($id)
     {
-        $record = $this->findById($id);
         return $this->repository->delete($id);
     }
+    
+    public function getAllPaginated(array $filters = [], int $perPage = 10)
+    {
+        return $this->repository->getAllPaginated($filters, $perPage);
+    }
+
+
 }
