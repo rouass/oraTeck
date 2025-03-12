@@ -7,6 +7,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use App\Interfaces\Admin\HospitalRepositoryInterface;
+
 use Carbon\Carbon;
 
 class HospitalRepository implements HospitalRepositoryInterface
@@ -25,17 +26,9 @@ class HospitalRepository implements HospitalRepositoryInterface
         return $this->model->all();
     }
 
-    public function getAllPaginated(array $filters = [], int $perPage = 10): LengthAwarePaginator
+    public function getAllPaginated(int $perPage)
     {
-        $query = $this->model->query();
-
-        foreach ($filters as $key => $value) {
-            if (!empty($value)) {
-                $query->where($key, 'LIKE', "%$value%");
-            }
-        }
-
-        return $query->paginate($perPage);
+        return Hospital::query()->paginate($perPage); 
     }
 
     public function findById($id): Model

@@ -1,15 +1,14 @@
 <?php
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
-use App\Classes\ApiResponseClass;
-use Symfony\Component\HttpFoundation\Response;
+function getAuthenticatedUser($guard = null)
+{
+    $user = Auth::guard($guard)->user();
 
-function getAuthenticatedUser($guard = 'api')
-    {
-        $user = Auth::guard($guard)->user();
-
-        if (!$user) {
-            return ApiResponseClass::sendResponse(null,trans('messages.auth.not_authenticated'),Response::HTTP_UNAUTHORIZED,false);
-        }
-        
-        return $user;
+    if (!$user) {
+        return null; 
     }
+
+    return $user;
+}

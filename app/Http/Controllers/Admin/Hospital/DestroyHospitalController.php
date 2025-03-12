@@ -12,9 +12,8 @@ class DestroyHospitalController
 {
     protected $hospitalService;
     
-    public function __construct(HospitalRepositoryInterface $hospitalRepositoryInterface)
+    public function __construct(private readonly HospitalRepositoryInterface $hospitalRepositoryInterface)
     {
-        $this->hospitalRepositoryInterface = $hospitalRepositoryInterface;
     }
 
     public function __invoke($id): JsonResponse
