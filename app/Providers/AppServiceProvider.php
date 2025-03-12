@@ -8,6 +8,8 @@ use App\Interfaces\Admin\BlockRepositoryInterface;
 use App\Models\Hospital;
 use App\Repositories\Admin\HospitalRepository;
 use App\Repositories\Admin\BlockRepository;
+use App\Interfaces\Admin\DepartmentRepositoryInterface;
+use App\Repositories\Admin\DepartmentRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -20,6 +22,6 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->bind(HospitalRepositoryInterface::class, HospitalRepository::class);
         $this->app->bind(BlockRepositoryInterface::class, BlockRepository::class);
-
+        $this->app->bind(DepartmentRepositoryInterface::class, DepartmentRepository::class);
     }
 }

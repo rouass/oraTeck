@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Http\Controllers\Admin\Department;
+
+use App\Http\Requests\Admin\Department\UpdateDepartmentRequest;
+use App\Interfaces\Admin\DepartmentRepositoryInterface;
+use App\Classes\ApiResponseClass;
+use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Http\JsonResponse;
+
+class UpdateDepartmentController
+{
+    public function __construct(private readonly DepartmentRepositoryInterface $departmentRepositoryInterface)
+    {
+    }
+
+    public function __invoke(UpdateDepartmentRequest $request, $id): JsonResponse
+    {
+        try {
+            $data = $this->getDepartmentUpdateData($request);
+            $department = $this->departmentRepositoryInterface->updateDepartment($id, $data);
+
+            return ApiResponseClass::sendResponse($department, trans('messages.admin.department_updated'), Response::HTTP_OK,true);
+        } catch (\Exception $e) {
+            return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
+        }
+    }
+    
+    protected function getDepartmentUpdateData(UpdateDepartmentRequest $request): array
+    {
+        return [
+            'name'     => $request->input('name'),
+            'block_id' => $request->input('block_id'),
+        ];
+    }
+}

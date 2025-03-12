@@ -31,4 +31,9 @@ Route::prefix('hospital')->group(function ()
 Route::prefix('block')->group(function ()
     {
     require base_path('routes/admin/block.php');
-    });          
+    });    
+
+Route::prefix('department')->group(function ()
+    {
+    require base_path('routes/admin/department.php');
+    });           

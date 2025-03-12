@@ -29,4 +29,7 @@ return [
     'block_name_length' => 150,
     'block_per_page_min'=>1,
     'block_per_page_max'=>100,
+    'department_name_length'=>255,
+    'department.block_per_page_max'=>100,
+    'department.block_per_page_min'=>1,
 ];

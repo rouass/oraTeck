@@ -27,5 +27,17 @@ class Department extends Model
     {
         return $this->belongsToMany(Doctor::class, 'department_doctor');
     }
+    
+    protected $casts = [
+        'created_at' => 'integer',
+        'updated_at' => 'integer',
+    ];
+    
+    public $timestamps = true;
+
+    public function fromDateTime($value)
+    {
+        return $value ? strtotime($value) : null;
+    }
 
 }
