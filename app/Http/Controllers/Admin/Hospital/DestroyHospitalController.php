@@ -10,8 +10,6 @@ use App\Interfaces\Admin\HospitalRepositoryInterface;
 
 class DestroyHospitalController
 {
-    protected $hospitalService;
-    
     public function __construct(private readonly HospitalRepositoryInterface $hospitalRepositoryInterface)
     {
     }

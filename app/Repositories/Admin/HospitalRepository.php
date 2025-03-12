@@ -7,7 +7,6 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use App\Interfaces\Admin\HospitalRepositoryInterface;
-
 use Carbon\Carbon;
 
 class HospitalRepository implements HospitalRepositoryInterface
