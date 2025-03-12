@@ -1,8 +1,10 @@
 <?php
 
-namespace App\Interfaces;
+namespace App\Interfaces\Admin;
 
-interface BaseRepositoryInterface
+use App\Models\Hospital;
+
+interface HospitalRepositoryInterface 
 {
     public function getAll();
     public function findById($id);

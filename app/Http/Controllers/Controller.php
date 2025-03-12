@@ -20,6 +20,12 @@ use OpenApi\Attributes as OA;
     url: 'http://localhost:8000',
     description: 'Local Development Server'
 )]
+#[OA\SecurityScheme(
+    securityScheme: 'BearerAuth',
+    type: 'http',
+    scheme: 'bearer',
+    bearerFormat: 'JWT'
+)]
 #[OA\Schema(
     schema: 'ApiResponse',
     type: 'object',

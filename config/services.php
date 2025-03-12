@@ -34,5 +34,9 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+    'passport' => [
+        'login_endpoint'  => env('PASSPORT_LOGIN_ENDPOINT', 'http://localhost:8000/oauth/token'),
+        'token_endpoint'  => env('PASSPORT_TOKEN_ENDPOINT', 'http://localhost:8000/oauth/token'),
+    ],
 
 ];

@@ -4,8 +4,7 @@ namespace App\Http\Requests\Admin\Hospital;
 
 use App\Http\Requests\BaseRequest;
 
-
-class HospitalCreateRequest extends BaseRequest
+class ListHospitalRequest extends BaseRequest
 {
     public function authorize(): bool
     {
@@ -15,9 +14,7 @@ class HospitalCreateRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'name'    => 'required|string|max:255',
-            'address' => 'required|string|max:255',
-            'email'   => 'required|email|unique:hospitals,email',
+            'per_page' => 'nullable|integer|min:' . config('constants.hospital_per_page_min') . '|max:' . config('constants.hospital_per_page_max'),
         ];
     }
 }

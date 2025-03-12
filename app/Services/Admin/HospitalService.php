@@ -2,56 +2,53 @@
 
 namespace App\Services\Admin;
 
-use App\Repositories\Admin\HospitalRepository;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Pagination\LengthAwarePaginator;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
-use App\Exceptions\InvalidCredentialsException;
-use Symfony\Component\HttpFoundation\Response;
+use App\Interfaces\Admin\HospitalRepositoryInterface;
+use Illuminate\Support\Facades\DB;
 
 class HospitalService
 {
-    protected $hospitalRepository;
+    protected $repository;
 
-    public function __construct(HospitalRepository $hospitalRepository)
+    public function __construct(HospitalRepositoryInterface $repository)
     {
-        $this->hospitalRepository = $hospitalRepository;
+        $this->repository = $repository;
     }
 
-    public function getAllHospitals(array $filters, int $perPage): LengthAwarePaginator
+    public function getAll()
     {
-        return $this->hospitalRepository->getAllPaginated($filters, $perPage);
+        return $this->repository->getAll();
     }
 
-    public function getHospitalById(int $id): ?Model
+    public function findById($id)
+    {   
+        return $this->repository->findById($id);
+    }
+
+    public function create(array $data)
     {
-        $hospital = $this->hospitalRepository->findById($id);
-        if (!$hospital) {
-            throw new InvalidCredentialsException(trans('messages.admin.hospital_not_found'), Response::HTTP_BAD_REQUEST);
+        DB::beginTransaction();
+        try {
+            $hospital = $this->repository->create($data);
+            DB::commit();
+            return $hospital;
+        } catch (\Exception $e) {
+            DB::rollback();
+            throw new \Exception(trans('messages.error_occurred'));
         }
-        return $hospital; 
     }
 
-    public function createHospital(array $data): Model
-    {
-        return $this->hospitalRepository->create($data);
+    public function update($id, array $data)
+    {   
+        return $this->repository->update($id, $data);
     }
 
-    public function updateHospital(int $id, array $data): ?Model
+    public function delete($id)
     {
-        $hospital = $this->hospitalRepository->update($id, $data);
-        if (!$hospital) {
-            throw new InvalidCredentialsException(trans('messages.admin.hospital_not_found'));
-        }
-        return $hospital;
+        return $this->repository->delete($id);
     }
-
-    public function deleteHospital(int $id): bool
+    
+    public function getAllPaginated(int $perPage = 10)
     {
-        $deleted = $this->hospitalRepository->delete($id);
-        if (!$deleted) {
-            throw new InvalidCredentialsException(trans('messages.admin.hospital_not_found'));
-        }
-        return $deleted;
+        return $this->repository->getAllPaginated($perPage);
     }
 }

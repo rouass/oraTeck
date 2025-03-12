@@ -2,20 +2,19 @@
 
 namespace App\Http\Requests\Admin\Hospital;
 
-use Illuminate\Foundation\Http\FormRequest;
+use App\Http\Requests\BaseRequest;
 
-class HospitalUpdateRequest extends FormRequest
+class UpdateHospitalRequest extends BaseRequest
 {
     public function authorize(): bool
     {
         return true;
     }
-
     public function rules(): array
     {
         return [
-            'name'    => 'sometimes|string|max:255',
-            'address' => 'sometimes|string|max:500',
+            'name'    => 'sometimes|string|max:' . config('constants.hospital_name_length'),
+            'address' => 'sometimes|string|max:' . config('constants.hospital_address_length'),
             'email'   => 'sometimes|email|unique:hospitals,email,' . $this->route('id'),
         ];
     }

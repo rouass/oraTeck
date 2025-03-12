@@ -14,7 +14,7 @@ class User extends Authenticatable
     use HasFactory, Notifiable,  HasApiTokens;
 
     protected $fillable = [
-        'first_name','last_name','email','password','date_of_birth','phone_number','role',
+        'first_name','last_name','email','password','date_of_birth','phone_number' , 'role',
     ];
 
     protected $casts = [
@@ -56,7 +56,7 @@ class User extends Authenticatable
             default => null
         };
     }
-
+    
     public $timestamps = false;
 
 }
