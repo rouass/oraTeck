@@ -2,17 +2,18 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\Block\{
-    BlockListController,
-    BlockCreateController,
-    BlockShowController,
-    BlockUpdateController,
-    BlockDestroyController
+   ListBlockController,
+   CreateBlockController,
+   ShowBlockController,
+   UpdateBlockController,
+   DestroyBlockController
 };
+use \App\Http\Middleware\AdminMiddleware;
 
-Route::prefix('block')->group(function () {
-    Route::get('/', BlockListController::class)->middleware(\App\Http\Middleware\AdminMiddleware::class);
-    Route::post('/', BlockCreateController::class)->middleware(\App\Http\Middleware\AdminMiddleware::class);
-    Route::get('/{id}', BlockShowController::class)->middleware(\App\Http\Middleware\AdminMiddleware::class);
-    Route::put('/{id}', BlockUpdateController::class)->middleware(\App\Http\Middleware\AdminMiddleware::class);
-    Route::delete('/{id}', BlockDestroyController::class)->middleware(\App\Http\Middleware\AdminMiddleware::class);
+Route::middleware(AdminMiddleware::class)->group(function () {
+    Route::get('/', ListBlockController::class);
+    Route::post('/', CreateBlockController::class);
+    Route::get('/{id}', ShowBlockController::class);
+    Route::put('/{id}', UpdateBlockController::class);
+    Route::delete('/{id}', DestroyBlockController::class);
 });

@@ -26,4 +26,7 @@ return [
     'hospital_per_page_max' => 100,
     'hospital_per_page_min' => 1,
     'hospital_per_page_default' => 10,
+    'block_name_length' => 150,
+    'block_per_page_min'=>1,
+    'block_per_page_max'=>100,
 ];

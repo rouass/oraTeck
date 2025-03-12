@@ -21,7 +21,7 @@ class CreateHospitalController
         try {
             $data = $this->prepareHospitalData($request->validated());
 
-            $hospital = $this->hospitalService->create($data);
+            $hospital = $this->hospitalRepositoryInterface->create($data);
 
             return ApiResponseClass::sendResponse($hospital, trans('messages.admin.hospital_created'), Response::HTTP_CREATED, true);
         }catch (\Exception $e) {

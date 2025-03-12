@@ -4,7 +4,7 @@ namespace App\Http\Requests\Admin\Block;
 
 use App\Http\Requests\BaseRequest;
 
-class BlockCreateRequest extends BaseRequest
+class CreateBlockRequest extends BaseRequest
 {
     public function authorize(): bool
     {
@@ -14,7 +14,7 @@ class BlockCreateRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|string|max:255',
+            'name' => 'required|string|max:' . config('constants.block_name_length'),
             'hospital_id' => 'required|exists:hospitals,id',
         ];
     }

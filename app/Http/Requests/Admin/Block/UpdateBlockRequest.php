@@ -4,7 +4,7 @@ namespace App\Http\Requests\Admin\Block;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class BlockUpdateRequest extends FormRequest
+class UpdateBlockRequest extends FormRequest
 {
     public function authorize(): bool
     {
@@ -14,7 +14,7 @@ class BlockUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'sometimes|required|string|max:255',
+            'name' => 'sometimes|required|string|max:'. config('constants.block_name_length'),
             'hospital_id' => 'sometimes|required|exists:hospitals,id'
         ];
     }

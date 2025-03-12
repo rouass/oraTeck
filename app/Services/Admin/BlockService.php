@@ -48,9 +48,6 @@ class BlockService
     public function deleteBlock(int $id): bool
     {
         $deleted = $this->blockRepository->delete($id);
-        if (!$deleted) {
-            throw new InvalidCredentialsException(trans('messages.admin.block_not_found'), Response::HTTP_BAD_REQUEST);
-        }
         return $deleted;
     }
 }

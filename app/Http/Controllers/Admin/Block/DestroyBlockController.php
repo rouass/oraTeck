@@ -6,25 +6,22 @@ use App\Services\Admin\BlockService;
 use App\Classes\ApiResponseClass;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
-use App\Exceptions\InvalidCredentialsException;
+use App\Interfaces\Admin\BlockRepositoryInterface;
 
-class BlockDestroyController
+class DestroyBlockController
 {
-    protected $blockService;
-
-    public function __construct(BlockService $blockService)
+    public function __construct(private readonly BlockRepositoryInterface $blockRepositoryInterface)
     {
-        $this->blockService = $blockService;
     }
 
     public function __invoke($id): JsonResponse
     {
         try {
-            $this->blockService->deleteBlock($id);
+            $this->blockRepositoryInterface->deleteBlock($id);
             return ApiResponseClass::sendResponse(null,trans('messages.admin.block_deleted'),Response::HTTP_OK,true);
-        } catch (InvalidCredentialsException $e) {
-            return ApiResponseClass::sendResponse(null,$e->getMessage(),Response::HTTP_NOT_FOUND,false);
-        } catch (\Exception $e) {
+        }catch (ModelNotFoundException $e) {
+            return ApiResponseClass::sendResponse(null, trans('messages.admin.block_not_found'), Response::HTTP_NOT_FOUND, false);
+        }catch (\Exception $e) {
             return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }
     }
