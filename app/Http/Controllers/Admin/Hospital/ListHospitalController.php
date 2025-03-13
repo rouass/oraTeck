@@ -21,12 +21,27 @@ class ListHospitalController
     public function __invoke(ListHospitalRequest $request): JsonResponse
     {
         try {
-            $perPage = (int) $request->input('per_page', config('constants.hospital_per_page_default')); 
-            $hospitals = $this->hospitalRepositoryInterface->getAllPaginated($perPage);
+            $perPage = (int) $request->input('per_page', config('constants.hospital_per_page_default'));
+            $page = (int) $request->input('page', config('constants.hospital_page_default'));
+            $filters = $this->extractFilters($request);
+            $sortField = $request->input('sort_field');         
+            $sortDirection = $request->input('sort_direction', 'asc'); 
+
+            $hospitals = $this->hospitalRepositoryInterface->getAllPaginated($filters, $perPage, $page, $sortField, $sortDirection);
 
             return ApiResponseClass::sendResponse($hospitals, trans('messages.admin.hospital_list'), Response::HTTP_OK, true);
         } catch (\Exception $e) {
             return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }
+    }
+
+    protected function extractFilters(ListHospitalRequest $request): array
+    {
+        return [
+            'search'  => $request->input('search'),
+            'name'    => $request->input('name'),
+            'address' => $request->input('address'),
+            'email'   => $request->input('email'),
+        ];
     }
 }

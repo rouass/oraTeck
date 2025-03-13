@@ -13,8 +13,17 @@ class ListHospitalRequest extends BaseRequest
 
     public function rules(): array
     {
+
         return [
-            'per_page' => 'nullable|integer|min:' . config('constants.hospital_per_page_min') . '|max:' . config('constants.hospital_per_page_max'),
+
+            'per_page' => 'nullable|integer|min:'.config('constants.hospital_per_page_min').'|max:'.config('constants.hospital_per_page_max'),
+            'page' => 'nullable|integer|min:'.config('constants.hospital_page_min'),
+            'search' => 'nullable|string',
+            'name' => 'nullable|string|max:' . config('constants.hospital_name_length'),
+            'address' > 'nullable|string|max:' . config('constants.hospital_address_length'),
+            'email' => 'nullable|email|max:' . config('constants.hospital_email_length'),
+            'sort_field' => 'nullable|string|in:name,address,email,created_at,updated_at',
+            'sort_direction' => 'nullable|string|in:asc,desc',
         ];
     }
-}
+}  
