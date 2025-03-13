@@ -13,9 +13,9 @@ class UpdateHospitalRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'name'    => 'sometimes|string|max:' . config('constants.hospital_name_length'),
-            'address' => 'sometimes|string|max:' . config('constants.hospital_address_length'),
-            'email'   => 'sometimes|email|unique:hospitals,email,' . $this->route('id'),
+            'name'    => 'string|max:' . config('constants.hospital_name_length'),
+            'address' => 'string|max:' . config('constants.hospital_address_length'),
+            'email'   => 'email|unique:hospitals,email,' . $this->route('id'),
         ];
     }
 }

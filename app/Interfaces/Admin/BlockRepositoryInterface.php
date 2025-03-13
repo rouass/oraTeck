@@ -11,5 +11,5 @@ interface BlockRepositoryInterface
     public function deleteBlock($id): bool;
     public function getAllBlocks(array $filters, int $perPage): LengthAwarePaginator;
     public function getBlockById($id): Model;
-    public function updateBlock($id, array $data): Model;
+    public function updateBlock(int $id, string $name, int $hospitalId): Model;
 }

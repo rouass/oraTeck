@@ -60,14 +60,21 @@ class BlockRepository implements BlockRepositoryInterface
         return $this->model->findOrFail($id);
     }
 
-    public function updateBlock($id, array $data): Model
+    public function updateBlock(int $id, ?string $name = null, ?int $hospitalId = null): Model
     {
         $record = $this->model->findOrFail($id);
-        if ($record) {
-            $data['hospital_id'] = $record->hospital_id;
-            $data['updated_at'] = $this->timestamp;
-            $record->update($data);
+
+        if (!is_null($name)) {
+            $record->name = $name;
         }
+
+        if (!is_null($hospitalId)) {
+            $record->hospital_id = $hospitalId;
+        }
+
+        $record->updated_at = $this->timestamp;
+        $record->save();
+
         return $record;
     }
     

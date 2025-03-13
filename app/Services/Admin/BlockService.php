@@ -36,10 +36,10 @@ class BlockService
         return $this->blockRepository->create($data);
     }
 
-    public function updateBlock(int $id, array $data): Model
+    public function updateBlock(int $id, string $name, int $hospitalId): Model
     {
         $this->getBlockById($id); 
-        return $this->blockRepository->update($id, $data);
+        return $this->blockRepository->update($id, $name, $hospitalId);
     }
 
     public function deleteBlock(int $id): bool
