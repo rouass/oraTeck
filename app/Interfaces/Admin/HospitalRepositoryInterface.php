@@ -8,7 +8,7 @@ interface HospitalRepositoryInterface
 {
     public function getAll();
     public function findById($id);
-    public function create(array $data);
-    public function update($id, array $data);
+    public function create(string $name, string $address, string $email);
+    public function update(int $id, string $name, string $address, string $email);
     public function delete($id);
 }
