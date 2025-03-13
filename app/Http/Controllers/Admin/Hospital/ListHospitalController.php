@@ -25,7 +25,7 @@ class ListHospitalController
             $page = (int) $request->input('page', config('constants.hospital_page_default'));
             $filters = $this->extractFilters($request);
             $sortField = $request->input('sort_field');         
-            $sortDirection = $request->input('sort_direction', 'asc'); 
+            $sortDirection = $request->input('sort_direction',config('constants.hospital_sort_default')); 
 
             $hospitals = $this->hospitalRepositoryInterface->getAllPaginated($filters, $perPage, $page, $sortField, $sortDirection);
 

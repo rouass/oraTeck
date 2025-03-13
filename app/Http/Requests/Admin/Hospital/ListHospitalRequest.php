@@ -20,10 +20,10 @@ class ListHospitalRequest extends BaseRequest
             'page' => 'nullable|integer|min:'.config('constants.hospital_page_min'),
             'search' => 'nullable|string',
             'name' => 'nullable|string|max:' . config('constants.hospital_name_length'),
-            'address' > 'nullable|string|max:' . config('constants.hospital_address_length'),
+            'address' => 'nullable|string|max:' . config('constants.hospital_address_length'),
             'email' => 'nullable|email|max:' . config('constants.hospital_email_length'),
-            'sort_field' => 'nullable|string|in:name,address,email,created_at,updated_at',
-            'sort_direction' => 'nullable|string|in:asc,desc',
+            'sort_field' => 'nullable|string|in:' . implode(',', config('constants.hospital_sort_fields')),
+            'sort_direction' => 'nullable|string|in:' . implode(',', config('constants.hospital_sort_directions')),
         ];
     }
 }  

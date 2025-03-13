@@ -17,7 +17,6 @@ class HospitalRepository implements HospitalRepositoryInterface
     {
         $this->model = $hospital;
     }
-    
 
     public function getAllPaginated(array $filters,int $perPage, ?int $page, ?string $sortField,?string $sortDirection): LengthAwarePaginator 
     {
@@ -26,8 +25,8 @@ class HospitalRepository implements HospitalRepositoryInterface
         $this->applyGlobalSearch($query, $filters);
         $this->applyFieldFilters($query, $filters);
         $this->applySorting($query, $sortField, $sortDirection);
-    
-        return $query->paginate( $perPage, $page );
+
+        return $query->paginate($perPage, ['*'], 'page', $page);
     }  
 
     public function findById($id): Model
@@ -80,22 +79,17 @@ class HospitalRepository implements HospitalRepositoryInterface
     }
 
     protected function applyFieldFilters($query, array $filters): void {
-        if (!empty($filters['name'])) {
-            $query->where('name', 'like', "%" . $filters['name'] . "%");
-        }
-        if (!empty($filters['address'])) {
-            $query->where('address', 'like', "%" . $filters['address'] . "%");
-        }
-        if (!empty($filters['email'])) {
-            $query->where('email', 'like', "%" . $filters['email'] . "%");
+        foreach (['name', 'address', 'email'] as $field) {
+            $query->when(!empty($filters[$field]), fn ($q) => $q->where($field, 'like', "%{$filters[$field]}%"));
         }
     }
 
     protected function applySorting($query, ?string $sortField, ?string $sortDirection): void {
         $allowedSortFields = ['name', 'address', 'email', 'created_at', 'updated_at'];
-        if ($sortField && in_array($sortField, $allowedSortFields)) {
-            $sortDirection = strtolower($sortDirection) === 'desc' ? 'desc' : 'asc';
-            $query->orderBy($sortField, $sortDirection);
-        }
+        $query->when(
+            in_array($sortField, $allowedSortFields),
+            fn ($q) => $q->orderBy($sortField, $sortDirection === 'desc' ? 'desc' : 'asc')
+        );
     }
+    
 }
