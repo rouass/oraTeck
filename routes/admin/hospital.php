@@ -8,7 +8,7 @@ use App\Http\Controllers\Admin\Hospital\UpdateHospitalController;
 use App\Http\Controllers\Admin\Hospital\DestroyHospitalController;
 use \App\Http\Middleware\AdminMiddleware;
 
-Route::middleware(AdminMiddleware::class)->group(function () {
+Route::prefix('api/hospital')->middleware(AdminMiddleware::class)->group(function () {
     Route::get('/', ListHospitalController::class); 
     Route::get('/{id}', ShowHospitalController::class); 
     Route::post('/', CreateHospitalController::class);
