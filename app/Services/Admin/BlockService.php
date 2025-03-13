@@ -26,7 +26,7 @@ class BlockService
     {
         $block = $this->blockRepository->findById($id);
         if (!$block) {
-            throw new InvalidCredentialsException(trans('messages.admin.block_not_found'), Response::HTTP_NOT_FOUND);
+            throw new ModelNotFoundException(trans('messages.admin.block_not_found'));
         }
         return $block;
     }
@@ -38,16 +38,13 @@ class BlockService
 
     public function updateBlock(int $id, array $data): Model
     {
-        $block = $this->blockRepository->update($id, $data);
-        if (!$block) {
-            throw new InvalidCredentialsException(trans('messages.admin.block_not_found'), Response::HTTP_BAD_REQUEST);
-        }
-        return $block;
+        $this->getBlockById($id); 
+        return $this->blockRepository->update($id, $data);
     }
 
     public function deleteBlock(int $id): bool
     {
-        $deleted = $this->blockRepository->delete($id);
-        return $deleted;
+        $this->getBlockById($id); 
+        return $this->blockRepository->delete($id);
     }
 }

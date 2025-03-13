@@ -14,15 +14,6 @@ class ListDepartmentController
     {
     }
 
-    protected function getFilters(ListDepartmentRequest $request): array
-    {
-        return [
-            'name'     => $request->input('name'),
-            'block_id' => $request->input('block_id'),
-            'per_page' => $request->input('per_page', config('constants.department_per_page_default', 10)),
-        ];
-    }
-
     public function __invoke(ListDepartmentRequest $request): JsonResponse
     {
         try {
@@ -32,5 +23,14 @@ class ListDepartmentController
         } catch (\Exception $e) {
             return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }
+    }
+
+    protected function getFilters(ListDepartmentRequest $request): array
+    {
+        return [
+            'name'     => $request->input('name'),
+            'block_id' => $request->input('block_id'),
+            'per_page' => $request->input('per_page', config('constants.department_per_page_default')),
+        ];
     }
 }

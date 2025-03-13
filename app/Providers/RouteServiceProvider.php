@@ -1,0 +1,16 @@
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Route;
+
+class RouteServiceProvider extends ServiceProvider
+{
+    public function boot()
+    {
+        $this->loadRoutesFrom(base_path('./routes/admin/hospital.php'));
+        $this->loadRoutesFrom(base_path('./routes/admin/block.php'));
+        $this->loadRoutesFrom(base_path('./routes/admin/department.php'));
+    }
+}

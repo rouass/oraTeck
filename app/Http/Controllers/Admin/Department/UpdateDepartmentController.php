@@ -21,7 +21,9 @@ class UpdateDepartmentController
             $department = $this->departmentRepositoryInterface->updateDepartment($id, $data);
 
             return ApiResponseClass::sendResponse($department, trans('messages.admin.department_updated'), Response::HTTP_OK,true);
-        } catch (\Exception $e) {
+        }catch (ModelNotFoundException $e) {
+            return ApiResponseClass::sendResponse(null, trans('messages.admin.block_not_found'), Response::HTTP_NOT_FOUND, false);
+        }catch (\Exception $e) {
             return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }
     }

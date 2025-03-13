@@ -35,11 +35,9 @@ class BlockRepository implements BlockRepositoryInterface
     public function deleteBlock($id): bool
     {
         $record = $this->model->find($id);
-
         if (!$record) {
-            throw new ModelNotFoundException("Block with ID $id not found.");
+            throw new ModelNotFoundException(trans('messages.admin.block_not_found'));
         }
-
         return $record->delete();
     }
 

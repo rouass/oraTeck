@@ -32,7 +32,7 @@ class DepartmentRepository implements DepartmentRepositoryInterface
         return $this->model->create($data);
     }
 
-    public function updateDepartment($id, array $data): Model
+    public function updateDepartment($id, string $name, int $blockId): Model
     {
         $record = $this->model->findOrFail($id);
 
@@ -48,10 +48,7 @@ class DepartmentRepository implements DepartmentRepositoryInterface
 
     public function deleteDepartment($id): bool
     {
-        $record = $this->model->find($id);
-        if (!$record) {
-            throw new ModelNotFoundException("Department with ID $id not found.");
-        }
+        $record = $this->model->findOrFail($id);
         return $record->delete();
     }
 

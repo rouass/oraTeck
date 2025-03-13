@@ -25,9 +25,6 @@ class DepartmentService
     public function getDepartmentById(int $id): Model
     {
         $department = $this->departmentRepository->getDepartmentById($id);
-        if (!$department) {
-            throw new InvalidCredentialsException(trans('messages.admin.department_not_found'), Response::HTTP_NOT_FOUND);
-        }
         return $department;
     }
 
@@ -36,12 +33,9 @@ class DepartmentService
         return $this->departmentRepository->createDepartment($data['name'], $data['block_id']);
     }
 
-    public function updateDepartment(int $id, array $data): Model
+    public function updateDepartment(int $id, string $name, int $blockId): Model
     {
-        $department = $this->departmentRepository->updateDepartment($id, $data);
-        if (!$department) {
-            throw new InvalidCredentialsException(trans('messages.admin.department_not_found'), Response::HTTP_BAD_REQUEST);
-        }
+        $department = $this->departmentRepository->updateDepartment($id, $name, $blockId);
         return $department;
     }
 

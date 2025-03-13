@@ -10,7 +10,7 @@ use App\Http\Controllers\Admin\Block\{
 };
 use \App\Http\Middleware\AdminMiddleware;
 
-Route::middleware(AdminMiddleware::class)->group(function () {
+Route::prefix('api/block')->middleware(AdminMiddleware::class)->group(function () {
     Route::get('/', ListBlockController::class);
     Route::post('/', CreateBlockController::class);
     Route::get('/{id}', ShowBlockController::class);

@@ -10,7 +10,7 @@ use App\Http\Controllers\Admin\Department\{
 };
 use \App\Http\Middleware\AdminMiddleware;
 
-Route::middleware(AdminMiddleware::class)->group(function () {
+Route::prefix('api/department')->middleware(AdminMiddleware::class)->group(function () {
     Route::get('/', ListDepartmentController::class);
     Route::post('/', CreateDepartmentController::class);
     Route::get('/{id}', ShowDepartmentController::class);

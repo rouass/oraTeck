@@ -3,6 +3,7 @@
 namespace App\Services\Admin;
 
 use App\Interfaces\Admin\HospitalRepositoryInterface;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
 
 class HospitalService
@@ -20,15 +21,19 @@ class HospitalService
     }
 
     public function findById($id)
-    {   
-        return $this->repository->findById($id);
+    {
+        $hospital = $this->repository->findById($id);
+        if (!$hospital) {
+            throw new ModelNotFoundException(trans('messages.admin.hospital_not_found'));
+        }
+        return $hospital;
     }
 
-    public function create(array $data)
+    public function create(string $name, string $address, string $email) 
     {
         DB::beginTransaction();
         try {
-            $hospital = $this->repository->create($data);
+            $hospital = $this->repository->create($name, $address, $email); 
             DB::commit();
             return $hospital;
         } catch (\Exception $e) {
@@ -37,13 +42,15 @@ class HospitalService
         }
     }
 
-    public function update($id, array $data)
-    {   
-        return $this->repository->update($id, $data);
+    public function update(int $id, string $name, string $address, string $email)
+    {
+        $this->findById($id); 
+        return $this->repository->update($id, $name, $address, $email);
     }
 
     public function delete($id)
     {
+        $this->findById($id); 
         return $this->repository->delete($id);
     }
     

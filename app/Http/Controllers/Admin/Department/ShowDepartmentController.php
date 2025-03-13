@@ -6,6 +6,7 @@ use App\Interfaces\Admin\DepartmentRepositoryInterface;
 use App\Classes\ApiResponseClass;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class ShowDepartmentController
 {
@@ -18,7 +19,9 @@ class ShowDepartmentController
         try {
             $department = $this->departmentRepositoryInterface->getDepartmentById($id);
             return ApiResponseClass::sendResponse($department, trans('messages.admin.department_retrieved'), Response::HTTP_OK, true);
-        } catch (\Exception $e) {
+        }catch (ModelNotFoundException $e) {
+            return ApiResponseClass::sendResponse(null, trans('messages.admin.department_not_found'), Response::HTTP_NOT_FOUND, false);
+        }catch (\Exception $e) {
             return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }
     }
