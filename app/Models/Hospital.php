@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Carbon\Carbon;
 
 class Hospital extends Model
 {
@@ -12,6 +13,7 @@ class Hospital extends Model
     {
         return $this->hasMany(Block::class);
     }
+
     public function setName(string $name): self
     {
         $this->name = $name;

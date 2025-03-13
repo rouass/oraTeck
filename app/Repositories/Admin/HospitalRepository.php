@@ -12,12 +12,10 @@ use Carbon\Carbon;
 class HospitalRepository implements HospitalRepositoryInterface
 {
     protected $model;
-    protected $timestamp;
 
     public function __construct(Hospital $hospital)
     {
         $this->model = $hospital;
-        $this->timestamp = Carbon::now()->timestamp;
     }
 
 
@@ -44,20 +42,14 @@ class HospitalRepository implements HospitalRepositoryInterface
 
     public function update(int $id, ?string $name, ?string $address, ?string $email)
     {
-        $record = $this->findById($id);
-    
-        $updateData = array_filter([
-            'name'    => $name,
-            'address' => $address,
-            'email'   => $email,
-            'updated_at' => $this->timestamp,
-        ], fn($value) => !is_null($value));
-    
-        if ($record) {
-            $record->update($updateData);
-        }
-    
-        return $record;
+        $hospital = $this->findById($id);
+        
+        if ($name) $hospital->setName($name);
+        if ($address) $hospital->setAddress($address);
+        if ($email) $hospital->setEmail($email);
+        
+        $hospital->save();
+        return $hospital;
     }
 
     public function delete($id): bool

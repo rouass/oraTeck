@@ -38,10 +38,17 @@ class HospitalService
         }
     }
 
-    public function update(int $id, string $name, string $address, string $email)
+    public function update(int $id, ?string $name, ?string $address, ?string $email)
     {
-        $this->findById($id); 
-        return $this->repository->update($id, $name, $address, $email);
+        DB::beginTransaction();
+        try {
+            $hospital = $this->repository->update($id, $name, $address, $email);
+            DB::commit();
+            return $hospital;
+        } catch (\Exception $e) {
+            DB::rollback();
+            throw new \Exception(trans('messages.error_occurred'));
+        }
     }
 
     public function delete($id)
