@@ -24,11 +24,11 @@ class HospitalService
         return $this->repository->findById($id);
     }
 
-    public function create(array $data)
+    public function create(string $name, string $address, string $email) 
     {
         DB::beginTransaction();
         try {
-            $hospital = $this->repository->create($data);
+            $hospital = $this->repository->create($name, $address, $email); 
             DB::commit();
             return $hospital;
         } catch (\Exception $e) {

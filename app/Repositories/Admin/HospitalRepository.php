@@ -35,11 +35,15 @@ class HospitalRepository implements HospitalRepositoryInterface
         return $this->model->findOrFail($id);
     }
 
-    public function create(array $data): Model
+    public function create(string $name, string $address, string $email): Model 
     {
-        $data['created_at'] = $this->timestamp;
-        $data['updated_at'] = $this->timestamp;
-        return $this->model->create($data);
+        return $this->model->create([
+            'name'       => $name,
+            'address'    => $address,
+            'email'      => $email,
+            'created_at' => Carbon::now(),
+            'updated_at' => Carbon::now(),
+        ]);
     }
 
     public function update($id, array $data): ?Model

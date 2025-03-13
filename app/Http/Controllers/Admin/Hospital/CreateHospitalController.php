@@ -7,7 +7,6 @@ use App\Services\Admin\HospitalService;
 use Illuminate\Http\JsonResponse;
 use App\Classes\ApiResponseClass;
 use Symfony\Component\HttpFoundation\Response;
-use Illuminate\Validation\ValidationException;
 use App\Interfaces\Admin\HospitalRepositoryInterface;
 
 class CreateHospitalController
@@ -19,22 +18,22 @@ class CreateHospitalController
     public function __invoke(CreateHospitalRequest $request): JsonResponse
     {
         try {
-            $data = $this->prepareHospitalData($request->validated());
+            $data = $this->getHospitalData($request);
 
-            $hospital = $this->hospitalService->create($data);
+            $hospital = $this->hospitalRepositoryInterface->create($data['name'],$data['address'],$data['email']);
 
             return ApiResponseClass::sendResponse($hospital, trans('messages.admin.hospital_created'), Response::HTTP_CREATED, true);
-        }catch (\Exception $e) {
+        } catch (\Exception $e) {
             return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }
     }
 
-    protected function prepareHospitalData(array $validatedData): array
+    protected function getHospitalData(CreateHospitalRequest $request): array
     {
         return [
-            'name'    => $validatedData['name'],
-            'address' => $validatedData['address'],
-            'email'   => $validatedData['email'],
+            'name'    => $request->input('name'),
+            'address' => $request->input('address'),
+            'email'   => $request->input('email'),
         ];
     }
 }
