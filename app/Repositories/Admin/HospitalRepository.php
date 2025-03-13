@@ -20,10 +20,7 @@ class HospitalRepository implements HospitalRepositoryInterface
         $this->timestamp = Carbon::now()->timestamp;
     }
 
-    public function getAll()
-    {
-        return $this->model->all();
-    }
+
 
     public function getAllPaginated(int $perPage)
     {
@@ -35,15 +32,14 @@ class HospitalRepository implements HospitalRepositoryInterface
         return $this->model->findOrFail($id);
     }
 
-    public function create(string $name, string $address, string $email): Model 
+    public function create(string $name, string $address, string $email)
     {
-        return $this->model->create([
-            'name'       => $name,
-            'address'    => $address,
-            'email'      => $email,
-            'created_at' => Carbon::now(),
-            'updated_at' => Carbon::now(),
-        ]);
+        $hospital = new Hospital();
+        return $hospital
+            ->setName($name)
+            ->setAddress($address)
+            ->setEmail($email)
+            ->save();
     }
 
     public function update(int $id, ?string $name, ?string $address, ?string $email)

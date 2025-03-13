@@ -12,6 +12,24 @@ class Hospital extends Model
     {
         return $this->hasMany(Block::class);
     }
+    public function setName(string $name): self
+    {
+        $this->name = $name;
+        return $this;
+    }
+
+    public function setAddress(string $address): self
+    {
+        $this->address = $address;
+        return $this;
+    }
+
+    public function setEmail(string $email): self
+    {
+        $this->email = $email;
+        return $this;
+    }
+    
     protected $casts = [
         'created_at' => 'integer',
         'updated_at' => 'integer',

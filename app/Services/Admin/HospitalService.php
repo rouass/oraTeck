@@ -15,11 +15,6 @@ class HospitalService
         $this->repository = $repository;
     }
 
-    public function getAll()
-    {
-        return $this->repository->getAll();
-    }
-
     public function findById($id)
     {
         $hospital = $this->repository->findById($id);
@@ -29,11 +24,12 @@ class HospitalService
         return $hospital;
     }
 
-    public function create(string $name, string $address, string $email) 
+    
+    public function create(string $name, string $address, string $email)
     {
         DB::beginTransaction();
         try {
-            $hospital = $this->repository->create($name, $address, $email); 
+            $hospital = $this->repository->create($name, $address, $email);
             DB::commit();
             return $hospital;
         } catch (\Exception $e) {
