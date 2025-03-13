@@ -46,12 +46,16 @@ class HospitalRepository implements HospitalRepositoryInterface
         ]);
     }
 
-    public function update($id, array $data): ?Model
+    public function update(int $id, string $name, string $address, string $email)
     {
         $record = $this->findById($id);
         if ($record) {
-            $data['updated_at'] = $this->timestamp;
-            $record->update($data);
+            $record->update([
+                'name'    => $name,
+                'address' => $address,
+                'email'   => $email,
+                'updated_at' => $this->timestamp,
+            ]);
         }
         return $record;
     }
@@ -61,7 +65,7 @@ class HospitalRepository implements HospitalRepositoryInterface
         $record = $this->model->find($id);
         
         if (!$record) {
-            throw new ModelNotFoundException("Record with ID $id not found.");
+            throw new ModelNotFoundException(trans('messages.admin.hospital_not_found'));
         }
         
         return $record->delete();
