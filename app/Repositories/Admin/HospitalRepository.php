@@ -46,17 +46,21 @@ class HospitalRepository implements HospitalRepositoryInterface
         ]);
     }
 
-    public function update(int $id, string $name, string $address, string $email)
+    public function update(int $id, ?string $name, ?string $address, ?string $email)
     {
         $record = $this->findById($id);
+    
+        $updateData = array_filter([
+            'name'    => $name,
+            'address' => $address,
+            'email'   => $email,
+            'updated_at' => $this->timestamp,
+        ], fn($value) => !is_null($value));
+    
         if ($record) {
-            $record->update([
-                'name'    => $name,
-                'address' => $address,
-                'email'   => $email,
-                'updated_at' => $this->timestamp,
-            ]);
+            $record->update($updateData);
         }
+    
         return $record;
     }
 
