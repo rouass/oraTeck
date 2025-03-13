@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests\Admin\Block;
 
-use Illuminate\Foundation\Http\FormRequest;
+use App\Http\Requests\BaseRequest;
 
-class UpdateBlockRequest extends FormRequest
+class UpdateBlockRequest extends BaseRequest
 {
     public function authorize(): bool
     {

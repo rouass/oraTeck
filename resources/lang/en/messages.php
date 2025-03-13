@@ -18,9 +18,16 @@ return [
         'admin_created' => 'Admin user created successfully!',
         'hospital_created' => 'Hospital added successfully.',
         'hospital_deleted' => 'Hospital deleted successfully.',
+        'invitation_sent' => 'L invitation a été envoyée avec succès.',
+        'email_required' => 'L email est requis.',
+        'email_invalid' => 'L email n est pas valide.',
+        'email_exists' => 'Cet email est déjà utilisé.',
+        'department_required' => 'Le département est requis.',
+        'department_not_found' => 'Le département n existe pas.',
+        'invitation_email_subject' => 'Invitation à rejoindre l application',
    ],
     'success' => 'Operation successful',
     'error_occurred' => 'An error occurred',
     'invalid_credentials' => 'Invalid credentials, please try again.',
-    'validation_errors' => 'An error in validation , fill all data'
+    'validation_errors' => 'An error in validation , fill all data',
 ];

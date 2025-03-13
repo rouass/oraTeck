@@ -14,11 +14,13 @@ class User extends Authenticatable
     use HasFactory, Notifiable,  HasApiTokens;
 
     protected $fillable = [
-        'first_name','last_name','email','password','date_of_birth','phone_number' , 'role',
+        'first_name','last_name','email','password','date_of_birth','phone_number' , 'role','status'
     ];
 
     protected $casts = [
         'password' => 'hashed',
+        'created_at' => 'integer',
+        'updated_at' => 'integer',
     ];
 
     protected $hidden = [
@@ -56,7 +58,14 @@ class User extends Authenticatable
             default => null
         };
     }
+
+
+    public $timestamps = true;
     
-    public $timestamps = false;
+    public function fromDateTime($value)
+    {
+        return $value ? strtotime($value) : null;
+    }
+
 
 }
