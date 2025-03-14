@@ -29,4 +29,10 @@ class Assistant extends Model
         return $value ? strtotime($value) : null;
     }
 
+    public function setDepartmentId(int $departmentId): self
+    {
+        $this->attributes['department_id'] = $departmentId;
+        return $this;
+    }
+
 }

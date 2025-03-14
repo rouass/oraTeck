@@ -3,59 +3,35 @@
 namespace App\Services\Admin;
 
 use App\Interfaces\Admin\AssistantRepositoryInterface;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Mail;
 use App\Mail\AssistantInvitationMail;
+use Illuminate\Support\Facades\Mail;
 
 class AssistantService
 {
-    protected $repository;
+    protected AssistantRepositoryInterface $repository;
+    protected int $invitationExpirationHours = 24;
 
     public function __construct(AssistantRepositoryInterface $repository)
     {
         $this->repository = $repository;
     }
 
-    public function create(array $data)
+    public function createAssistant(string $firstName,string $lastName,string $email,string $dateOfBirth,string $phoneNumber,int $departmentId) 
     {
-        DB::beginTransaction();
         try {
-            Log::info('AssistantService.create - Start creating assistant', ['data' => $data]);
-
-            $assistant = $this->repository->create($data);
-            Log::info('AssistantService.create - Assistant created successfully', [
-                'assistant_id' => $assistant->id,
-                'user_email' => $assistant->user->email
-            ]);
-
+            $assistant = $this->repository->createAssistant($firstName,$lastName,$email,$dateOfBirth,$phoneNumber,$departmentId);
+            
             $token = Str::random(60);
-            Log::info('AssistantService.create - Token generated', ['token' => $token]);
+            $this->repository->createInvitation($assistant->user->email, $token, $this->invitationExpirationHours);
 
-            DB::table('password_resets')->updateOrInsert(
-                ['email' => $assistant->user->email],
-                [
-                    'token'      => Hash::make($token),
-                    'created_at' => now(),
-                ]
-            );
-            Log::info('AssistantService.create - Token stored in password_resets table', ['email' => $assistant->user->email]);
-
-            Mail::to($assistant->user->email)->send(new AssistantInvitationMail($token, $assistant->user));
-            Log::info('AssistantService.create - Invitation email sent', ['email' => $assistant->user->email]);
-
-            DB::commit();
-            Log::info('AssistantService.create - Transaction committed successfully');
+            Mail::to($assistant->user->email)
+                ->send(new AssistantInvitationMail($token, $assistant->user));
 
             return $assistant;
         } catch (\Exception $e) {
-            DB::rollback();
-            Log::error('AssistantService.create - Exception occurred', [
-                'message' => $e->getMessage(),
-                'trace'   => $e->getTraceAsString()
-            ]);
+            Log::error('Assistant creation failed: ' . $e->getMessage());
             throw new \Exception(trans('messages.error_occurred'));
         }
     }

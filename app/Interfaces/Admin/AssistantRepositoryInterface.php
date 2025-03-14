@@ -2,7 +2,10 @@
 
 namespace App\Interfaces\Admin;
 
+use App\Models\Assistant;
+
 interface AssistantRepositoryInterface
 {
-    public function create(array $data);
+    public function createAssistant(string $firstName,string $LastName,string $email,string $dateOfBirth,string $phoneNumber,int $departmentId): Assistant;
+    public function createInvitation(string $email, string $token, int $expirationHours): void;
 }

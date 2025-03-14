@@ -32,4 +32,6 @@ return [
     'hospital_sort_default'=>'asc',
     'hospital_sort_fields' => ['name', 'address', 'email', 'created_at', 'updated_at'],
     'hospital_sort_directions' => ['asc', 'desc'],
+    'assistant_name_length'=>255,
+    'assistant_number'=>8,
 ];

@@ -67,5 +67,33 @@ class User extends Authenticatable
         return $value ? strtotime($value) : null;
     }
 
+    public function setFirstName(string $firstName): self
+    {
+        $this->attributes['first_name'] = $firstName;
+        return $this;
+    }
 
+    public function setLastName(string $lastName): self
+    {
+        $this->attributes['last_name'] = $lastName;
+        return $this;
+    }
+
+    public function setEmail(string $email): self
+    {
+        $this->attributes['email'] = $email;
+        return $this;
+    }
+
+    public function setDateOfBirth(string $dob): self
+    {
+        $this->attributes['date_of_birth'] = $dob;
+        return $this;
+    }
+
+    public function setPhoneNumber(string $phone): self
+    {
+        $this->attributes['phone_number'] = $phone;
+        return $this;
+    }
 }
