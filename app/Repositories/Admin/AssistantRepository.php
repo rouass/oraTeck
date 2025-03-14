@@ -7,19 +7,11 @@ use App\Models\User;
 use App\Models\Assistant;
 use Illuminate\Support\Facades\DB;
 use App\Models\UserInvitation;
-use Illuminate\Support\Facades\Hash;
 use Carbon\Carbon;
 
 class AssistantRepository implements AssistantRepositoryInterface
 {
-    public function createAssistant(
-        string $firstName,
-        string $lastName,
-        string $email,
-        string $dateOfBirth,
-        string $phoneNumber,
-        int $departmentId
-    ): Assistant 
+    public function createAssistant(string $firstName,string $lastName,string $email,string $dateOfBirth,string $phoneNumber,int $departmentId): Assistant 
     {
         $user = new User();
         $user->setFirstName($firstName)
@@ -50,7 +42,7 @@ class AssistantRepository implements AssistantRepositoryInterface
         UserInvitation::query()->updateOrCreate(
             ['email' => $email],
             [
-                'token' => Hash::make($token),
+                'token' => $token,
                 'expires_at' => Carbon::now()->addHours($expirationHours)->timestamp,
                 'status' => 'pending',
                 'invitation_type' => 'assistant',
@@ -58,5 +50,28 @@ class AssistantRepository implements AssistantRepositoryInterface
                 'updated_at' => now()->timestamp
             ]
         );
+    }
+
+    public function findValidInvitation(string $email, string $token): ?UserInvitation
+    {
+        $invitation = UserInvitation::where('email', $email)
+            ->where('status', 'pending')
+            ->where('expires_at', '>', now()->timestamp)
+            ->first();
+
+        if ($invitation && ($invitation->token === $token))
+        {
+            return $invitation;
+        }
+
+        return null;
+    }
+
+    public function findExpiredInvitation(string $email, string $token): ?UserInvitation
+    {
+        return UserInvitation::where('email', $email)
+            ->where('token', $token)
+            ->where('expires_at', '<=', now()->timestamp)
+            ->first();
     }
 }

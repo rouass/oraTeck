@@ -30,4 +30,7 @@ return [
     'error_occurred' => 'An error occurred',
     'invalid_credentials' => 'Invalid credentials, please try again.',
     'validation_errors' => 'An error in validation , fill all data',
+    'invalid_token' => 'The invitation link is invalid',
+    'expired_token' => 'The invitation link has expired',
+    'valid_token' => 'Token validation successful',
 ];
