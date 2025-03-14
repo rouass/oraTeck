@@ -12,44 +12,48 @@ use Carbon\Carbon;
 class HospitalRepository implements HospitalRepositoryInterface
 {
     protected $model;
-    protected $timestamp;
 
     public function __construct(Hospital $hospital)
     {
         $this->model = $hospital;
-        $this->timestamp = Carbon::now()->timestamp;
     }
 
-    public function getAll()
+    public function getAllPaginated(array $filters,int $perPage, ?int $page, ?string $sortField,?string $sortDirection): LengthAwarePaginator 
     {
-        return $this->model->all();
-    }
+        $query = $this->model->query();
+    
+        $this->applyGlobalSearch($query, $filters);
+        $this->applyFieldFilters($query, $filters);
+        $this->applySorting($query, $sortField, $sortDirection);
 
-    public function getAllPaginated(int $perPage)
-    {
-        return Hospital::query()->paginate($perPage); 
-    }
+        return $query->paginate($perPage, ['*'], 'page', $page);
+    }  
 
     public function findById($id): Model
     {
         return $this->model->findOrFail($id);
     }
 
-    public function create(array $data): Model
+    public function create(string $name, string $address, string $email)
     {
-        $data['created_at'] = $this->timestamp;
-        $data['updated_at'] = $this->timestamp;
-        return $this->model->create($data);
+        $hospital = new Hospital();
+        return $hospital
+            ->setName($name)
+            ->setAddress($address)
+            ->setEmail($email)
+            ->save();
     }
 
-    public function update($id, array $data): ?Model
+    public function update(int $id, ?string $name, ?string $address, ?string $email)
     {
-        $record = $this->findById($id);
-        if ($record) {
-            $data['updated_at'] = $this->timestamp;
-            $record->update($data);
-        }
-        return $record;
+        $hospital = $this->findById($id);
+        
+        if ($name) $hospital->setName($name);
+        if ($address) $hospital->setAddress($address);
+        if ($email) $hospital->setEmail($email);
+        
+        $hospital->save();
+        return $hospital;
     }
 
     public function delete($id): bool
@@ -57,9 +61,35 @@ class HospitalRepository implements HospitalRepositoryInterface
         $record = $this->model->find($id);
         
         if (!$record) {
-            throw new ModelNotFoundException("Record with ID $id not found.");
+            throw new ModelNotFoundException(trans('messages.admin.hospital_not_found'));
         }
         
         return $record->delete();
     }
+    
+    protected function applyGlobalSearch($query, array $filters): void {
+        if (!empty($filters['search'])) {
+            $searchTerm = $filters['search'];
+            $query->where(function ($q) use ($searchTerm) {
+                $q->where('name', 'like', "%{$searchTerm}%")
+                  ->orWhere('address', 'like', "%{$searchTerm}%")
+                  ->orWhere('email', 'like', "%{$searchTerm}%");
+            });
+        }
+    }
+
+    protected function applyFieldFilters($query, array $filters): void {
+        foreach (['name', 'address', 'email'] as $field) {
+            $query->when(!empty($filters[$field]), fn ($q) => $q->where($field, 'like', "%{$filters[$field]}%"));
+        }
+    }
+
+    protected function applySorting($query, ?string $sortField, ?string $sortDirection): void {
+        $allowedSortFields = ['name', 'address', 'email', 'created_at', 'updated_at'];
+        $query->when(
+            in_array($sortField, $allowedSortFields),
+            fn ($q) => $q->orderBy($sortField, $sortDirection === 'desc' ? 'desc' : 'asc')
+        );
+    }
+    
 }

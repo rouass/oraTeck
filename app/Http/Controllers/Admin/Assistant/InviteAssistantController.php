@@ -9,7 +9,7 @@ use App\Classes\ApiResponseClass;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Validation\ValidationException;
 
-class AssistantCreateController extends Controller
+class InviteAssistantController extends Controller
 {
     protected $assistantService;
 

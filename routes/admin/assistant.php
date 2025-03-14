@@ -6,5 +6,6 @@ use App\Http\Controllers\Admin\Assistant\{
 };
 use \App\Http\Middleware\AdminMiddleware;
 
-Route:group(function () {
+Route::prefix('api/assistant')->middleware(AdminMiddleware::class)->group(function () {
+    Route::post('/invite', InviteAssistantController::class);
 });

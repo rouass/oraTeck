@@ -3,6 +3,7 @@
 namespace App\Services\Admin;
 
 use App\Interfaces\Admin\HospitalRepositoryInterface;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
 
 class HospitalService
@@ -14,21 +15,21 @@ class HospitalService
         $this->repository = $repository;
     }
 
-    public function getAll()
-    {
-        return $this->repository->getAll();
-    }
-
     public function findById($id)
-    {   
-        return $this->repository->findById($id);
+    {
+        $hospital = $this->repository->findById($id);
+        if (!$hospital) {
+            throw new ModelNotFoundException(trans('messages.admin.hospital_not_found'));
+        }
+        return $hospital;
     }
 
-    public function create(array $data)
+    
+    public function create(string $name, string $address, string $email)
     {
         DB::beginTransaction();
         try {
-            $hospital = $this->repository->create($data);
+            $hospital = $this->repository->create($name, $address, $email);
             DB::commit();
             return $hospital;
         } catch (\Exception $e) {
@@ -37,18 +38,27 @@ class HospitalService
         }
     }
 
-    public function update($id, array $data)
-    {   
-        return $this->repository->update($id, $data);
+    public function update(int $id, ?string $name, ?string $address, ?string $email)
+    {
+        DB::beginTransaction();
+        try {
+            $hospital = $this->repository->update($id, $name, $address, $email);
+            DB::commit();
+            return $hospital;
+        } catch (\Exception $e) {
+            DB::rollback();
+            throw new \Exception(trans('messages.error_occurred'));
+        }
     }
 
     public function delete($id)
     {
+        $this->findById($id); 
         return $this->repository->delete($id);
     }
     
-    public function getAllPaginated(int $perPage = 10)
+    public function getAllPaginated(array $filters, int $perPage = 10, $page=1, ?string $sortField = null, ?string $sortDirection = 'asc')
     {
-        return $this->repository->getAllPaginated($perPage);
+        return $this->repository->getAllPaginated($filters, $perPage, $sortField, $sortDirection);
     }
 }
