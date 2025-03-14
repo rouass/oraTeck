@@ -23,7 +23,6 @@ return [
     'hospital_name_length' => 255,
     'hospital_address_length' => 500,
     'hospital_email_length' => 255,
-    'hospital_per_page_max' => 100,
     'hospital_per_page_min' => 1,
     'hospital_per_page_default' => 10,
     'hospital_per_page_min'=>1,
