@@ -16,7 +16,7 @@ class ListHospitalRequest extends BaseRequest
 
         return [
 
-            'per_page' => 'nullable|integer|min:'.config('constants.hospital_per_page_min'),
+            'per_page' => 'nullable|integer|min:'.config('constants.hospital_per_page_min').'|max:'.config('constants.hospital_per_page_max'),
             'page' => 'nullable|integer|min:'.config('constants.hospital_page_min'),
             'search' => 'nullable|string',
             'name' => 'nullable|string|max:' . config('constants.hospital_name_length'),
