@@ -38,20 +38,66 @@ class AssistantService
 
     public function validateInvitationToken(string $email, string $token): array
     {
-        $validInvitation = $this->repository->findValidInvitation($email, $token);
-        if ($validInvitation) {
+        $invitation = $this->repository->findInvitation($email, $token);
+    
+        if ($invitation) {
+            if ($invitation->status === 'pending' && $invitation->expires_at > now()->timestamp) {
+                return [
+                    'status'  => 'valid',
+                    'message' => trans('messages.invitation_token_valid'),
+                ];
+            } elseif ($invitation->expires_at <= now()->timestamp) {
+                return [
+                    'status'  => 'expired',
+                    'message' => trans('messages.invitation_token_expired'),
+                ];
+            }
+        }
+    
+        return [
+            'status'  => 'invalid',
+            'message' => trans('messages.invitation_token_invalid'),
+        ];
+    }
+    
+    public function acceptInvitation(string $email, string $token, string $password): array
+    {
+        try {
+            $invitation = $this->repository->findInvitation($email, $token);
+    
+            if (!$invitation) {
+                return [
+                    'success' => false,
+                    'message' => trans('messages.invitation_token_invalid'),
+                ];
+            }
+    
+            if ($invitation->expires_at <= now()->timestamp) {
+                return [
+                    'success' => false,
+                    'message' => trans('messages.invitation_token_expired'),
+                ];
+            }
+    
+            $user = User::where('email', $invitation->email)->firstOrFail();
+    
+            if (!Hash::check('', $user->password)) {
+                throw new \Exception(trans('messages.invalid_activation'));
+            }
+    
+            $user->update(['password' => Hash::make($password)]);
+            $invitation->delete();
+    
             return [
-                'status' => 'valid',
-                'email' => $email,
-                'message' => 'Token is valid'
+                'success' => true,
+                'message' => trans('messages.account_activated_successfully'),
+            ];
+        } catch (\Exception $e) {
+            Log::error('Invitation acceptance failed: ' . $e->getMessage());
+            return [
+                'success' => false,
+                'message' => trans('messages.invitation_acceptance_failed'),
             ];
         }
-    
-        $expiredInvitation = $this->repository->findExpiredInvitation($email, $token);
-        if ($expiredInvitation) {
-            return ['status' => 'expired', 'message' => 'Token has expired'];
-        }
-    
-        return ['status' => 'invalid', 'message' => 'Invalid invitation token'];
     }
 }

@@ -8,6 +8,8 @@ use App\Models\Assistant;
 use Illuminate\Support\Facades\DB;
 use App\Models\UserInvitation;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 
 class AssistantRepository implements AssistantRepositoryInterface
 {
@@ -52,26 +54,29 @@ class AssistantRepository implements AssistantRepositoryInterface
         );
     }
 
-    public function findValidInvitation(string $email, string $token): ?UserInvitation
+    public function findInvitation(string $email, string $token): ?UserInvitation
     {
         $invitation = UserInvitation::where('email', $email)
             ->where('status', 'pending')
             ->where('expires_at', '>', now()->timestamp)
             ->first();
-
-        if ($invitation && ($invitation->token === $token))
-        {
-            return $invitation;
-        }
-
-        return null;
+            
+        return $invitation;
     }
 
-    public function findExpiredInvitation(string $email, string $token): ?UserInvitation
+    public function acceptInvitation(string $email, string $token, string $password): void
     {
-        return UserInvitation::where('email', $email)
+        $invitation = UserInvitation::where('email', $email)
             ->where('token', $token)
-            ->where('expires_at', '<=', now()->timestamp)
-            ->first();
+            ->firstOrFail();
+
+        $user = User::where('email', $invitation->email)->firstOrFail();
+
+        if (!Hash::check('', $user->password)) {
+            throw new \Exception(trans('messages.invalid_activation'));
+        }
+
+        $user->update(['password' => Hash::make($password)]);
+        $invitation->delete();
     }
 }
