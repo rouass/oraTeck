@@ -18,20 +18,17 @@ class HospitalRepository implements HospitalRepositoryInterface
         $this->model = $hospital;
     }
 
-    public function getAllPaginated(array $filters,int $perPage, ?int $page, ?string $sortField,?string $sortDirection): LengthAwarePaginator 
-    {
-        $query = $this->model->query();
-    
-        $this->applyGlobalSearch($query, $filters);
-        $this->applyFieldFilters($query, $filters);
-        $this->applySorting($query, $sortField, $sortDirection);
-
-        return $query->paginate($perPage, ['*'], 'page', $page);
-    }  
-
     public function findById($id): Model
     {
         return $this->model->findOrFail($id);
+    }
+    
+    public function getAllPaginated(array $filters, int $perPage, ?int $page, ?string $sortField, ?string $sortDirection): LengthAwarePaginator
+    {
+        return $this->model->query()
+            ->applySearch($filters['search'] ?? null)
+            ->applySorting($sortField, $sortDirection ?? config('constants.hospital_sort_directions[0]'))
+            ->paginate($perPage, ['*'], 'page', $page);
     }
 
     public function create(string $name, string $address, string $email)
@@ -66,30 +63,4 @@ class HospitalRepository implements HospitalRepositoryInterface
         
         return $record->delete();
     }
-    
-    protected function applyGlobalSearch($query, array $filters): void {
-        if (!empty($filters['search'])) {
-            $searchTerm = $filters['search'];
-            $query->where(function ($q) use ($searchTerm) {
-                $q->where('name', 'like', "%{$searchTerm}%")
-                  ->orWhere('address', 'like', "%{$searchTerm}%")
-                  ->orWhere('email', 'like', "%{$searchTerm}%");
-            });
-        }
-    }
-
-    protected function applyFieldFilters($query, array $filters): void {
-        foreach (['name', 'address', 'email'] as $field) {
-            $query->when(!empty($filters[$field]), fn ($q) => $q->where($field, 'like', "%{$filters[$field]}%"));
-        }
-    }
-
-    protected function applySorting($query, ?string $sortField, ?string $sortDirection): void {
-        $allowedSortFields = ['name', 'address', 'email', 'created_at', 'updated_at'];
-        $query->when(
-            in_array($sortField, $allowedSortFields),
-            fn ($q) => $q->orderBy($sortField, $sortDirection === 'desc' ? 'desc' : 'asc')
-        );
-    }
-    
 }

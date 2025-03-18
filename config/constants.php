@@ -28,7 +28,6 @@ return [
     'hospital_per_page_min'=>1,
     'hospital_page_default'=>1,
     'hospital_page_min'=>1,
-    'hospital_sort_default'=>'asc',
     'hospital_sort_fields' => ['name', 'address', 'email', 'created_at', 'updated_at'],
     'hospital_sort_directions' => ['asc', 'desc'],
 ];

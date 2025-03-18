@@ -21,14 +21,11 @@ class ListHospitalController
     public function __invoke(ListHospitalRequest $request): JsonResponse
     {
         try {
-            $perPage = (int) $request->input('per_page', config('constants.hospital_per_page_default'));
-            $page = (int) $request->input('page', config('constants.hospital_page_default'));
             $filters = $this->extractFilters($request);
-            $sortField = $request->input('sort_field');         
-            $sortDirection = $request->input('sort_direction',config('constants.hospital_sort_default')); 
-
-            $hospitals = $this->hospitalRepositoryInterface->getAllPaginated($filters, $perPage, $page, $sortField, $sortDirection);
-
+            $hospitals = $this->hospitalRepositoryInterface->getAllPaginated(
+                $filters, $filters['perPage'], $filters['page'], $filters['sortField'], $filters['sortDirection']
+            );
+            
             return ApiResponseClass::sendResponse($hospitals, trans('messages.admin.hospital_list'), Response::HTTP_OK, true);
         } catch (\Exception $e) {
             return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
@@ -42,6 +39,11 @@ class ListHospitalController
             'name'    => $request->input('name'),
             'address' => $request->input('address'),
             'email'   => $request->input('email'),
+            'filters'=> $request->only('search'),
+            'perPage'=> $request->input('per_page', config('constants.hospital_per_page_default')),
+            'page'=> $request->input('page', config('constants.hospital_page_default')),
+            'sortField'=> $request->input('sort_field'),
+            'sortDirection'=> $request->input('sort_direction', config('constants.hospital_sort_directions[0]'))
         ];
     }
 }

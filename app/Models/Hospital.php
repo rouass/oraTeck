@@ -37,6 +37,24 @@ class Hospital extends Model
         'updated_at' => 'integer',
     ];
 
+    public function scopeApplySearch($query, $searchTerm)
+    {
+        return $query->when($searchTerm, function($q) use ($searchTerm) {
+            $q->where(function($query) use ($searchTerm) {
+                $query->where('name', 'LIKE', "%{$searchTerm}%")
+                    ->orWhere('address', 'LIKE', "%{$searchTerm}%")
+                    ->orWhere('email', 'LIKE', "%{$searchTerm}%");
+            });
+        });
+    }
+
+    public function scopeApplySorting($query, $sortField, $sortDirection)
+    {
+        $allowedFields = ['name', 'address', 'email', 'created_at', 'updated_at'];
+        return $query->when(in_array($sortField, $allowedFields), 
+            fn($q) => $q->orderBy($sortField, $sortDirection ?? 'asc')
+        );
+    }
     public $timestamps = true;
     
     public function fromDateTime($value)
