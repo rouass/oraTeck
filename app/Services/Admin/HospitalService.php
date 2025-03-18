@@ -57,7 +57,7 @@ class HospitalService
         return $this->repository->delete($id);
     }
     
-    public function getAllPaginated(array $filters, int $perPage = 10, $page=1, ?string $sortField = null, ?string $sortDirection = 'asc')
+    public function getAllPaginated(array $filters, int $perPage , $page, ?string $sortField, ?string $sortDirection )
     {
         return $this->repository->getAllPaginated($filters, $perPage, $sortField, $sortDirection);
     }
