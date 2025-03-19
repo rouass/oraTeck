@@ -23,12 +23,14 @@ class HospitalRepository implements HospitalRepositoryInterface
         return $this->model->findOrFail($id);
     }
     
-    public function getAllPaginated(array $filters, int $perPage, ?int $page, ?string $sortField, ?string $sortDirection): LengthAwarePaginator
+    public function getAllPaginated(?string $search,int $perPage,?int $page,?string $sortField,?string $sortDirection): LengthAwarePaginator
     {
+        $query = $this->model->query();
+    
         return $this->model->query()
-            ->applySearch($filters['search'] ?? null)
-            ->applySorting($sortField, $sortDirection ?? config('constants.hospital_sort_directions[0]'))
-            ->paginate($perPage, ['*'], 'page', $page);
+        ->search($search)
+        ->sort($sortField, $sortDirection)
+        ->paginate($perPage, ['*'], 'page', $page);
     }
 
     public function create(string $name, string $address, string $email)

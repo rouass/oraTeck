@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 
 class Hospital extends Model
 {
@@ -37,24 +38,24 @@ class Hospital extends Model
         'updated_at' => 'integer',
     ];
 
-    public function scopeApplySearch($query, $searchTerm)
+    public function scopeSearch(Builder $query, ?string $search): Builder
     {
-        return $query->when($searchTerm, function($q) use ($searchTerm) {
-            $q->where(function($query) use ($searchTerm) {
-                $query->where('name', 'LIKE', "%{$searchTerm}%")
-                    ->orWhere('address', 'LIKE', "%{$searchTerm}%")
-                    ->orWhere('email', 'LIKE', "%{$searchTerm}%");
+        if (!empty($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->orWhere('name', 'LIKE', "%{$search}%")
+                  ->orWhere('address', 'LIKE', "%{$search}%")
+                  ->orWhere('email', 'LIKE', "%{$search}%");
             });
-        });
+        }
+
+        return $query;
     }
 
-    public function scopeApplySorting($query, $sortField, $sortDirection)
-    {
-        $allowedFields = ['name', 'address', 'email', 'created_at', 'updated_at'];
-        return $query->when(in_array($sortField, $allowedFields), 
-            fn($q) => $q->orderBy($sortField, $sortDirection ?? 'asc')
-        );
+    public function scopeSort(Builder $query, ?string $sortField, ?string $sortDirection): Builder 
+    {   
+        return $query->orderBy($sortField, $sortDirection);
     }
+
     public $timestamps = true;
     
     public function fromDateTime($value)
