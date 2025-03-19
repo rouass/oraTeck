@@ -12,52 +12,47 @@ use Carbon\Carbon;
 class HospitalRepository implements HospitalRepositoryInterface
 {
     protected $model;
-    protected $timestamp;
 
     public function __construct(Hospital $hospital)
     {
         $this->model = $hospital;
-        $this->timestamp = Carbon::now()->timestamp;
-    }
-
-    public function getAll()
-    {
-        return $this->model->all();
-    }
-
-    public function getAllPaginated(int $perPage)
-    {
-        return Hospital::query()->paginate($perPage); 
     }
 
     public function findById($id): Model
     {
         return $this->model->findOrFail($id);
     }
-
-    public function create(string $name, string $address, string $email): Model 
+    
+    public function getAllPaginated(?string $search,int $perPage,?int $page,?string $sortField,?string $sortDirection): LengthAwarePaginator
     {
-        return $this->model->create([
-            'name'       => $name,
-            'address'    => $address,
-            'email'      => $email,
-            'created_at' => Carbon::now(),
-            'updated_at' => Carbon::now(),
-        ]);
+        $query = $this->model->query();
+    
+        return $this->model->query()
+        ->search($search)
+        ->sort($sortField, $sortDirection)
+        ->paginate($perPage, ['*'], 'page', $page);
     }
 
-    public function update(int $id, string $name, string $address, string $email)
+    public function create(string $name, string $address, string $email)
     {
-        $record = $this->findById($id);
-        if ($record) {
-            $record->update([
-                'name'    => $name,
-                'address' => $address,
-                'email'   => $email,
-                'updated_at' => $this->timestamp,
-            ]);
-        }
-        return $record;
+        $hospital = new Hospital();
+        return $hospital
+            ->setName($name)
+            ->setAddress($address)
+            ->setEmail($email)
+            ->save();
+    }
+
+    public function update(int $id, ?string $name, ?string $address, ?string $email)
+    {
+        $hospital = $this->findById($id);
+        
+        if ($name) $hospital->setName($name);
+        if ($address) $hospital->setAddress($address);
+        if ($email) $hospital->setEmail($email);
+        
+        $hospital->save();
+        return $hospital;
     }
 
     public function delete($id): bool

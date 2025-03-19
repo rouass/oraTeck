@@ -20,13 +20,17 @@ return [
         'assistant' => 'assistant',
     ],
 
+
+    'per_page_min' => 1,
+    'per_page_default' => 10,
+    'page_default'=>1,
+    'page_min'=>1,
     'hospital_name_length' => 255,
     'hospital_address_length' => 500,
     'hospital_email_length' => 255,
-    'hospital_per_page_max' => 100,
-    'hospital_per_page_min' => 1,
-    'hospital_per_page_default' => 10,
     'block_name_length' => 150,
-    'block_per_page_min'=>1,
-    'block_per_page_max'=>100,
+    'hospital_sort_fields' => ['name', 'address', 'email', 'created_at'],
+    'hospital_sort_directions' => ['asc', 'desc'],
+
+    'block_name_length' => 150,
 ];
