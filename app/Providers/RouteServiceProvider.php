@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Route;
+
+class RouteServiceProvider extends ServiceProvider
+{
+    public function boot()
+    {
+        Route::prefix('api')
+            ->middleware('api')
+            ->group(function () {
+                $this->loadRoutesFrom(base_path('routes/admin/hospital.php'));
+            });
+    }
+}
