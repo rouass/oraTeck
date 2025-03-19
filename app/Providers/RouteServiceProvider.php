@@ -9,6 +9,10 @@ class RouteServiceProvider extends ServiceProvider
 {
     public function boot()
     {
-        $this->loadRoutesFrom(base_path('./routes/admin/hospital.php'));
+        Route::prefix('api')
+            ->middleware('api')
+            ->group(function () {
+                $this->loadRoutesFrom(base_path('routes/admin/hospital.php'));
+            });
     }
 }
