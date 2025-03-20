@@ -12,62 +12,52 @@ use Carbon\Carbon;
 class DepartmentRepository implements DepartmentRepositoryInterface
 {
     protected Department $model;
-    protected int $timestamp;
 
     public function __construct(Department $department)
     {
         $this->model = $department;
-        $this->timestamp = Carbon::now()->timestamp;
     }
 
-    public function createDepartment(string $name, int $blockId): Model
+    public function createDepartment(string $name, int $blockId)
     {
-        $data = [
-            'name'      => $name,
-            'block_id'  => $blockId,
-            'created_at'=> $this->timestamp,
-            'updated_at'=> $this->timestamp,
-        ];
-
-        return $this->model->create($data);
+        $department = new Department();
+        return $department
+            ->setName($name)
+            ->setBlockId($blockId)
+            ->save();
     }
 
-    public function updateDepartment($id, string $name, int $blockId): Model
+    public function updateDepartment($id, string $name, int $block_id): Model
     {
-        $record = $this->model->findOrFail($id);
-
-        $data['updated_at'] = $this->timestamp;
-
-        if (!isset($data['block_id'])) {
-            $data['block_id'] = $record->block_id;
-        }
-
-        $record->update($data);
+        $record = $this->getDepartmentById($id);
+        if ($name) $record->setName($name);
+        if ($block_id) $record->setBlockId($block_id);
+        
+        $record->save();
         return $record;
+
     }
 
     public function deleteDepartment($id): bool
     {
         $record = $this->model->findOrFail($id);
+        if (!$record) {
+            throw new ModelNotFoundException(trans('messages.admin.department_not_found'));
+        }
         return $record->delete();
     }
 
-    public function getAllDepartments(array $filters, int $perPage): LengthAwarePaginator
+    public function getAllDepartments(?string $search,int $per_page,int $page ,string $sort_field,string $sort_direction): LengthAwarePaginator
     {
-        $query = $this->model->query();
+        return $this->model->query()
+        ->search($search)
+        ->sort($sort_field, $sort_direction)
+        ->paginate($per_page, ['*'], 'page', $page);
 
-        if (!empty($filters['name'])) {
-            $query->where('name', 'like', '%' . $filters['name'] . '%');
-        }
-        if (!empty($filters['block_id'])) {
-            $query->where('block_id', $filters['block_id']);
-        }
-
-        return $query->paginate($perPage);
     }
 
     public function getDepartmentById($id): Model
     {
-        return $this->model->findOrFail($id);
+        return $this->model->findOrFail($id); 
     }
 }

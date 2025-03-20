@@ -17,26 +17,44 @@ class DepartmentService
         $this->departmentRepository = $departmentRepository;
     }
 
-    public function getAllDepartments(array $filters, int $perPage): LengthAwarePaginator
+    public function getAllDepartments(string $search,int $per_page,int $page ,string $sort_field,string $sort_direction): LengthAwarePaginator 
     {
-        return $this->departmentRepository->getAllDepartments($filters, $perPage);
+        return $this->departmentRepository->getAllDepartments($filters, $perPage, $sortField, $sortDirection);
     }
 
     public function getDepartmentById(int $id): Model
     {
-        $department = $this->departmentRepository->getDepartmentById($id);
+        $department = $this->departmentRepository->findById($id);
+        if (!$department) {
+            throw new ModelNotFoundException(trans('messages.admin.department_not_found'));
+        }
         return $department;
     }
 
-    public function createDepartment(array $data): Model
+    public function createDepartment(string $name, int $block_Id)
     {
-        return $this->departmentRepository->createDepartment($data['name'], $data['block_id']);
+        DB::beginTransaction();
+        try {
+            $department = $this->departmentRepository->createDepartment($name, $block_id);
+            DB::commit();
+            return $department;
+        } catch (\Exception $e) {
+            DB::rollback();
+            throw new \Exception(trans('messages.error_occurred'));
+        }
     }
 
-    public function updateDepartment(int $id, string $name, int $blockId): Model
+    public function updateDepartment(int $id, string $name, int $block_id): Model
     {
-        $department = $this->departmentRepository->updateDepartment($id, $name, $blockId);
-        return $department;
+        DB::beginTransaction();
+        try {
+            $department = $this->departmentRepository->updateDepartment($id, $name, $block_id);
+            DB::commit();
+            return $department;
+        } catch (\Exception $e) {
+            DB::rollback();
+            throw new \Exception(trans('messages.error_occurred'));
+        }
     }
 
     public function deleteDepartment(int $id): bool

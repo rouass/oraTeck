@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 
 class Department extends Model
 {
@@ -28,6 +29,34 @@ class Department extends Model
         return $this->belongsToMany(Doctor::class, 'department_doctor');
     }
     
+    public function setName(string $name): self
+    {
+        $this->name = $name;
+        return $this;
+    }
+
+    public function scopeSearch(Builder $query, ?string $search): Builder
+    {
+        if (!empty($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->orWhere('name', 'LIKE', "%{$search}%");
+            });
+        }
+
+        return $query;
+    }
+
+    public function scopeSort(Builder $query, ?string $sortField, ?string $sortDirection): Builder 
+    {   
+        return $query->orderBy($sortField, $sortDirection);
+    }
+
+    public function setBlockId(int $block_id): self
+    {
+        $this->block_id = $block_id;
+        return $this;
+    }
+
     protected $casts = [
         'created_at' => 'integer',
         'updated_at' => 'integer',

@@ -2,9 +2,10 @@
 
 namespace App\Http\Requests\Admin\Department;
 
-use Illuminate\Foundation\Http\FormRequest;
+use App\Http\Requests\BaseRequest ;
 
-class UpdateDepartmentRequest extends FormRequest
+
+class UpdateDepartmentRequest extends BaseRequest
 {
     public function authorize(): bool
     {

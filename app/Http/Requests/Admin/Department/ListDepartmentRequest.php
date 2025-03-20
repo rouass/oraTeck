@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests\Admin\Department;
 
-use Illuminate\Foundation\Http\FormRequest;
+use App\Http\Requests\BaseRequest ;
 
-class ListDepartmentRequest extends FormRequest
+class ListDepartmentRequest extends BaseRequest
 {
     public function authorize(): bool
     {
@@ -14,9 +14,11 @@ class ListDepartmentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'     => 'nullable|string|max:' . config('constants.department_name_length'),
-            'block_id' => 'nullable|exists:blocks,id',
-            'per_page' => 'nullable|integer|min:' . config('constants.department_per_page_min') . '|max:' . config('department.block_per_page_max'),
+            'per_page' => 'nullable|integer|min:'.config('constants.per_page_min'),
+            'page' => 'nullable|integer|min:'.config('constants.page_min'),
+            'search' => 'nullable|string',
+            'sort_field' => 'nullable|string|in:' . implode(',', config('constants.department_sort_fields')),
+            'sort_direction' => 'nullable|string|in:' . implode(',', config('constants.sort_directions')),
         ];
     }
 }

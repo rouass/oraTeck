@@ -30,5 +30,6 @@ return [
     'block_name_length' => 150,
     'department_name_length'=>255,
     'hospital_sort_fields' => ['name', 'address', 'email', 'created_at'],
-    'hospital_sort_directions' => ['asc', 'desc'],
+    'sort_directions' => ['asc', 'desc'],
+    'department_sort_fields' => ['created_at', 'name'],
 ];
