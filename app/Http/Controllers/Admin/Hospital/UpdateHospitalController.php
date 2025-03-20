@@ -18,13 +18,12 @@ class UpdateHospitalController
     public function __invoke(UpdateHospitalRequest $request, int $id): JsonResponse
     {
         try {
-            $name = $request->input('name');
-            $address = $request->input('address');
-            $email = $request->input('email');
-    
-            $hospital = $this->hospitalRepositoryInterface->update($id, $name, $address, $email);
-    
+            $data = $this->getHospitalData($request);
+
+            $hospital = $this->hospitalRepositoryInterface->update($id,$data['name'] ,$data['address'] ,$data['email'] );
+
             return ApiResponseClass::sendResponse($hospital, trans('messages.admin.hospital_updated'), Response::HTTP_OK, true);
+
         } catch (ModelNotFoundException $e) {
             return ApiResponseClass::sendResponse(null, trans('messages.admin.hospital_not_found'), Response::HTTP_NOT_FOUND, false);
         } catch (\Exception $e) {
