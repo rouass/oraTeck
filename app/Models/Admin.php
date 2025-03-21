@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use DateTimeInterface;
 
 class Admin extends Model
 {
@@ -15,12 +16,11 @@ class Admin extends Model
     {
         return $this->belongsTo(User::class);
     }
-    
-    protected $casts = [
-        'created_at' => 'integer',
-        'updated_at' => 'integer',
-    ];
 
-    public $timestamps = false;
+    protected $dateFormat = 'U';
 
+    protected function serializeDate(DateTimeInterface $date): int|string
+    {
+        return $date->getTimestamp();
+    }
 }

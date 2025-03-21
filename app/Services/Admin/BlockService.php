@@ -17,16 +17,11 @@ class BlockService
         $this->blockRepository = $blockRepository;
     }
 
-    public function getAllBlocks(array $filters, int $perPage): LengthAwarePaginator
-    {
-        return $this->blockRepository->getAllPaginated($filters, $perPage);
-    }
-
     public function getBlockById(int $id): Model
     {
         $block = $this->blockRepository->findById($id);
         if (!$block) {
-            throw new InvalidCredentialsException(trans('messages.admin.block_not_found'), Response::HTTP_NOT_FOUND);
+            throw new ModelNotFoundException(trans('messages.admin.block_not_found'));
         }
         return $block;
     }
@@ -36,18 +31,19 @@ class BlockService
         return $this->blockRepository->create($data);
     }
 
-    public function updateBlock(int $id, array $data): Model
+    public function updateBlock(int $id, string $name, int $hospitalId): Model
     {
-        $block = $this->blockRepository->update($id, $data);
-        if (!$block) {
-            throw new InvalidCredentialsException(trans('messages.admin.block_not_found'), Response::HTTP_BAD_REQUEST);
-        }
-        return $block;
+        $this->getBlockById($id); 
+        return $this->blockRepository->update($id, $name, $hospitalId);
     }
 
     public function deleteBlock(int $id): bool
     {
-        $deleted = $this->blockRepository->delete($id);
-        return $deleted;
+        return $this->blockRepository->delete($id);
+    }
+
+    public function getAllPaginatedBlocks(array $filters, int $perPage , $page, ?string $sortField, ?string $sortDirection): LengthAwarePaginator
+    {
+        return $this->blockRepository->getAllPaginatedBlocks($filters, $perPage, $sortField, $sortDirection);
     }
 }

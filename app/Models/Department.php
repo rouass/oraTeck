@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use DateTimeInterface;
 
 class Department extends Model
 {
@@ -26,6 +27,13 @@ class Department extends Model
     public function doctors()
     {
         return $this->belongsToMany(Doctor::class, 'department_doctor');
+    }
+
+    protected $dateFormat = 'U';
+
+    protected function serializeDate(DateTimeInterface $date): int|string
+    {
+        return $date->getTimestamp();
     }
 
 }

@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
+use DateTimeInterface;
 
 class Hospital extends Model
 {
@@ -31,17 +33,30 @@ class Hospital extends Model
         $this->email = $email;
         return $this;
     }
-    
-    protected $casts = [
-        'created_at' => 'integer',
-        'updated_at' => 'integer',
-    ];
 
-    public $timestamps = true;
-    
-    public function fromDateTime($value)
+    public function scopeSearch(Builder $query, ?string $search): Builder
     {
-        return $value ? strtotime($value) : null;
+        if (!empty($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->orWhere('name', 'LIKE', "%{$search}%")
+                  ->orWhere('address', 'LIKE', "%{$search}%")
+                  ->orWhere('email', 'LIKE', "%{$search}%");
+            });
+        }
+
+        return $query;
+    }
+
+    public function scopeSort(Builder $query, ?string $sortField, ?string $sortDirection): Builder 
+    {   
+        return $query->orderBy($sortField, $sortDirection);
+    }
+
+    protected $dateFormat = 'U';
+
+    protected function serializeDate(DateTimeInterface $date): int|string
+    {
+        return $date->getTimestamp();
     }
 
 }

@@ -20,12 +20,7 @@ class AssistantRepository implements AssistantRepositoryInterface
              ->setDateOfBirth($dateOfBirth)
              ->setPhoneNumber($phoneNumber);
 
-             $user->forceFill([
-                'role' => 'assistant',
-                'password' => '',
-                'created_at' => now()->timestamp,
-                'updated_at' => now()->timestamp
-            ])->save();
+            $user->forceFill(['role' => 'assistant','password' => '',])->save();
         
             $assistant = new Assistant();
             $assistant->setDepartmentId($departmentId);
@@ -39,17 +34,13 @@ class AssistantRepository implements AssistantRepositoryInterface
 
     public function createInvitation(string $email, string $token, int $expirationHours): void
     {
-        UserInvitation::query()->updateOrCreate(
-            ['email' => $email],
-            [
-                'token' => $token,
-                'expires_at' => Carbon::now()->addHours($expirationHours)->timestamp,
-                'status' => 'pending',
-                'invitation_type' => 'assistant',
-                'created_at' =>now()->timestamp,
-                'updated_at' => now()->timestamp
-            ]
-        );
+        $invitation = new UserInvitation();
+        $invitation->setEmail($email)
+                ->setToken($token)
+                ->setExpiresAt(Carbon::now()->addHours($expirationHours)->timestamp)
+                ->setStatus('pending')
+                ->setInvitationType('assistant');
+        $invitation->save();
     }
 
     public function findValidInvitation(string $email, string $token): ?UserInvitation
