@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 
 class Hospital extends Model
 {
@@ -36,6 +37,24 @@ class Hospital extends Model
         'created_at' => 'integer',
         'updated_at' => 'integer',
     ];
+
+    public function scopeSearch(Builder $query, ?string $search): Builder
+    {
+        if (!empty($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->orWhere('name', 'LIKE', "%{$search}%")
+                  ->orWhere('address', 'LIKE', "%{$search}%")
+                  ->orWhere('email', 'LIKE', "%{$search}%");
+            });
+        }
+
+        return $query;
+    }
+
+    public function scopeSort(Builder $query, ?string $sortField, ?string $sortDirection): Builder 
+    {   
+        return $query->orderBy($sortField, $sortDirection);
+    }
 
     public $timestamps = true;
     

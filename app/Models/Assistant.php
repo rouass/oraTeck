@@ -35,4 +35,9 @@ class Assistant extends Model
         return $this;
     }
 
+    public function getUserEmail(): ?string
+    {
+        return $this->user->email;
+    }
+
 }
