@@ -18,7 +18,7 @@ class ListHospitalRequest extends BaseRequest
             'page' => 'nullable|integer|min:'.config('constants.page_min'),
             'search' => 'nullable|string',
             'sort_field' => 'nullable|string|in:' . implode(',', config('constants.hospital_sort_fields')),
-            'sort_direction' => 'nullable|string|in:' . implode(',', config('constants.hospital_sort_directions')),
+            'sort_direction' => 'nullable|string|in:' . implode(',', config('constants.sort_directions')),
         ];
     }
 }  

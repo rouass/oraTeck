@@ -13,6 +13,7 @@ class RouteServiceProvider extends ServiceProvider
             ->middleware('api')
             ->group(function () {
                 $this->loadRoutesFrom(base_path('routes/admin/hospital.php'));
+                 $this->loadRoutesFrom(base_path('routes/admin/block.php'));
             });
     }
 }

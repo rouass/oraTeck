@@ -4,8 +4,10 @@ namespace App\Providers;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Passport\Passport;
 use App\Interfaces\Admin\HospitalRepositoryInterface;
+use App\Interfaces\Admin\BlockRepositoryInterface;
 use App\Models\Hospital;
 use App\Repositories\Admin\HospitalRepository;
+use App\Repositories\Admin\BlockRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -16,8 +18,8 @@ class AppServiceProvider extends ServiceProvider
         Passport::personalAccessTokensExpireIn(now()->addMonths(6));
         Passport::enablePasswordGrant();
 
-        $this->app->bind(HospitalRepositoryInterface::class, function ($app) {
-            return new HospitalRepository(new Hospital());
-        });
+        $this->app->bind(HospitalRepositoryInterface::class, HospitalRepository::class);
+        $this->app->bind(BlockRepositoryInterface::class, BlockRepository::class);
+
     }
 }

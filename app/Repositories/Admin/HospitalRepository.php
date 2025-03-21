@@ -25,8 +25,6 @@ class HospitalRepository implements HospitalRepositoryInterface
     
     public function getAllPaginated(?string $search,int $perPage,?int $page,?string $sortField,?string $sortDirection): LengthAwarePaginator
     {
-        $query = $this->model->query();
-    
         return $this->model->query()
         ->search($search)
         ->sort($sortField, $sortDirection)
