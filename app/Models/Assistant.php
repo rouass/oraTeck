@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use DateTimeInterface;
 
 class Assistant extends Model
 {
@@ -17,16 +18,12 @@ class Assistant extends Model
     {
         return $this->belongsTo(Department::class);
     }
-    protected $casts = [
-        'created_at' => 'integer',
-        'updated_at' => 'integer',
-    ];
 
-    public $timestamps = true;
-    
-    public function fromDateTime($value)
+    protected $dateFormat = 'U';
+
+    protected function serializeDate(DateTimeInterface $date): int|string
     {
-        return $value ? strtotime($value) : null;
+        return $date->getTimestamp();
     }
 
     public function setDepartmentId(int $departmentId): self

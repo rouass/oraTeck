@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
+use DateTimeInterface;
 
 class UserInvitation extends Model
 {
@@ -10,18 +12,13 @@ class UserInvitation extends Model
         'email', 'token', 'expires_at', 'status', 'invitation_type'
     ];
 
-    public $timestamps = true;
+    protected $dateFormat = 'U';
 
-    protected $casts = [
-        'created_at' => 'integer',
-        'updated_at' => 'integer',
-        'expires_at' => 'integer'
-    ];
-    
-    public function fromDateTime($value)
+    protected function serializeDate(DateTimeInterface $date): int|string
     {
-        return $value ? strtotime($value) : null;
+        return $date->getTimestamp();
     }
+
     public function getEmail(): string
     {
         return $this->attributes['email'] ;
@@ -77,4 +74,21 @@ class UserInvitation extends Model
         return $this;
     }
 
+    public function scopeSearch(Builder $query, ?string $search): Builder
+    {
+        if (!empty($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->orWhere('email', 'LIKE', "%{$search}%")
+                  ->orWhere('token', 'LIKE', "%{$search}%")
+                  ->orWhere('invitation_type', 'LIKE', "%{$search}%");
+            });
+        }
+
+        return $query;
+    }
+
+    public function scopeSort(Builder $query, ?string $sortField, ?string $sortDirection): Builder 
+    {   
+        return $query->orderBy($sortField, $sortDirection);
+    }
 }

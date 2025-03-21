@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use DateTimeInterface;
 
 class Block extends Model
 {
@@ -47,15 +48,10 @@ class Block extends Model
         return $this;
     }
 
-    protected $casts = [
-        'created_at' => 'integer',
-        'updated_at' => 'integer',
-    ];
-    
-    public $timestamps = true;
+    protected $dateFormat = 'U';
 
-    public function fromDateTime($value)
+    protected function serializeDate(DateTimeInterface $date): int|string
     {
-        return $value ? strtotime($value) : null;
+        return $date->getTimestamp();
     }
 }

@@ -25,6 +25,7 @@ return [
         'department_required' => 'departement required.',
         'department_not_found' => 'departement not found',
         'invitation_email_subject' => 'accept the invitation',
+        'pending_invitations_list' => 'Pending invitations retrieved successfully',
    ],
     'success' => 'Operation successful',
     'error_occurred' => 'An error occurred',
