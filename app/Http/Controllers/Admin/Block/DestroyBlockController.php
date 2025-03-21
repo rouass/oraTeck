@@ -7,6 +7,7 @@ use App\Classes\ApiResponseClass;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use App\Interfaces\Admin\BlockRepositoryInterface;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class DestroyBlockController
 {

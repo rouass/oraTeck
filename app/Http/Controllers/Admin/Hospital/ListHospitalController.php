@@ -34,8 +34,8 @@ class ListHospitalController
             'search'         => $request->input('search'),
             'per_page'       => $request->input('per_page', config('constants.per_page_default')),
             'page'           => $request->input('page', config('constants.page_default')),
-            'sort_field'     => $request->input('sort_field',config('constants.hospital_sort_fields.3')),
-            'sort_direction' => $request->input('sort_direction', config('constants.hospital_sort_directions.0')),
+            'sort_field'     => $request->input('sort_field',config('constants.hospital_sort_fields.0')),
+            'sort_direction' => $request->input('sort_direction', config('constants.sort_directions.0')),
         ];
     }
 }
