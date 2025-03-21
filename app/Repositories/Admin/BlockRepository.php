@@ -20,7 +20,7 @@ class BlockRepository implements BlockRepositoryInterface
 
     public function createBlock(string $name, int $hospital_id)
     {   
-        $block = new block();
+        $block = new Block();
         return $block
             ->setName($name)
             ->sethospitalId($hospital_id)
@@ -55,7 +55,6 @@ class BlockRepository implements BlockRepositoryInterface
         $block = $this->model->findOrFail($id);
 
         if ($name) $block->setName($name);
-        if ($hospital_id) $hospital->setHospitalId($hospital_id);
         
         $block->save();
         return $block;

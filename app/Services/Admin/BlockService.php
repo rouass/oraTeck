@@ -39,7 +39,6 @@ class BlockService
 
     public function deleteBlock(int $id): bool
     {
-        $this->getBlockById($id); 
         return $this->blockRepository->delete($id);
     }
 
