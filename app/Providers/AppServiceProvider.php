@@ -10,8 +10,6 @@ use App\Repositories\Admin\HospitalRepository;
 use App\Repositories\Admin\BlockRepository;
 use App\Repositories\Admin\AssistantRepository;
 use App\Interfaces\Admin\AssistantRepositoryInterface;
-use App\Services\Admin\AssistantService;
-
 
 class AppServiceProvider extends ServiceProvider
 {
