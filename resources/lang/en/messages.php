@@ -19,9 +19,6 @@ return [
         'hospital_created' => 'Hospital added successfully.',
         'hospital_deleted' => 'Hospital deleted successfully.',
         'invitation_sent' => 'invitation sent successfully.',
-        'email_required' => 'email required.',
-        'email_invalid' => 'email invalid.',
-        'email_exists' => 'email already exist.',
         'department_required' => 'departement required.',
         'department_not_found' => 'departement not found',
         'invitation_email_subject' => 'accept the invitation',
@@ -34,4 +31,11 @@ return [
     'invalid_token' => 'The invitation link is invalid',
     'expired_token' => 'The invitation link has expired',
     'valid_token' => 'Token validation successful',
+    'invitation' => [
+        'invalid' => 'Invalid invitation token',
+        'used'    => 'Invitation has already been used',
+        'expired' => 'Token has expired',
+        'valid'   => 'Token is valid',
+        ],    
+    
 ];

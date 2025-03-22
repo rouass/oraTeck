@@ -42,27 +42,4 @@ class AssistantRepository implements AssistantRepositoryInterface
                 ->setInvitationType('assistant');
         $invitation->save();
     }
-
-    public function findValidInvitation(string $email, string $token): ?UserInvitation
-    {
-        $invitation = UserInvitation::where('email', $email)
-            ->where('status', 'pending')
-            ->where('expires_at', '>', now()->timestamp)
-            ->first();
-
-        if ($invitation && ($invitation->token === $token))
-        {
-            return $invitation;
-        }
-
-        return null;
-    }
-
-    public function findExpiredInvitation(string $email, string $token): ?UserInvitation
-    {
-        return UserInvitation::where('email', $email)
-            ->where('token', $token)
-            ->where('expires_at', '<=', now()->timestamp)
-            ->first();
-    }
 }

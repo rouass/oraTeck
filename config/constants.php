@@ -36,4 +36,13 @@ return [
     'assistant_number'=>8,
     'expiration_invitation'=>24,
     'invitation_sort_fields' => ['created_at', 'email', 'expires_at'],
+    'invitation_status' => [
+            'pending' => 'pending',
+            'invalid' => 'invalid',
+            'used'    => 'used',
+            'expired' => 'expired',
+            'valid'   => 'valid',
+    ],
+    'token_length' => 60,
+
 ];

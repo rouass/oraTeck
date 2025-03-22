@@ -25,7 +25,7 @@ class AssistantService
 
             $assistant = $this->repository->createAssistant($firstName,$lastName,$email,$dateOfBirth,$phoneNumber,$departmentId);
             
-            $token = Str::random(60);
+            $token = generateToken();
             $this->repository->createInvitation($assistant->getUserEmail(), $token, config('constants.expiration_invitation'));
 
             Mail::to( $assistant->getUserEmail())
@@ -38,24 +38,5 @@ class AssistantService
             Log::error('Assistant creation failed: ' . $e->getMessage());
             throw new \Exception(trans('messages.error_occurred'));
         }
-    }
-
-    public function validateInvitationToken(string $email, string $token): array
-    {
-        $validInvitation = $this->repository->findValidInvitation($email, $token);
-        if ($validInvitation) {
-            return [
-                'status' => 'valid',
-                'email' => $email,
-                'message' => 'Token is valid'
-            ];
-        }
-    
-        $expiredInvitation = $this->repository->findExpiredInvitation($email, $token);
-        if ($expiredInvitation) {
-            return ['status' => 'expired', 'message' => 'Token has expired'];
-        }
-    
-        return ['status' => 'invalid', 'message' => 'Invalid invitation token'];
     }
 }

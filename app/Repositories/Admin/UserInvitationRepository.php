@@ -17,9 +17,17 @@ class UserInvitationRepository implements UserInvitationRepositoryInterface
 
     public function listPendingInvitationsPaginated(?string $search,int $perPage,?int $page,?string $sortField,?string $sortDirection): LengthAwarePaginator {
         return $this->model->query()
-            ->where('status', 'pending')
+            ->where('status', 'constants.invitation_status.pending')
             ->search($search)
             ->sort($sortField, $sortDirection)
             ->paginate($perPage, ['*'], 'page', $page);
+    }
+
+    public function checkInvitation(string $email, string $token): UserInvitation
+    {
+        $invitation = UserInvitation::where('email', $email)
+                                    ->where('token', $token)
+                                    ->first();
+        return $invitation;
     }
 }

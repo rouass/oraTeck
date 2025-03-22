@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\Admin\Assistant;
+namespace App\Http\Requests\Admin\UserInvitation;
 
 use App\Http\Requests\BaseRequest;
 
