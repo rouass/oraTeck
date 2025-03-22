@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests\Admin\Block;
 
-use App\Http\Requests\BaseRequest;
+use App\Http\Requests\BaseRequest ;
 
 class UpdateBlockRequest extends BaseRequest
 {
@@ -14,8 +14,8 @@ class UpdateBlockRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'name' => 'sometimes|required|string|max:'. config('constants.block_name_length'),
-            'hospital_id' => 'sometimes|required|exists:hospitals,id'
+            'name' => 'nullable|string|max:' . config('constants.block_name_length'),
+            'hospital_id' => 'nullable|exists:hospitals,id'
         ];
     }
 }

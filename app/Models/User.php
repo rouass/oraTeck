@@ -7,20 +7,18 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Laravel\Passport\HasApiTokens;
-
+use DateTimeInterface;
 
 class User extends Authenticatable
 {
     use HasFactory, Notifiable,  HasApiTokens;
 
     protected $fillable = [
-        'first_name','last_name','email','password','date_of_birth','phone_number' , 'role','status'
+        'first_name','last_name','email','password','date_of_birth','phone_number' , 'role'
     ];
 
     protected $casts = [
         'password' => 'hashed',
-        'created_at' => 'integer',
-        'updated_at' => 'integer',
     ];
 
     protected $hidden = [
@@ -59,14 +57,6 @@ class User extends Authenticatable
         };
     }
 
-
-    public $timestamps = true;
-    
-    public function fromDateTime($value)
-    {
-        return $value ? strtotime($value) : null;
-    }
-
     public function setFirstName(string $firstName): self
     {
         $this->attributes['first_name'] = $firstName;
@@ -85,6 +75,11 @@ class User extends Authenticatable
         return $this;
     }
 
+    public function getEmail(): string
+    {
+        return $this->user->email;
+    }
+
     public function setDateOfBirth(string $dob): self
     {
         $this->attributes['date_of_birth'] = $dob;
@@ -95,5 +90,12 @@ class User extends Authenticatable
     {
         $this->attributes['phone_number'] = $phone;
         return $this;
+    }
+
+    protected $dateFormat = 'U';
+
+    protected function serializeDate(DateTimeInterface $date): int|string
+    {
+        return $date->getTimestamp();
     }
 }

@@ -32,6 +32,11 @@ return [
         'invalid_activation'=> 'Invalid activation(user activated).',
         'invitation_acceptance_failed'     => 'Invitation acceptance failed.',
         'account_activated'   => 'Account activated.',
+        'invitation_sent' => 'invitation sent successfully.',
+        'department_required' => 'departement required.',
+        'department_not_found' => 'departement not found',
+        'invitation_email_subject' => 'accept the invitation',
+        'pending_invitations_list' => 'Pending invitations retrieved successfully',
    ],
     'success' => 'Operation successful',
     'error_occurred' => 'An error occurred',
@@ -40,4 +45,11 @@ return [
     'invalid_token' => 'The invitation link is invalid',
     'expired_token' => 'The invitation link has expired',
     'valid_token' => 'Token validation successful',
+    'invitation' => [
+        'invalid' => 'Invalid invitation token',
+        'used'    => 'Invitation has already been used',
+        'expired' => 'Token has expired',
+        'valid'   => 'Token is valid',
+        ],    
+    
 ];

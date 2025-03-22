@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Repositories\Admin;
+
+use App\Models\UserInvitation;
+use App\Interfaces\Admin\UserInvitationRepositoryInterface;
+use Illuminate\Pagination\LengthAwarePaginator;
+
+class UserInvitationRepository implements UserInvitationRepositoryInterface
+{
+    protected $model;
+
+    public function __construct(UserInvitation $model)
+    {
+        $this->model = $model;
+    }
+
+    public function listPendingInvitationsPaginated(?string $search,int $perPage,?int $page,?string $sortField,?string $sortDirection): LengthAwarePaginator {
+        return $this->model->query()
+            ->where('status', 'constants.invitation_status.pending')
+            ->search($search)
+            ->sort($sortField, $sortDirection)
+            ->paginate($perPage, ['*'], 'page', $page);
+    }
+
+    public function checkInvitation(string $email, string $token): UserInvitation
+    {
+        $invitation = UserInvitation::where('email', $email)
+                                    ->where('token', $token)
+                                    ->first();
+        return $invitation;
+    }
+
+    public function acceptInvitation(string $email, string $token, string $password): void
+    {
+        $invitation = UserInvitation::where('email', $email)
+                                     ->where('token', $token)
+                                     ->first(); 
+    
+        if (!$invitation) {
+            throw new \Exception(trans('messages.invitation_not_found'));
+        }
+    
+        $user = User::where('email', $invitation->email)->firstOrFail();
+        if( checkPasswordHash('', $user->password)){
+            throw new \Exception(trans('messages.invalid_activation'));
+        }
+
+        $user->update(['password' => makePasswordHash($password)]);
+    
+        $invitation->delete(); 
+    }
+}
