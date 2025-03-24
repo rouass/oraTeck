@@ -25,7 +25,7 @@ class AssistantService
 
             $assistant = $this->repository->createAssistant($firstName,$lastName,$email,$dateOfBirth,$phoneNumber,$departmentId);
             
-            $token = generateToken(constants.token_length);
+            $token = generateRandom(config('constants.token_length'));
             $this->repository->createInvitation($assistant->getUserEmail(), $token, config('constants.expiration_invitation'));
 
             Mail::to( $assistant->getUserEmail())
