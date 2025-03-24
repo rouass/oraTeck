@@ -25,7 +25,7 @@ class AssistantService
 
             $assistant = $this->repository->createAssistant($firstName,$lastName,$email,$dateOfBirth,$phoneNumber,$departmentId);
             
-            $token = generateToken();
+            $token = generateRandom(config('constants.token_length'));
             $this->repository->createInvitation($assistant->getUserEmail(), $token, config('constants.expiration_invitation'));
 
             Mail::to( $assistant->getUserEmail())
@@ -35,7 +35,6 @@ class AssistantService
             return $assistant;
         } catch (\Exception $e) {
             DB::rollBack();
-            Log::error('Assistant creation failed: ' . $e->getMessage());
             throw new \Exception(trans('messages.error_occurred'));
         }
     }
