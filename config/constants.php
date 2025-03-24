@@ -35,4 +35,21 @@ return [
     'assistant_name_length'=>255,
     'assistant_number'=>8,
     'expiration_invitation'=>24,
+    'roles' => [
+        'admin' => 'admin',
+        'doctor' => 'doctor',
+        'patient' => 'patient',
+        'assistant' => 'assistant',
+    ],
+
+    'invitation_status' => [
+        'pending' => 'pending',
+        'accepted' => 'accepted',
+        'expired' => 'expired',
+    ],
+
+    'token_length' => 60,
+    'urls' => [
+        'assistant_invite' => '/assistant/invite/{token}?email={email}',
+    ],
 ];

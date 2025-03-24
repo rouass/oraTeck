@@ -35,7 +35,6 @@ class AssistantService
             return $assistant;
         } catch (\Exception $e) {
             DB::rollBack();
-            Log::error('Assistant creation failed: ' . $e->getMessage());
             throw new \Exception(trans('messages.error_occurred'));
         }
     }

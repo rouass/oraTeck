@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -12,11 +13,11 @@ return new class extends Migration
             $table->id();
             $table->string('email')->index();
             $table->string('token');
-            $table->unsignedBigInteger('expires_at'); 
-            $table->string('status')->default('pending');
-            $table->string('invitation_type')->nullable();
-            $table->unsignedBigInteger('created_at')->nullable();
-            $table->unsignedBigInteger('updated_at')->nullable();
+            $table->unsignedBigInteger('expires_at');
+            $table->enum('status', array_values(config('constants.invitation_status')))
+                ->default(config('constants.invitation_status.pending'));
+            $table->enum('invitation_type', array_values(config('constants.roles')))->nullable();
+            $table->timestamps();
         });
     }
 
