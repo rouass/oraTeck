@@ -21,7 +21,7 @@ class AssistantRepository implements AssistantRepositoryInterface
              ->setPhoneNumber($phoneNumber);
 
             $user->forceFill(['role' => 'assistant','password' => '',])->save();
-        
+            $user->forceFill(['role' => Config::get('constants.roles.assistant'),'password' => generateRandomPassword(), ])->save();
             $assistant = new Assistant();
             $assistant->setDepartmentId($departmentId);
             $assistant->user()->associate($user);
@@ -38,8 +38,8 @@ class AssistantRepository implements AssistantRepositoryInterface
         $invitation->setEmail($email)
                 ->setToken($token)
                 ->setExpiresAt(Carbon::now()->addHours($expirationHours)->timestamp)
-                ->setStatus('pending')
-                ->setInvitationType('assistant');
+                ->setStatus(Config::get('constants.invitation_status.pending'))
+                ->setInvitationType(Config::get('constants.roles.assistant'));
         $invitation->save();
     }
 }
