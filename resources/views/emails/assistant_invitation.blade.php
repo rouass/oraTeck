@@ -1,15 +1,13 @@
 <x-mail::message>
-# Introduction
 
-# Hello {{ $name }},
+# {{ __('emails.invitation.greeting', ['name' => $name]) }}
 
-You have been invited to join our system as an assistant.
+{{ __('emails.invitation.body') }}
 
-Please click the button below to verify your email and set your password.
-<x-mail::button :url="''">
-Accept Invitation
+<x-mail::button :url="$url">
+    {{ __('emails.invitation.action') }}
 </x-mail::button>
 
-Thanks,<br>
+{{ __('emails.invitation.thanks') }}<br>
 {{ config('app.name') }}
 </x-mail::message>
