@@ -15,11 +15,12 @@ class UserInvitationRepository implements UserInvitationRepositoryInterface
         $this->model = $model;
     }
 
-    public function listPendingInvitationsPaginated(?string $search,int $perPage,?int $page,?string $sortField,?string $sortDirection): LengthAwarePaginator {
+    public function listPendingInvitationsPaginated(?string $search, int $perPage, ?int $page, ?string $sortField, ?string $sortDirection): LengthAwarePaginator 
+    {
         return $this->model->query()
-            ->where('status', 'constants.invitation_status.pending')
+            ->where('status', config('constants.invitation_status.pending'))
             ->search($search)
-            ->sort($sortField, $sortDirection)
+            ->sort($sortField ?? config('constants.sort.default_field'), $sortDirection ?? config('constants.sort.default_direction'))
             ->paginate($perPage, ['*'], 'page', $page);
     }
 

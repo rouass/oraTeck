@@ -44,5 +44,7 @@ return [
             'valid'   => 'valid',
     ],
     'token_length' => 60,
-
+    'urls' => [
+        'assistant_invite' => '/assistant/invite/{token}?email={email}',
+    ],
 ];
