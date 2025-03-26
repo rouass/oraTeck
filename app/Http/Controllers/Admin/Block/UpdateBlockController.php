@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\Admin\Block;
 
 use App\Http\Requests\Admin\Block\UpdateBlockRequest;
@@ -17,8 +18,10 @@ class UpdateBlockController
     public function __invoke(UpdateBlockRequest $request, $id): JsonResponse
     {
         try {
+
             $data = $this->getBlockUpdateData($request);
-            $block = $this->blockRepositoryInterface->updateBlock($id, $data);
+            $block = $this->blockRepositoryInterface->updateBlock($id, $data['name'], $data['hospital_id']);
+
             return ApiResponseClass::sendResponse($block, trans('messages.admin.block_updated'), Response::HTTP_OK, true);
         }catch (ModelNotFoundException $e) {
             return ApiResponseClass::sendResponse(null, trans('messages.admin.block_not_found'), Response::HTTP_NOT_FOUND, false);
@@ -26,7 +29,6 @@ class UpdateBlockController
             return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }
     }
-
     protected function getBlockUpdateData(UpdateBlockRequest $request): array
     {
         return [

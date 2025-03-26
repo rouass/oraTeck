@@ -17,11 +17,6 @@ class BlockService
         $this->blockRepository = $blockRepository;
     }
 
-    public function getAllBlocks(array $filters, int $perPage): LengthAwarePaginator
-    {
-        return $this->blockRepository->getAllPaginated($filters, $perPage);
-    }
-
     public function getBlockById(int $id): Model
     {
         $block = $this->blockRepository->findById($id);
@@ -36,15 +31,19 @@ class BlockService
         return $this->blockRepository->create($data);
     }
 
-    public function updateBlock(int $id, array $data): Model
+    public function updateBlock(int $id, string $name, int $hospitalId): Model
     {
         $this->getBlockById($id); 
-        return $this->blockRepository->update($id, $data);
+        return $this->blockRepository->update($id, $name, $hospitalId);
     }
 
     public function deleteBlock(int $id): bool
     {
-        $this->getBlockById($id); 
         return $this->blockRepository->delete($id);
+    }
+
+    public function getAllPaginatedBlocks(array $filters, int $perPage , $page, ?string $sortField, ?string $sortDirection): LengthAwarePaginator
+    {
+        return $this->blockRepository->getAllPaginatedBlocks($filters, $perPage, $sortField, $sortDirection);
     }
 }

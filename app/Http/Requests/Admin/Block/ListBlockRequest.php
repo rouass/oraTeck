@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests\Admin\Block;
 
-use Illuminate\Foundation\Http\FormRequest;
+use App\Http\Requests\BaseRequest ;
 
-class ListBlockRequest extends FormRequest
+class ListBlockRequest extends BaseRequest
 {
     public function authorize(): bool
     {
@@ -14,10 +14,11 @@ class ListBlockRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'nullable|string|max:'. config('constants.block_name_length'),
-            'hospital_id' => 'nullable|exists:hospitals,id',
-            'per_page' => 'nullable|integer|min' . config('constants.block_per_page_min') . '|max:' . config('constants.block_per_page_max')
-
+            'per_page' => 'nullable|integer|min:'.config('constants.per_page_min'),
+            'page' => 'nullable|integer|min:'.config('constants.page_min'),
+            'search' => 'nullable|string',
+            'sort_field' => 'nullable|string|in:' . implode(',', config('constants.block_sort_fields')),
+            'sort_direction' => 'nullable|string|in:' . implode(',', config('constants.sort_directions')),
         ];
     }
 }

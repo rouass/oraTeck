@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests\Admin\Block;
 
-use Illuminate\Foundation\Http\FormRequest;
+use App\Http\Requests\BaseRequest ;
 
-class UpdateBlockRequest extends FormRequest
+class UpdateBlockRequest extends BaseRequest
 {
     public function authorize(): bool
     {
@@ -14,8 +14,8 @@ class UpdateBlockRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'sometimes|required|string|max:'. config('constants.block_name_length'),
-            'hospital_id' => 'sometimes|required|exists:hospitals,id'
+            'name' => 'nullable|string|max:' . config('constants.block_name_length'),
+            'hospital_id' => 'nullable|exists:hospitals,id'
         ];
     }
 }

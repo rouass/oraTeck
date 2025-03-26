@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use DateTimeInterface;
 
 class Department extends Model
 {
@@ -67,6 +68,13 @@ class Department extends Model
     public function fromDateTime($value)
     {
         return $value ? strtotime($value) : null;
+    }
+
+    protected $dateFormat = 'U';
+
+    protected function serializeDate(DateTimeInterface $date): int|string
+    {
+        return $date->getTimestamp();
     }
 
 }

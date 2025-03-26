@@ -3,6 +3,7 @@
 namespace App\Interfaces\Admin;
 
 use App\Models\Hospital;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 interface HospitalRepositoryInterface 
 {

@@ -12,24 +12,19 @@ use Carbon\Carbon;
 class BlockRepository implements BlockRepositoryInterface
 {
     protected Block $model;
-    protected int $timestamp;
 
     public function __construct(Block $block)
     {
         $this->model = $block;
-        $this->timestamp = Carbon::now()->timestamp;
     }
 
-    public function createBlock(string $name, int $hospitalId): Model
-    {
-        $data = [
-            'name'        => $name,
-            'hospital_id' => $hospitalId,
-            'created_at'  => $this->timestamp,
-            'updated_at'  => $this->timestamp,
-        ];
-
-        return $this->model->create($data);
+    public function createBlock(string $name, int $hospital_id)
+    {   
+        $block = new Block();
+        return $block
+            ->setName($name)
+            ->sethospitalId($hospital_id)
+            ->save();
     }
 
     public function deleteBlock($id): bool
@@ -41,18 +36,13 @@ class BlockRepository implements BlockRepositoryInterface
         return $record->delete();
     }
 
-    public function getAllBlocks(array $filters, int $perPage): LengthAwarePaginator
+    public function getAllPaginatedBlocks(?string $search,int $per_page,int $page ,string $sort_field,string $sort_direction): LengthAwarePaginator
     {
-        $query = $this->model->query();
+        return $this->model->query()
+        ->search($search)
+        ->sort($sort_field, $sort_direction)
+        ->paginate($per_page, ['*'], 'page', $page);
 
-        if (!empty($filters['name'])) {
-            $query->where('name', 'like', '%' . $filters['name'] . '%');
-        }
-        if (!empty($filters['hospital_id'])) {
-            $query->where('hospital_id', $filters['hospital_id']);
-        }
-
-        return $query->paginate($perPage);
     }
 
     public function getBlockById($id): Model
@@ -60,15 +50,13 @@ class BlockRepository implements BlockRepositoryInterface
         return $this->model->findOrFail($id);
     }
 
-    public function updateBlock($id, array $data): Model
+    public function updateBlock(int $id, ?string $name, ?int $hospital_id): Model
     {
-        $record = $this->model->findOrFail($id);
-        if ($record) {
-            $data['hospital_id'] = $record->hospital_id;
-            $data['updated_at'] = $this->timestamp;
-            $record->update($data);
+        $block = $this->model->findOrFail($id);
+
+        if ($name) $block->setName($name);
+        
+        $block->save();
+        return $block;
         }
-        return $record;
-    }
-    
 }
