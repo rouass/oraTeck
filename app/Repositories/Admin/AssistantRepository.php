@@ -8,6 +8,8 @@ use App\Models\Assistant;
 use Illuminate\Support\Facades\DB;
 use App\Models\UserInvitation;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 
 class AssistantRepository implements AssistantRepositoryInterface
 {
@@ -41,4 +43,5 @@ class AssistantRepository implements AssistantRepositoryInterface
                 ->setInvitationType(Config::get('constants.roles.assistant'));
         $invitation->save();
     }
+
 }

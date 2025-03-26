@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use DateTimeInterface;
 
 class UserInvitation extends Model
-{
+{   
     protected $fillable = [
         'email', 'token', 'expires_at', 'status', 'invitation_type'
     ];

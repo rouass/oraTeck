@@ -31,4 +31,24 @@ class UserInvitationRepository implements UserInvitationRepositoryInterface
                                     ->first();
         return $invitation;
     }
+
+    public function acceptInvitation(string $email, string $token, string $password): void
+    {
+        $invitation = UserInvitation::where('email', $email)
+                                     ->where('token', $token)
+                                     ->first(); 
+    
+        if (!$invitation) {
+            throw new \Exception(trans('messages.invitation_not_found'));
+        }
+    
+        $user = User::where('email', $invitation->email)->firstOrFail();
+        if( checkPasswordHash('', $user->password)){
+            throw new \Exception(trans('messages.invalid_activation'));
+        }
+
+        $user->update(['password' => makePasswordHash($password)]);
+    
+        $invitation->delete(); 
+    }
 }

@@ -4,6 +4,7 @@ namespace App\Services\Admin;
 
 use App\Interfaces\Admin\UserInvitationRepositoryInterface;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\DB;
 
 class UserInvitationService{
     protected $repository;
@@ -42,5 +43,19 @@ class UserInvitationService{
             'status'  => config("constants.invitation_status.$status"),
             'message' => trans("messages.invitation.$status"),
         ];
+    }
+
+    public function acceptInvitation(string $email, string $token, string $password): void
+    {
+        DB::beginTransaction();
+
+        try {
+            $this->repository->acceptInvitation($email, $token, $password);
+
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollBack();
+            throw $e;
+        }
     }
 }

@@ -38,4 +38,6 @@ class AssistantService
             throw new \Exception(trans('messages.error_occurred'));
         }
     }
+    
+   
 }
