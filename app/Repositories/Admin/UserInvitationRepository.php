@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Repositories\Admin;
+
+use App\Models\UserInvitation;
+use App\Interfaces\Admin\UserInvitationRepositoryInterface;
+use Illuminate\Pagination\LengthAwarePaginator;
+
+class UserInvitationRepository implements UserInvitationRepositoryInterface
+{
+    protected $model;
+
+    public function __construct(UserInvitation $model)
+    {
+        $this->model = $model;
+    }
+
+
+    public function listPendingInvitationsPaginated(?string $search, int $perPage, ?int $page, ?string $sortField, ?string $sortDirection): LengthAwarePaginator 
+    {
+        return $this->model->query()
+            ->where('status', config('constants.invitation_status.pending'))
+            ->search($search)
+            ->sort($sortField ?? config('constants.sort.default_field'), $sortDirection ?? config('constants.sort.default_direction'))
+            ->paginate($perPage, ['*'], 'page', $page);
+    }
+}

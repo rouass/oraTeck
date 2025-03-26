@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
+use DateTimeInterface;
 
 class Hospital extends Model
 {
@@ -32,11 +33,6 @@ class Hospital extends Model
         $this->email = $email;
         return $this;
     }
-    
-    protected $casts = [
-        'created_at' => 'integer',
-        'updated_at' => 'integer',
-    ];
 
     public function scopeSearch(Builder $query, ?string $search): Builder
     {
@@ -56,11 +52,11 @@ class Hospital extends Model
         return $query->orderBy($sortField, $sortDirection);
     }
 
-    public $timestamps = true;
-    
-    public function fromDateTime($value)
+    protected $dateFormat = 'U';
+
+    protected function serializeDate(DateTimeInterface $date): int|string
     {
-        return $value ? strtotime($value) : null;
+        return $date->getTimestamp();
     }
 
 }

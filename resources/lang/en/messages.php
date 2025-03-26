@@ -19,6 +19,7 @@ return [
         'hospital_created' => 'Hospital added successfully.',
         'hospital_deleted' => 'Hospital deleted successfully.',
         'invitation_email_subject' => 'accept the invitation',
+        'pending_invitations_list' => 'Pending invitations retrieved successfully',
    ],
     'success' => 'Operation successful',
     'error_occurred' => 'An error occurred',

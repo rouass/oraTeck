@@ -35,6 +35,7 @@ return [
     'assistant_name_length'=>255,
     'assistant_number'=>8,
     'expiration_invitation'=>24,
+    'invitation_sort_fields' => ['created_at', 'email', 'expires_at'],
     'roles' => [
         'admin' => 'admin',
         'doctor' => 'doctor',
