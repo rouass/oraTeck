@@ -17,5 +17,27 @@ class Assistant extends Model
     {
         return $this->belongsTo(Department::class);
     }
+    protected $casts = [
+        'created_at' => 'integer',
+        'updated_at' => 'integer',
+    ];
+
+    public $timestamps = true;
+    
+    public function fromDateTime($value)
+    {
+        return $value ? strtotime($value) : null;
+    }
+
+    public function setDepartmentId(int $departmentId): self
+    {
+        $this->attributes['department_id'] = $departmentId;
+        return $this;
+    }
+
+    public function getUserEmail(): ?string
+    {
+        return $this->user->email;
+    }
 
 }

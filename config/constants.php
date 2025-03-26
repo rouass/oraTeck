@@ -20,7 +20,6 @@ return [
         'assistant' => 'assistant',
     ],
 
-
     'per_page_min' => 1,
     'per_page_default' => 10,
     'page_default'=>1,
@@ -32,7 +31,25 @@ return [
     'hospital_sort_fields' => ['created_at','name', 'address', 'email'],
     'sort_directions' => ['asc', 'desc'],
     'block_sort_fields' => ['created_at', 'name'],
-
-
     'block_name_length' => 150,
+    'assistant_name_length'=>255,
+    'assistant_number'=>8,
+    'expiration_invitation'=>24,
+    'roles' => [
+        'admin' => 'admin',
+        'doctor' => 'doctor',
+        'patient' => 'patient',
+        'assistant' => 'assistant',
+    ],
+
+    'invitation_status' => [
+        'pending' => 'pending',
+        'accepted' => 'accepted',
+        'expired' => 'expired',
+    ],
+
+    'token_length' => 60,
+    'urls' => [
+        'assistant_invite' => '/assistant/invite/{token}?email={email}',
+    ],
 ];

@@ -14,11 +14,13 @@ class User extends Authenticatable
     use HasFactory, Notifiable,  HasApiTokens;
 
     protected $fillable = [
-        'first_name','last_name','email','password','date_of_birth','phone_number' , 'role',
+        'first_name','last_name','email','password','date_of_birth','phone_number' , 'role'
     ];
 
     protected $casts = [
         'password' => 'hashed',
+        'created_at' => 'integer',
+        'updated_at' => 'integer',
     ];
 
     protected $hidden = [
@@ -56,7 +58,47 @@ class User extends Authenticatable
             default => null
         };
     }
-    
-    public $timestamps = false;
 
+
+    public $timestamps = true;
+    
+    public function fromDateTime($value)
+    {
+        return $value ? strtotime($value) : null;
+    }
+
+    public function setFirstName(string $firstName): self
+    {
+        $this->attributes['first_name'] = $firstName;
+        return $this;
+    }
+
+    public function setLastName(string $lastName): self
+    {
+        $this->attributes['last_name'] = $lastName;
+        return $this;
+    }
+
+    public function setEmail(string $email): self
+    {
+        $this->attributes['email'] = $email;
+        return $this;
+    }
+
+    public function getEmail(): string
+    {
+        return $this->user->email;
+    }
+
+    public function setDateOfBirth(string $dob): self
+    {
+        $this->attributes['date_of_birth'] = $dob;
+        return $this;
+    }
+
+    public function setPhoneNumber(string $phone): self
+    {
+        $this->attributes['phone_number'] = $phone;
+        return $this;
+    }
 }
