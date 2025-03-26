@@ -16,7 +16,7 @@ class AssistantInvitationMail extends Mailable
 
     public function __construct(User $user)
     {
-        $this->token = generateToken();
+        $this->token = generateRandom(config('constants.token_length'));
         $this->user = $user;
     }
 

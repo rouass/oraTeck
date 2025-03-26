@@ -10,16 +10,16 @@ class AssistantCreateRequest extends BaseRequest
     {
         return true;
     }
-
-    public function rules(): array
+    public function rules()
     {
         return [
-            'first_name'    => 'required|string|max:' . config('constants.assistant_name_length'),
-            'last_name'     => 'required|string|max:' . config('constants.assistant_name_length'),
+            'first_name'    => 'required|string',
+            'last_name'     => 'required|string',
             'email'         => 'required|email|unique:users,email',
+            'department_id' => 'required|exists:departments,id',
+            'per_page' => 'nullable|integer|min:' . config('constants.hospital_per_page_min') . '|max:' . config('constants.hospital_per_page_max'),
             'date_of_birth' => 'required|integer',
-            'phone_number'  => 'required|string|max:'. config('constants.assistant_number'),
-            'department_id' => 'required|integer|exists:departments,id',
+            'phone_number'  => 'required|string',
         ];
     }
 }

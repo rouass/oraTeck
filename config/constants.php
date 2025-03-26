@@ -36,20 +36,15 @@ return [
     'assistant_number'=>8,
     'expiration_invitation'=>24,
     'invitation_sort_fields' => ['created_at', 'email', 'expires_at'],
-    'roles' => [
-        'admin' => 'admin',
-        'doctor' => 'doctor',
-        'patient' => 'patient',
-        'assistant' => 'assistant',
-    ],
-
     'invitation_status' => [
-        'pending' => 'pending',
-        'accepted' => 'accepted',
-        'expired' => 'expired',
+            'pending' => 'pending',
+            'invalid' => 'invalid',
+            'used'    => 'used',
+            'expired' => 'expired',
+            'valid'   => 'valid',
     ],
-
     'token_length' => 60,
+    'password_length'=>8,
     'urls' => [
         'assistant_invite' => '/assistant/invite/{token}?email={email}',
     ],

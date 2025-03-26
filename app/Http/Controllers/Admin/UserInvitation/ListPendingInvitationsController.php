@@ -17,7 +17,7 @@ class ListPendingInvitationsController
     public function __invoke(ListPendingInvitationsRequest $request): JsonResponse
     {
         try {
-            $filters = $this->extractFilters($request->validated());
+            $filters = $this->extractFilters($request);
 
             $invitations = $this->service->listPendingInvitationsPaginated($filters['search'],$filters['per_page'],$filters['page'],$filters['sort_field'],$filters['sort_direction']);
 
@@ -27,7 +27,7 @@ class ListPendingInvitationsController
         }
     }
 
-    protected function extractFilters(array $validated): array
+    protected function extractFilters(ListPendingInvitationsRequest $request): array
     {
         return [
             'search'         => $request->input('search'),

@@ -3,6 +3,7 @@
 namespace App\Interfaces\Admin;
 
 use App\Models\Assistant;
+use App\Models\UserInvitation;
 
 interface AssistantRepositoryInterface
 {

@@ -18,6 +18,9 @@ return [
         'admin_created' => 'Admin user created successfully!',
         'hospital_created' => 'Hospital added successfully.',
         'hospital_deleted' => 'Hospital deleted successfully.',
+        'invitation_sent' => 'invitation sent successfully.',
+        'department_required' => 'departement required.',
+        'department_not_found' => 'departement not found',
         'invitation_email_subject' => 'accept the invitation',
         'pending_invitations_list' => 'Pending invitations retrieved successfully',
    ],
@@ -25,4 +28,14 @@ return [
     'error_occurred' => 'An error occurred',
     'invalid_credentials' => 'Invalid credentials, please try again.',
     'validation_errors' => 'An error in validation , fill all data',
+    'invalid_token' => 'The invitation link is invalid',
+    'expired_token' => 'The invitation link has expired',
+    'valid_token' => 'Token validation successful',
+    'invitation' => [
+        'invalid' => 'Invalid invitation token',
+        'used'    => 'Invitation has already been used',
+        'expired' => 'Token has expired',
+        'valid'   => 'Token is valid',
+        ],    
+    
 ];
