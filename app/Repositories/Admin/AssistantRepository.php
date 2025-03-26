@@ -20,7 +20,6 @@ class AssistantRepository implements AssistantRepositoryInterface
              ->setDateOfBirth($dateOfBirth)
              ->setPhoneNumber($phoneNumber);
 
-            $user->forceFill(['role' => 'assistant','password' => '',])->save();
             $user->forceFill(['role' => Config::get('constants.roles.assistant'),'password' => generateRandomPassword(), ])->save();
             $assistant = new Assistant();
             $assistant->setDepartmentId($departmentId);
