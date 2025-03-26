@@ -77,7 +77,7 @@ class User extends Authenticatable
 
     public function getEmail(): string
     {
-        return $this->user->email;
+        return $this->email;
     }
 
     public function setDateOfBirth(string $dob): self

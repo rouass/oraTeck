@@ -3,6 +3,7 @@
 namespace App\Repositories\Admin;
 
 use App\Models\UserInvitation;
+use App\Models\User;
 use App\Interfaces\Admin\UserInvitationRepositoryInterface;
 use Illuminate\Pagination\LengthAwarePaginator;
 
@@ -43,7 +44,7 @@ class UserInvitationRepository implements UserInvitationRepositoryInterface
         }
     
         $user = User::where('email', $invitation->email)->firstOrFail();
-        if( checkPasswordHash('', $user->password)){
+        if (checkPasswordHash('', $user->password)) {
             throw new \Exception(trans('messages.invalid_activation'));
         }
 

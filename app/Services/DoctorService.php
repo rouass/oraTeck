@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Services;
+
+use App\Interfaces\DoctorRepositoryInterface;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
+use App\Mail\UserInvitationMail;
+
+
+class DoctorService
+{
+    public function __construct(private DoctorRepositoryInterface $repository) {}
+
+    public function createDoctor(string $firstName,string $lastName,string $email,string $dateOfBirth,string $phoneNumber,string $speciality,) {
+        try {
+
+            DB::beginTransaction();
+            
+            $doctor = $this->repository->createDoctor($firstName,$lastName,$email,$dateOfBirth,$phoneNumber,$speciality);
+    
+            $token = generateRandom(config('constants.token_length'));
+            
+            $this->repository->createInvitation($doctor->user->email,$token,config('constants.expiration_invitation'));
+    
+            Mail::to($doctor->user->email)
+                ->send(new UserInvitationMail(
+                    user: $doctor->user,
+                    token: $token,
+                    role: 'assistant',
+                    acceptRouteName: 'doctor.invite.accept'));
+            
+            DB::commit();
+            return $doctor;
+        } catch (\Exception $e) {
+            DB::rollBack();
+            throw $e;
+        }
+    }
+}

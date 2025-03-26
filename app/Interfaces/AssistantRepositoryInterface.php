@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Interfaces\Admin;
+namespace App\Interfaces;
 
 use App\Models\Assistant;
 use App\Models\UserInvitation;

@@ -8,10 +8,12 @@ use App\Interfaces\Admin\BlockRepositoryInterface;
 use App\Models\Hospital;
 use App\Repositories\Admin\HospitalRepository;
 use App\Repositories\Admin\BlockRepository;
-use App\Repositories\Admin\AssistantRepository;
-use App\Interfaces\Admin\AssistantRepositoryInterface;
 use App\Interfaces\Admin\UserInvitationRepositoryInterface;
 use App\Repositories\Admin\UserInvitationRepository;
+use App\Repositories\AssistantRepository;
+use App\Interfaces\AssistantRepositoryInterface;
+use App\Repositories\DoctorRepository;
+use App\Interfaces\DoctorRepositoryInterface;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -26,6 +28,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(BlockRepositoryInterface::class, BlockRepository::class);
         $this->app->bind(AssistantRepositoryInterface::class,AssistantRepository::class);
         $this->app->bind(UserInvitationRepositoryInterface::class, UserInvitationRepository::class);
+        $this->app->bind(DoctorRepositoryInterface::class, DoctorRepository::class);
 
     }
 }

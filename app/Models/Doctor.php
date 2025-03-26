@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use DateTimeInterface;
 
 class Doctor extends Model
 {
@@ -28,4 +29,15 @@ class Doctor extends Model
         return $this->hasMany(Prescription::class);
     }
 
+    public function getUserEmail(): string
+    {
+        return $this->user->email;
+    }
+
+    protected $dateFormat = 'U';
+
+    protected function serializeDate(DateTimeInterface $date): int|string
+    {
+        return $date->getTimestamp();
+    }
 }
