@@ -17,9 +17,7 @@ class ResendInvitationController
         try {
             $this->userInvitationService->resendInvitation($request->input('email'));
             return ApiResponseClass::sendResponse(null, trans('messages.invitation_resent'), Response::HTTP_OK, true);
-        } catch (ModelNotFoundException $e) {
-            return ApiResponseClass::throwError($e, trans('messages.invitation_not_found'));
-        } catch (\Exception $e) {
+        }catch (\Exception $e) {
             return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }
     }

@@ -61,7 +61,7 @@ class UserInvitationRepository implements UserInvitationRepositoryInterface
             ])
             ->firstOrFail();
 
-        $newToken = generateToken();
+        $newToken = generateRandom(config('constants.token_length'));
         $invitation->token = $newToken;
         $invitation->expires_at = now()->addHours(config('constants.expiration_invitation'))->timestamp;
         $invitation->status = config('constants.invitation_status.pending'); 
