@@ -51,5 +51,7 @@ return [
         'expired' => 'Token has expired',
         'valid'   => 'Token is valid',
         ],    
-    
+    'doctor' => [
+        'department_assigned' => 'Doctor successfully assigned to department',
+    ]           
 ];

@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -7,7 +6,7 @@ use DateTimeInterface;
 
 class Doctor extends Model
 {
-    protected $fillable = [ 'speciality','user_id'];
+    protected $fillable = ['speciality', 'user_id'];
 
     public function user()
     {
@@ -16,9 +15,11 @@ class Doctor extends Model
 
     public function departments()
     {
-        return $this->belongsToMany(Department::class, 'department_doctor', 'doctor_id', 'department_id');
+        return $this->belongsToMany(Department::class)
+            ->using(DepartmentDoctor::class)
+            ->withPivot('is_active');
     }
-
+    
     public function appointments()
     {
         return $this->hasMany(Appointment::class);
@@ -31,7 +32,34 @@ class Doctor extends Model
 
     public function getUserEmail(): string
     {
-        return $this->user->email;
+        return $this->user->getEmail();
+    }
+
+    public function getId(): string
+    {
+        return (string) $this->getAttribute('id');
+    }
+
+    public function getSpeciality(): string
+    {
+        return $this->getAttribute('speciality');
+    }
+
+    public function getUserId(): string
+    {
+        return (string) $this->getAttribute('user_id');
+    }
+
+    public function setSpeciality(string $speciality): self
+    {
+        $this->setAttribute('speciality', $speciality);
+        return $this;
+    }
+
+    public function setUserId(string $userId): self
+    {
+        $this->setAttribute('user_id', $userId);
+        return $this;
     }
 
     protected $dateFormat = 'U';
