@@ -28,6 +28,7 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->bind(HospitalRepositoryInterface::class, HospitalRepository::class);
         $this->app->bind(BlockRepositoryInterface::class, BlockRepository::class);
+        $this->app->bind(DepartmentRepositoryInterface::class, DepartmentRepository::class);
         $this->app->bind(AssistantRepositoryInterface::class,AssistantRepository::class);
         $this->app->bind(UserInvitationRepositoryInterface::class, UserInvitationRepository::class);
         $this->app->bind(DoctorRepositoryInterface::class, DoctorRepository::class);

@@ -1,0 +1,63 @@
+<?php
+
+namespace App\Repositories\Admin;
+
+use App\Interfaces\Admin\DepartmentRepositoryInterface;
+use App\Models\Department;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Carbon\Carbon;
+
+class DepartmentRepository implements DepartmentRepositoryInterface
+{
+    protected Department $model;
+
+    public function __construct(Department $department)
+    {
+        $this->model = $department;
+    }
+
+    public function createDepartment(string $name, int $blockId)
+    {
+        $department = new Department();
+        return $department
+            ->setName($name)
+            ->setBlockId($blockId)
+            ->save();
+    }
+
+    public function updateDepartment($id, string $name, int $block_id): Model
+    {
+        $record = $this->getDepartmentById($id);
+        if ($name) $record->setName($name);
+        if ($block_id) $record->setBlockId($block_id);
+        
+        $record->save();
+        return $record;
+
+    }
+
+    public function deleteDepartment($id): bool
+    {
+        $record = $this->model->findOrFail($id);
+        if (!$record) {
+            throw new ModelNotFoundException(trans('messages.admin.department_not_found'));
+        }
+        return $record->delete();
+    }
+
+    public function getAllDepartments(?string $search,int $per_page,int $page ,string $sort_field,string $sort_direction): LengthAwarePaginator
+    {
+        return $this->model->query()
+        ->search($search)
+        ->sort($sort_field, $sort_direction)
+        ->paginate($per_page, ['*'], 'page', $page);
+
+    }
+
+    public function getDepartmentById($id): Model
+    {
+        return $this->model->findOrFail($id); 
+    }
+}
