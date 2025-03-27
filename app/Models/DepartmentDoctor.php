@@ -4,7 +4,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use DateTimeInterface;
 
-class DepartmentDoctor extends Pivot  
+class DepartmentDoctor extends Pivot 
 {
     protected $fillable = ['doctor_id', 'department_id', 'is_active'];
     

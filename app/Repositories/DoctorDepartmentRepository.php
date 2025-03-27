@@ -1,11 +1,11 @@
 <?php
+
 namespace App\Repositories;
 
 use App\Interfaces\DoctorDepartmentRepositoryInterface;
 use App\Models\Doctor;
 use App\Models\Department;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class DoctorDepartmentRepository implements DoctorDepartmentRepositoryInterface
 {
@@ -15,9 +15,30 @@ class DoctorDepartmentRepository implements DoctorDepartmentRepositoryInterface
         Department::findOrFail($departmentId);
 
         $result = $doctor->departments()->syncWithoutDetaching([
-            departmentId => ['is_active' => $isActive]
+            $departmentId => ['is_active' => $isActive] 
         ]);
 
         return $result;
+    }
+
+    public function getDoctorDepartments(string $doctorId,?string $search,int $perPage,int $page,string $sortField,string $sortDirection,?bool $isActive): LengthAwarePaginator
+    {
+        return Doctor::findOrFail($doctorId)
+            ->departments()
+            ->wherePivot('is_active', $isActive )
+            ->search($search)
+            ->sort($sortField, $sortDirection)
+            ->paginate($perPage, ['*'], 'page', $page);
+    }
+
+    public function getDepartmentDoctors(string $departmentId,?string $search,int $perPage,int $page,string $sortField,string $sortDirection,?bool $isActive): LengthAwarePaginator
+    {
+        return Department::findOrFail($departmentId)
+            ->doctors()
+            ->with('user') 
+            ->wherePivot('is_active', $isActive)
+            ->search($search)
+            ->sort($sortField, $sortDirection)
+            ->paginate($perPage, ['*'], 'page', $page);
     }
 }

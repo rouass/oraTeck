@@ -52,4 +52,6 @@ return [
     'urls' => [
         'assistant_invite' => '/assistant/invite/{token}?email={email}',
     ],
+    'department_sort_fields' => ['created_at','name'],
+    'doctor_sort_fields' => ['created_at','speciality','user.first_name','user.last_name'],
 ];
