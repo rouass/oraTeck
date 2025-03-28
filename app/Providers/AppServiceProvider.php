@@ -16,6 +16,8 @@ use App\Repositories\DoctorRepository;
 use App\Interfaces\DoctorRepositoryInterface;
 use App\Repositories\DoctorDepartmentRepository;
 use App\Interfaces\DoctorDepartmentRepositoryInterface;
+use App\Interfaces\Admin\DepartmentRepositoryInterface;
+use App\Repositories\Admin\DepartmentRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
