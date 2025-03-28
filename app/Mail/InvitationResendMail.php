@@ -19,7 +19,7 @@ class InvitationResendMail extends Mailable
 
     public function build()
     {
-        return $this->subject('Your New Invitation Token')
+        return $this->subject('emails.invitation.subjectResend')
                     ->view('emails.invitation_resend');
     }
 }
