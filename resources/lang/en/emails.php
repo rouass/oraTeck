@@ -6,5 +6,6 @@ return [
         'body' => 'You have been invited to join our system as an assistant.',
         'action' => 'Accept Invitation',
         'thanks' => 'Thanks,',
+        'subjectResend' => 'new invitation send',
     ],
 ];
