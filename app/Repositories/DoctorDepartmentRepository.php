@@ -5,40 +5,126 @@ namespace App\Repositories;
 use App\Interfaces\DoctorDepartmentRepositoryInterface;
 use App\Models\Doctor;
 use App\Models\Department;
+use App\Models\DepartmentDoctor;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class DoctorDepartmentRepository implements DoctorDepartmentRepositoryInterface
 {
     public function assignDepartment(string $doctorId, string $departmentId, bool $isActive): array
     {
-        $doctor = Doctor::findOrFail($doctorId);
-        Department::findOrFail($departmentId);
+        [$doctor, $department] = $this->findDoctorAndDepartment($doctorId, $departmentId);
 
         $result = $doctor->departments()->syncWithoutDetaching([
-            $departmentId => ['is_active' => $isActive] 
+            $department->getId() => ['is_active' => $isActive] 
         ]);
 
         return $result;
     }
 
-    public function getDoctorDepartments(string $doctorId,?string $search,int $perPage,int $page,string $sortField,string $sortDirection,?bool $isActive): LengthAwarePaginator
-    {
-        return Doctor::findOrFail($doctorId)
-            ->departments()
-            ->wherePivot('is_active', $isActive )
-            ->search($search)
-            ->sort($sortField, $sortDirection)
-            ->paginate($perPage, ['*'], 'page', $page);
-    }
+    public function getDoctorDepartments(string $doctorId,?string $search,int $perPage,int $page,string $sortField,string $sortDirection,?bool $isActive): LengthAwarePaginator {
+        $doctor = Doctor::findOrFail($doctorId);
 
-    public function getDepartmentDoctors(string $departmentId,?string $search,int $perPage,int $page,string $sortField,string $sortDirection,?bool $isActive): LengthAwarePaginator
-    {
-        return Department::findOrFail($departmentId)
-            ->doctors()
-            ->with('user') 
+        if (!$doctor) {
+            throw new ModelNotFoundException(trans('messages.doctor.not_found'));
+        }
+
+        $query = $doctor->departments()
             ->wherePivot('is_active', $isActive)
             ->search($search)
-            ->sort($sortField, $sortDirection)
-            ->paginate($perPage, ['*'], 'page', $page);
+            ->sort($sortField, $sortDirection);
+
+        return $query->paginate($perPage, ['*'], 'page', $page);
+    }
+
+    public function getDepartmentDoctors(string $departmentId,?string $search,int $perPage,int $page,string $sortField,string $sortDirection,?bool $isActive): LengthAwarePaginator {
+        $department = Department::findOrFail($departmentId);
+
+        if (!$department) {
+            throw new ModelNotFoundException(
+                trans('messages.department.not_found')
+            );
+        }
+
+        $query = $department->doctors()
+            ->with('user')
+            ->wherePivot('is_active', $isActive)
+            ->search($search)
+            ->sort($sortField, $sortDirection);
+
+        return $query->paginate($perPage, ['*'], 'page', $page);
+    }
+
+    public function removeDoctorFromDepartment(string $doctorId, string $departmentId): bool
+    {
+        [$doctor, $department] = $this->findDoctorAndDepartment($doctorId, $departmentId);
+
+        $pivot = $doctor->departments()
+            ->wherePivot('department_id', $department->getId())
+            ->first();
+
+        if (!$pivot) {
+            throw new \Exception(trans('messages.department.doctor_not_found'));
+        }
+
+        $pivotRecord = $pivot->pivot;
+        $pivotRecord->setIsActive(false);
+        $pivotRecord->save();
+        
+        return $pivotRecord->delete();
+    }
+
+    public function restoreDoctorToDepartment(string $doctorId, string $departmentId): bool
+    {
+        [$doctor, $department] = $this->findDoctorAndDepartment($doctorId, $departmentId);
+
+        $pivot = DepartmentDoctor::withTrashed()
+            ->where('doctor_id', $doctorId)
+            ->where('department_id', $departmentId)
+            ->first();
+
+        if (!$pivot) {
+            throw new \Exception(trans('messages.department.doctor_not_found'));
+        }
+
+        $pivot->restore();
+        $pivot->setIsActive(true);
+        $pivot->save();
+
+        return true;
+    }
+
+    public function updateDepartmentStatus(string $doctorId, string $departmentId, bool $isActive): bool
+    {
+        $doctor = Doctor::findOrFail($doctorId);
+        $department = Department::findOrFail($departmentId);
+
+        $pivot = $doctor->departments()
+            ->wherePivot('department_id', $department->getId())
+            ->first();
+
+        if (!$pivot) {
+            throw new \Exception(trans('messages.department.doctor_not_found'));
+        }
+
+        return $pivot->pivot->setIsActive($isActive)->save();
+    }
+
+    protected function findDoctorAndDepartment(string $doctorId, string $departmentId): array
+    {
+        $doctor = Doctor::find($doctorId);
+        $department = Department::find($departmentId);
+
+        if (!$doctor) {
+            throw new ModelNotFoundException(
+                trans('messages.doctor.not_found')
+            );
+        }
+        if (!$department) {
+            throw new ModelNotFoundException(
+                trans('messages.department.not_found')
+            );
+        }
+        return [$doctor, $department];
     }
 }

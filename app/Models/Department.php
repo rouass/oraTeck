@@ -28,7 +28,8 @@ class Department extends Model
     {
         return $this->belongsToMany(Doctor::class, 'department_doctor')
             ->using(DepartmentDoctor::class)
-            ->withPivot('is_active');
+            ->withPivot('is_active')
+            ->wherePivot('deleted_at', null);
     }
 
     public function getId(): string
