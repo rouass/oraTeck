@@ -10,4 +10,5 @@ interface UserInvitationRepositoryInterface
     public function listPendingInvitationsPaginated(string $search,int $perPage,int $page,string $sortField,string $sortDirection): LengthAwarePaginator;
     public function checkInvitation(string $email, string $token): UserInvitation ;
     public function acceptInvitation(string $email, string $token, string $password): void;
+    public function resendInvitation(string $email): string;
 }

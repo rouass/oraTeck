@@ -9,5 +9,6 @@ return [
         'assistant_subject' =>'Medical Assistant Invitation',
         'patient_subject' => 'YourHealth Portal Access',
         'default_subject' => 'Your Invitation',
+        'subjectResend' => 'new invitation send',
     ],
 ];

@@ -5,6 +5,8 @@ namespace App\Services\Admin;
 use App\Interfaces\Admin\UserInvitationRepositoryInterface;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\InvitationResendMail;
 
 class UserInvitationService{
     protected $repository;
@@ -52,6 +54,20 @@ class UserInvitationService{
         try {
             $this->repository->acceptInvitation($email, $token, $password);
 
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollBack();
+            throw $e;
+        }
+    }
+
+    public function resendInvitation(string $email): void
+    {
+        DB::beginTransaction();
+
+        try {
+            $newToken = $this->repository->resendInvitation($email);
+            Mail::to($email)->send(new InvitationResendMail($newToken));
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
