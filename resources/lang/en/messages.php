@@ -10,7 +10,11 @@ return [
         'logout_failed'=>'Logout failed',
         'invalid_refresh_token' =>'invalid refresh token',
         'token_refreshed' =>'Token refreshed',
-        'failed_to_refresh_token'=>'failed to refresh token'
+        'failed_to_refresh_token'=>'failed to refresh token',
+        'password_reset_subject' => 'Reset Your Password',
+        'password_reset_request' => 'You have requested a password reset.',
+        'reset_password_action' => 'Reset Password',
+        'password_reset_ignore' => 'If you did not request this reset, you can ignore this email.',
     ],
     'admin' => [
         'not_admin' => 'Unauthorized. User is not an admin.',

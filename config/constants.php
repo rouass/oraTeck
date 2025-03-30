@@ -12,7 +12,7 @@ return [
     'passport_url'=> env('PASSPORT_URL'),
     'passport_password_client_id' => env('PASSPORT_PASSWORD_CLIENT_ID'),
     'passport_password_secret' => env('PASSPORT_PASSWORD_SECRET'),
-
+    'frontend_url' => env('FRONTEND_URL'),
     'roles' => [
         'admin' => 'admin',
         'doctor' => 'doctor',
