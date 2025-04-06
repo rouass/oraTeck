@@ -10,6 +10,7 @@ use App\Http\Middleware\AdminMiddleware;
 Route::prefix('/userInvitation')->middleware(AdminMiddleware::class)->group(function () {
     Route::get('', ListPendingInvitationsController::class);
     Route::post('/validate', ValidateInvitationController::class);
-    Route::post('/acceptInvitation', AcceptInvitationController::class);
     Route::post('/resend', ResendInvitationController::class);
+    Route::post('/acceptInvitation', AcceptInvitationController::class)->name('invitation.accept');
+ 
 });

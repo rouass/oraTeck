@@ -22,13 +22,10 @@ class UserInvitationMail extends Mailable
     {
         return $this->subject("You're invited to join as a ".ucfirst($this->role))
                    ->markdown('emails.user_invitation', [
-                       'url' => route($this->acceptRouteName, [
-                           'token' => $this->token,
-                           'email' => $this->user->email
-                       ]),
-                       'user' => $this->user,
-                       'role' => $this->role,
-                       'name' => $this->user->first_name,
+                        'url' => config('app.frontend_url') . "/accept-invitation?token=" . $this->token . "&email=" . $this->user->email . "&role=" . $this->role,
+                        'user' => $this->user,
+                        'role' => $this->role,
+                        'name' => $this->user->first_name,
                    ]);
     }
 }

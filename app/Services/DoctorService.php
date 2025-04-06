@@ -28,7 +28,7 @@ class DoctorService
                 ->send(new UserInvitationMail(
                     user: $doctor->user,
                     token: $token,
-                    role: 'assistant',
+                    role: config('constants.roles.doctor'),
                     acceptRouteName: 'doctor.invite.accept'));
             
             DB::commit();
