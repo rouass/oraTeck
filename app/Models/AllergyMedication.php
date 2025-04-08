@@ -3,6 +3,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+use DateTimeInterface;
+
 class AllergyMedication extends Model
 {
     protected $fillable = ['medication_id', 'allergy_id'];
@@ -15,6 +17,13 @@ class AllergyMedication extends Model
     public function allergy()
     {
         return $this->belongsTo(Allergy::class);
+    }
+
+    protected $dateFormat = 'U';
+
+    protected function serializeDate(DateTimeInterface $date): int|string
+    {
+        return $date->getTimestamp();
     }
     
 }

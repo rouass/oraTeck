@@ -53,5 +53,46 @@ return [
         'assistant_invite' => '/assistant/invite/{token}?email={email}',
     ],
     'department_sort_fields' => ['created_at','name'],
-    'doctor_sort_fields' => ['created_at','speciality','user.first_name','user.last_name']
+    'doctor_sort_fields' => ['created_at','speciality','user.first_name','user.last_name'],
+    'openfda' => [
+        'api_url' => 'https://api.fda.gov/drug/label.json',
+        'search_params' => '_exists_:adverse_reactions+AND+_exists_:drug_interactions',
+        'default_limit' => 100,
+    ],
+    'allergies' => [
+        'common_allergies' => [
+            'rash', 'hives', 'itching', 'swelling', 'skin reaction', 'pruritus', 'urticaria',
+            'erythema', 'eczema', 'dermatitis', 'photosensitivity', 'exfoliative dermatitis',
+            'stevens-johnson syndrome', 'toxic epidermal necrolysis',
+            
+            'difficulty breathing', 'wheezing', 'bronchospasm', 'dyspnea', 'respiratory distress',
+            'throat tightness', 'laryngeal edema', 'pharyngeal edema', 'asthma',
+            
+            'anaphylaxis', 'anaphylactic shock', 'angioedema', 'hypersensitivity',
+            'allergic reaction', 'serum sickness',
+            
+            'nausea', 'vomiting', 'diarrhea', 'abdominal pain', 'abdominal cramps',
+            
+            'dizziness', 'headache', 'confusion', 'syncope', 'vertigo',
+            
+            'tachycardia', 'hypotension', 'fever', 'chills', 'malaise',
+            'joint pain', 'arthralgia', 'myalgia', 'lymphadenopathy',
+            
+            'penicillin allergy', 'sulfa allergy', 'nsaid allergy', 'aspirin allergy',
+            'iodine allergy', 'contrast media allergy', 'latex allergy',
+            'vaccine allergy', 'antibiotic allergy', 'opioid allergy'
+        ],
+
+        'allergy_patterns' => [
+            '/[^.!?]*(?:allerg|hypersensitivity)[^.!?]*[.!?]/',
+            '/[^.!?]*(?:contraindicated|contraindication)[^.!?]*[.!?]/',
+            '/[^.!?]*(?:should not be used)[^.!?]*[.!?]/',
+            '/[^.!?]*(?:may cause severe)[^.!?]*[.!?]/',
+            '/[^.!?]*(?:discontinue (?:if|when))[^.!?]*[.!?]/'
+        ],
+        
+        'default_severity' => 'Unknown',
+    ],
+
+
 ];

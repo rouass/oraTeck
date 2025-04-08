@@ -59,5 +59,12 @@ return [
         'department_assigned' => 'Doctor successfully assigned to department',
         'departments_list' => 'Doctor departments retrieved successfully',
         'doctors_list' => 'Department doctors retrieved successfully',
-        ]           
+        ]       
+        
+'import_medications_description' => 'Import medications and allergies data from OpenFDA',
+'importing_medications'          => 'Importing :limit medications from OpenFDA...',
+'import_completed'               => 'Import completed!',
+'import_stats'                   => 'Added :medicationsAdded medications and :allergiesAdded allergy associations.',
+'skipped_records'                => 'Skipped :skippedRecords records due to errors or missing data.',
+'import_error'                   => 'Error importing medications: :error',        
 ];
