@@ -58,7 +58,7 @@ class Department extends Model
         $this->setAttribute('block_id', $blockId);
         return $this;
     }
-    
+
     public function scopeSearch(Builder $query, ?string $search): Builder
     {
         if (!empty($search)) {

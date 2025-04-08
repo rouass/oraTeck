@@ -5,6 +5,8 @@ namespace App\Services\Admin;
 use App\Interfaces\Admin\UserInvitationRepositoryInterface;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\InvitationResendMail;
 
 class UserInvitationService{
     protected $repository;
@@ -42,6 +44,7 @@ class UserInvitationService{
         return [
             'status'  => config("constants.invitation_status.$status"),
             'message' => trans("messages.invitation.$status"),
+            'email'   => $email
         ];
     }
 
@@ -58,4 +61,30 @@ class UserInvitationService{
             throw $e;
         }
     }
+
+    public function resendInvitation(string $email): void
+{
+    DB::beginTransaction();
+
+    try {
+        $invitation = $this->repository->getInvitationByEmail($email);
+        
+        if (!$invitation) {
+            throw new ModelNotFoundException(trans('messages.invitation_not_found'));
+        }
+
+        if ($invitation->expires_at > now()->timestamp) {
+            throw new \LogicException(trans('messages.invitation_still_valid'));
+        }
+
+        $newToken = $this->repository->resendInvitation($email);
+        Mail::to($email)->send(new InvitationResendMail($newToken, $email));
+        
+        DB::commit();
+        
+    } catch (\Exception $e) {
+        DB::rollBack();
+        throw $e;
+    }
+}
 }

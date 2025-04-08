@@ -8,6 +8,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Laravel\Passport\HasApiTokens;
 use DateTimeInterface;
+use App\Notifications\ResetPassword;
 
 class User extends Authenticatable
 {
@@ -90,6 +91,11 @@ class User extends Authenticatable
     {
         $this->attributes['phone_number'] = $phone;
         return $this;
+    }
+
+    public function sendPasswordResetNotification($token)
+    {
+        $this->notify(new ResetPassword($token));
     }
 
     protected $dateFormat = 'U';

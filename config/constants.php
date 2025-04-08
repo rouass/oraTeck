@@ -12,7 +12,7 @@ return [
     'passport_url'=> env('PASSPORT_URL'),
     'passport_password_client_id' => env('PASSPORT_PASSWORD_CLIENT_ID'),
     'passport_password_secret' => env('PASSPORT_PASSWORD_SECRET'),
-
+    'frontend_url' => env('FRONTEND_URL'),
     'roles' => [
         'admin' => 'admin',
         'doctor' => 'doctor',
@@ -53,5 +53,5 @@ return [
         'assistant_invite' => '/assistant/invite/{token}?email={email}',
     ],
     'department_sort_fields' => ['created_at','name'],
-    'doctor_sort_fields' => ['created_at','speciality','user.first_name','user.last_name'],
+    'doctor_sort_fields' => ['created_at','speciality','user.first_name','user.last_name']
 ];

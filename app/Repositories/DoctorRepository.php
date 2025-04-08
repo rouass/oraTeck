@@ -5,10 +5,17 @@ namespace App\Repositories;
 use App\Interfaces\DoctorRepositoryInterface;
 use App\Models\Doctor;
 use App\Traits\UserInvitationTrait;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class DoctorRepository implements DoctorRepositoryInterface
 {
     use UserInvitationTrait;
+    protected $model;
+
+    public function __construct(Doctor $model)
+    {
+        $this->model = $model;
+    }
 
     public function createDoctor(string $firstName,string $lastName,string $email,string $dateOfBirth,string $phoneNumber,string $speciality): Doctor 
     {
@@ -26,5 +33,13 @@ class DoctorRepository implements DoctorRepositoryInterface
     public function createInvitation(string $email, string $token, int $expirationHours): void
     {
         $this->createUserInvitation($email,$token,$expirationHours,config('constants.roles.doctor'));
+    }
+    public function getAllPaginatedDoctors(?string $search, int $per_page, int $page, string $sort_field, string $sort_direction): LengthAwarePaginator
+    {
+        return $this->model->query()
+            ->with('user:id,first_name,last_name,email')
+            ->search($search)
+            ->sort($sort_field, $sort_direction)
+            ->paginate($per_page, ['*'], 'page', $page);
     }
 }
