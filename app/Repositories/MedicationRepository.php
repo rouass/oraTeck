@@ -2,10 +2,11 @@
 
 namespace App\Repositories;
 
+use App\Interfaces\MedicationRepositoryInterface;
 use App\Models\Medication;
 use Illuminate\Database\Eloquent\Collection;
 
-class MedicationRepository
+class MedicationRepository implements MedicationRepositoryInterface
 {
     public function createOrUpdate(array $data): Medication
     {
@@ -18,5 +19,10 @@ class MedicationRepository
     public function getByName(string $name): ?Medication
     {
         return Medication::where('name', $name)->first();
+    }
+    
+    public function getMedicationsByIds(array $medicationIds): Collection
+    {
+        return Medication::whereIn('id', $medicationIds)->get();
     }
 }

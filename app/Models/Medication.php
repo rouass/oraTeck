@@ -28,7 +28,7 @@ class Medication extends Model
 
     public function allergies()
     {
-        return $this->belongsToMany(Allergy::class, 'allergy_medication');
+        return $this->belongsToMany(Allergy::class, 'allergy_medications');
     }
 
     public function prescriptions()

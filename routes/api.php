@@ -8,6 +8,7 @@ use App\Http\Middleware\AuthenticateMiddleware ;
 use App\Http\Controllers\PasswordReset\SendResetLinkController;
 use App\Http\Controllers\PasswordReset\ShowResetFormController;
 use App\Http\Controllers\PasswordReset\ResetPasswordController;
+use App\Http\Controllers\Allergy\CheckAllergyController;
 
 Route::prefix('auth')->group(function ()
     {
@@ -20,3 +21,6 @@ Route::prefix('auth')->group(function ()
         Route::get('/reset/{token}', ShowResetFormController::class)->name('password.reset');
         Route::post('/reset', ResetPasswordController::class);
     });    
+
+    Route::post('/allergy-check', CheckAllergyController::class);
+

@@ -11,7 +11,7 @@ class Allergy extends Model
     
     public function medications()
     {
-        return $this->belongsToMany(Medication::class, 'allergy_medication');
+        return $this->belongsToMany(Medication::class, 'allergy_medications');
     }
 
     public function patients()
@@ -43,5 +43,13 @@ class Allergy extends Model
     {
         $this->attributes['name'] = $value;
     }
-
+    public function getSeverity()
+    {
+        return $this->attributes['severity'];
+    }
+    
+    public function setSeverity($value)
+    {
+        $this->attributes['severity'] = $value;
+    }
 }

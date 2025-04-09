@@ -20,6 +20,12 @@ use App\Interfaces\Admin\DepartmentRepositoryInterface;
 use App\Repositories\Admin\DepartmentRepository;
 use App\Interfaces\PatientRepositoryInterface;
 use App\Repositories\PatientRepository;
+use App\Interfaces\AllergyCheckServiceInterface;
+use App\Services\AllergyCheckService;
+use App\Interfaces\AllergyRepositoryInterface;
+use App\Repositories\AllergyRepository;
+use App\Interfaces\MedicationRepositoryInterface;
+use App\Repositories\MedicationRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -38,6 +44,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(DoctorRepositoryInterface::class, DoctorRepository::class);
         $this->app->bind(DoctorDepartmentRepositoryInterface::class, DoctorDepartmentRepository::class);
         $this->app->bind(PatientRepositoryInterface::class, PatientRepository::class);
-
+        $this->app->bind(AllergyCheckServiceInterface::class, AllergyCheckService::class);
+        $this->app->bind(AllergyRepositoryInterface::class, AllergyRepository::class);
+        $this->app->bind(MedicationRepositoryInterface::class, MedicationRepository::class);
     }
 }
