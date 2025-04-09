@@ -54,6 +54,10 @@ return [
     ],
     'department_sort_fields' => ['created_at','name'],
     'doctor_sort_fields' => ['created_at','speciality','user.first_name','user.last_name'],
+    'patient_sort_fields' => ['created_at','gender','blood_group','user.first_name','user.last_name'],
+    
+    
+    
     'openfda' => [
         'api_url' => 'https://api.fda.gov/drug/label.json',
         'search_params' => '_exists_:adverse_reactions+AND+_exists_:drug_interactions',

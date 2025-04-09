@@ -8,7 +8,9 @@ use App\Services\MedicationImportService;
 class ImportMedicationData extends Command
 {
     // protected $signature = 'import:medications {limit=100}';
-    protected $description = trans('messages.import_medications_description');
+    // protected $description = trans('messages.import_medications_description');
+    protected $signature = 'import:medications {limit=100}';
+    protected $description = 'Import medications and allergies data from OpenFDA';
     
     protected $medicationImportService;
     
