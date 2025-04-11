@@ -12,13 +12,6 @@ class UserInvitation extends Model
         'email', 'token', 'expires_at', 'status', 'invitation_type'
     ];
 
-    protected $dateFormat = 'U';
-
-    protected function serializeDate(DateTimeInterface $date): int|string
-    {
-        return $date->getTimestamp();
-    }
-
     public function getEmail(): string
     {
         return $this->attributes['email'] ;
@@ -90,5 +83,12 @@ class UserInvitation extends Model
     public function scopeSort(Builder $query, ?string $sortField, ?string $sortDirection): Builder 
     {   
         return $query->orderBy($sortField, $sortDirection);
+    }
+
+    protected $dateFormat = 'U';
+
+    protected function serializeDate(DateTimeInterface $date): int|string
+    {
+        return $date->getTimestamp();
     }
 }

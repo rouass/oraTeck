@@ -9,9 +9,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 class DoctorDepartmentService
 {
-    public function __construct(
-        private readonly DoctorDepartmentRepositoryInterface $repository
-    ) {}
+    public function __construct(private readonly DoctorDepartmentRepositoryInterface $repository)
+    {}
 
     public function assignDepartment(string $doctorId, string $departmentId, bool $isActive = true): array
     {
@@ -25,6 +24,36 @@ class DoctorDepartmentService
         } catch (\Exception $e) {
             DB::rollBack();
             throw new \Exception(trans('messages.error_occurred'));
+        }
+    }
+
+    public function removeDoctorFromDepartment(string $doctorId, string $departmentId): bool
+    {
+        DB::beginTransaction();
+
+        try {
+            $result = $this->repository->removeDoctorFromDepartment($doctorId, $departmentId);
+            DB::commit();
+            
+            return $result;
+        } catch (\Exception $e) {
+            DB::rollBack();
+            throw $e;
+        }
+    }
+
+    public function restoreDoctorToDepartment(string $doctorId, string $departmentId): bool
+    {
+        DB::beginTransaction();
+
+        try {
+            $result = $this->repository->restoreDoctorToDepartment($doctorId, $departmentId);
+            DB::commit();
+            
+            return $result;
+        } catch (\Exception $e) {
+            DB::rollBack();
+            throw $e;
         }
     }
 }

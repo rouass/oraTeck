@@ -2,13 +2,15 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Relations\Pivot;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use DateTimeInterface;
 
-class DepartmentDoctor extends Pivot  
+class DepartmentDoctor extends Pivot 
 {
     protected $fillable = ['doctor_id', 'department_id', 'is_active'];
     
-
+    use SoftDeletes;
+    
     public function doctor()
     {
         return $this->belongsTo(Doctor::class);
@@ -38,6 +40,31 @@ class DepartmentDoctor extends Pivot
     {
         $this->setAttribute('is_active', $isActive);
         return $this;
+    }
+
+    public function softDeleteDepartment(): self
+    {   
+        $this->is_active = false;
+        $this->delete();
+        return $this;
+    }
+
+    public function restoreDepartment()
+    {
+        $this->restore();
+        $this->is_active = true;
+        $this->save();
+        return $this;
+    }
+
+    public function scopeWithoutTrashed($query)
+    {
+        return $query->whereNull('deleted_at');
+    }
+
+    public function scopeWithTrashed($query)
+    {
+        return $query;
     }
 
     protected $dateFormat = 'U';

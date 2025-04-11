@@ -28,7 +28,8 @@ class Department extends Model
     {
         return $this->belongsToMany(Doctor::class, 'department_doctor')
             ->using(DepartmentDoctor::class)
-            ->withPivot('is_active');
+            ->withPivot('is_active')
+            ->wherePivot('deleted_at', null);
     }
 
     public function getId(): string
@@ -58,12 +59,6 @@ class Department extends Model
         return $this;
     }
     
-    public function setName(string $name): self
-    {
-        $this->name = $name;
-        return $this;
-    }
-
     public function scopeSearch(Builder $query, ?string $search): Builder
     {
         if (!empty($search)) {
@@ -78,24 +73,6 @@ class Department extends Model
     public function scopeSort(Builder $query, ?string $sortField, ?string $sortDirection): Builder 
     {   
         return $query->orderBy($sortField, $sortDirection);
-    }
-
-    public function setBlockId(int $block_id): self
-    {
-        $this->block_id = $block_id;
-        return $this;
-    }
-
-    protected $casts = [
-        'created_at' => 'integer',
-        'updated_at' => 'integer',
-    ];
-    
-    public $timestamps = true;
-
-    public function fromDateTime($value)
-    {
-        return $value ? strtotime($value) : null;
     }
 
     protected $dateFormat = 'U';

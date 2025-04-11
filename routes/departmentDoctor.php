@@ -1,11 +1,21 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use \App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\RoleMiddleware;
 use App\Http\Controllers\DepartmentDoctor\{
-    AssignDoctorToDepartmentController
+    AssignDoctorToDepartmentController,
+    GetDoctorDepartmentsController,
+    GetDepartmentDoctorsController,
+    RemoveDoctorFromDepartmentController,
+    RestoreDoctorToDepartmentController
 };
 
-Route::prefix('doctor')->middleware(AdminMiddleware::class)->group(function (){
-    Route::post('/{doctor}/department/{departmentId}', AssignDoctorToDepartmentController::class);
-});
+Route::prefix('departmentDoctor')->middleware([
+    RoleMiddleware::class . ':' . config('constants.roles.admin') . ',' . config('constants.roles.assistant')])->group(function () 
+    {
+    Route::post('/doctor/{doctor}/department/{departmentId}', AssignDoctorToDepartmentController::class);
+    Route::get('/doctor/{doctorId}/departments', GetDoctorDepartmentsController::class);
+    Route::delete('/doctor/{doctor}/department/{departmentId}', RemoveDoctorFromDepartmentController::class);
+    Route::post('/doctor/{doctor}/department/{departmentId}/restore', RestoreDoctorToDepartmentController::class);
+    Route::get('department/{departmentId}/doctors', GetDepartmentDoctorsController::class);
+    });
