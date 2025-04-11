@@ -9,6 +9,7 @@ use App\Http\Controllers\PasswordReset\SendResetLinkController;
 use App\Http\Controllers\PasswordReset\ShowResetFormController;
 use App\Http\Controllers\PasswordReset\ResetPasswordController;
 use App\Http\Controllers\Allergy\CheckAllergyController;
+use App\Http\Controllers\Medication\GetMedicationDosageController;
 
 Route::prefix('auth')->group(function ()
     {
@@ -18,9 +19,9 @@ Route::prefix('auth')->group(function ()
     });
     Route::prefix('password')->group(function () {
         Route::post('/send-reset-link', SendResetLinkController::class);
-        Route::get('/reset/{token}', ShowResetFormController::class)->name('password.reset');
+        Route::get('/reset', ShowResetFormController::class)->name('password.reset');
         Route::post('/reset', ResetPasswordController::class);
     });    
 
     Route::post('/allergy-check', CheckAllergyController::class);
-
+    Route::get('/medications/{id}/dosage-options', GetMedicationDosageController::class);

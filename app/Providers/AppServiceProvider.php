@@ -26,6 +26,8 @@ use App\Interfaces\AllergyRepositoryInterface;
 use App\Repositories\AllergyRepository;
 use App\Interfaces\MedicationRepositoryInterface;
 use App\Repositories\MedicationRepository;
+use App\Interfaces\PasswordReset\ResetPasswordRepositoryInterface;
+use App\Repositories\PasswordReset\ResetPasswordRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -36,6 +38,7 @@ class AppServiceProvider extends ServiceProvider
         Passport::personalAccessTokensExpireIn(now()->addMonths(6));
         Passport::enablePasswordGrant();
 
+        $this->app->bind(ResetPasswordRepositoryInterface::class,ResetPasswordRepository::class);
         $this->app->bind(HospitalRepositoryInterface::class, HospitalRepository::class);
         $this->app->bind(BlockRepositoryInterface::class, BlockRepository::class);
         $this->app->bind(DepartmentRepositoryInterface::class, DepartmentRepository::class);
@@ -46,6 +49,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(PatientRepositoryInterface::class, PatientRepository::class);
         $this->app->bind(AllergyCheckServiceInterface::class, AllergyCheckService::class);
         $this->app->bind(AllergyRepositoryInterface::class, AllergyRepository::class);
+        $this->app->bind(MedicationRepositoryInterface::class, MedicationRepository::class);
         $this->app->bind(MedicationRepositoryInterface::class, MedicationRepository::class);
     }
 }

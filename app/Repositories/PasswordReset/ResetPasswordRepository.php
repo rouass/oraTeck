@@ -35,4 +35,12 @@ class ResetPasswordRepository implements ResetPasswordRepositoryInterface
         }
     }
 
+    public function verifyResetToken(array $credentials): bool
+    {
+        $user = User::where('email', $credentials['email'])->first();
+        if (!$user) {
+            return false;
+        }
+        return Password::getRepository()->exists($user, $credentials['token']);
+    }
 }
