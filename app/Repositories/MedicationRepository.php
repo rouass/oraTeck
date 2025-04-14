@@ -70,28 +70,33 @@ class MedicationRepository implements MedicationRepositoryInterface
         
         foreach ($lines as $line) {
             $line = trim($line);
-            if (empty($line)) continue;
+            if (empty($line)) {
+                continue;
+            }
             
+            if (preg_match('/(\d+(?:\.\d+)?)\s*(mg|g|ml|mcg)/i', $line, $matches)) {
                 $amount = $matches[1];
                 $unit = strtolower($matches[2]);
-                
-                $frequency = null;
-                if (preg_match('/(once|twice|three times|four times)\s+daily|every\s+(\d+)\s+hours/i', $line, $freqMatches)) {
-                    $frequency = $freqMatches[0];
-                }
-                
-                $parsed[] = [
-                    'amount' => $amount,
-                    'unit' => $unit,
-                    'frequency' => $frequency,
-                    'instructions' => $line
-                ];
+            } else {
+                continue;
             }
+            
+            $frequency = null;
+            if (preg_match('/(once|twice|three times|four times)\s+daily|every\s+(\d+)\s+hours/i', $line, $freqMatches)) {
+                $frequency = $freqMatches[0];
+            }
+            
+            $parsed[] = [
+                'amount'       => $amount,
+                'unit'         => $unit,
+                'frequency'    => $frequency,
+                'instructions' => $line,
+            ];
         }
         
         return $parsed;
     }
-    
+
     private function generateDosageOptions(Medication $medication, string $dosageStrength, string $dosageForm, array $parsedInstructions): array
     {
         $options = [];
