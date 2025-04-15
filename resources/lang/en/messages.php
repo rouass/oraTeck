@@ -54,6 +54,11 @@ return [
         'used'    => 'Invitation has already been used',
         'expired' => 'Token has expired',
         'valid'   => 'Token is valid',
+        'subjectResend'     => 'Invitation Resent - Activate Your Account',
+        'body'              => 'You have requested a new invitation. Please click the button below to activate your account.',
+        'button_text'       => 'Activate Now',
+        'expiration_notice' => 'This invitation link will expire in :hours hours.',
+        'signature'         => 'Best regards,',
         ],    
     'doctor' => [
         'department_assigned' => 'Doctor successfully assigned to department',

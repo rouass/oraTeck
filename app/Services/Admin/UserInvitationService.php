@@ -63,28 +63,46 @@ class UserInvitationService{
     }
 
     public function resendInvitation(string $email): void
-{
-    DB::beginTransaction();
+    {
+        DB::beginTransaction();
 
-    try {
-        $invitation = $this->repository->getInvitationByEmail($email);
-        
-        if (!$invitation) {
-            throw new ModelNotFoundException(trans('messages.invitation_not_found'));
+        try {
+            $invitation = $this->repository->getInvitationByEmail($email);
+            
+            if (!$invitation) {
+                throw new ModelNotFoundException(trans('messages.invitation_not_found'));
+            }
+
+            if ($invitation->expires_at > now()->timestamp) {
+                throw new \LogicException(trans('messages.invitation_still_valid'));
+            }
+
+            $newToken = $this->repository->resendInvitation($email);
+            Mail::to($email)->send(new InvitationResendMail($newToken, $email));
+            
+            DB::commit();
+            
+        } catch (\Exception $e) {
+            DB::rollBack();
+            throw $e;
         }
-
-        if ($invitation->expires_at > now()->timestamp) {
-            throw new \LogicException(trans('messages.invitation_still_valid'));
-        }
-
-        $newToken = $this->repository->resendInvitation($email);
-        Mail::to($email)->send(new InvitationResendMail($newToken, $email));
-        
-        DB::commit();
-        
-    } catch (\Exception $e) {
-        DB::rollBack();
-        throw $e;
     }
-}
+
+    public function deleteInvitation(int $id): void
+    {
+        DB::beginTransaction();
+        
+        try {
+            $result = $this->repository->deleteInvitation($id);
+            
+            if (!$result) {
+                throw new \Exception(trans('messages.invitation_not_found'));
+            }
+            
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollBack();
+            throw $e;
+        }
+    }
 }

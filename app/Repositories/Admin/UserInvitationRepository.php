@@ -19,7 +19,6 @@ class UserInvitationRepository implements UserInvitationRepositoryInterface
     public function listPendingInvitationsPaginated(?string $search, int $perPage, ?int $page, ?string $sortField, ?string $sortDirection): LengthAwarePaginator 
     {
         return $this->model->query()
-            ->where('status', config('constants.invitation_status.pending'))
             ->search($search)
             ->sort($sortField ?? config('constants.sort.default_field'), $sortDirection ?? config('constants.sort.default_direction'))
             ->paginate($perPage, ['*'], 'page', $page);
@@ -52,6 +51,7 @@ class UserInvitationRepository implements UserInvitationRepositoryInterface
     
         $invitation->delete(); 
     }
+
     public function getInvitationByEmail(string $email): ?UserInvitation
     {
         return UserInvitation::where('email', $email)
@@ -61,13 +61,11 @@ class UserInvitationRepository implements UserInvitationRepositoryInterface
                         ])
                         ->first();
     }
+
     public function resendInvitation(string $email): string
     {
         $invitation = UserInvitation::where('email', $email)
-            ->whereIn('status', [
-                config('constants.invitation_status.expired'),
-                config('constants.invitation_status.pending')
-            ])
+            ->where('status',config('constants.invitation_status.expired'),)
             ->firstOrFail();
 
         $newToken = generateRandom(config('constants.token_length'));
@@ -77,5 +75,15 @@ class UserInvitationRepository implements UserInvitationRepositoryInterface
         $invitation->save();
 
         return $newToken;
+    }
+    public function deleteInvitation(int $id): bool
+    {
+        $invitation = $this->model->find($id);
+        
+        if (!$invitation) {
+            return false;
+        }
+        
+        return $invitation->delete();
     }
 }

@@ -12,14 +12,26 @@ class InvitationResendMail extends Mailable {
     public $token;
     public $email;
 
-    public function __construct(string $email)
+    public function __construct(string $token, string $email)
     {
+        $this->token = $token;
         $this->email = $email;
     }
 
     public function build()
     {
-        return $this->subject(trans('emails.invitation.subjectResend'))
-                    ->markdown('emails.invitation_resend');
+        $content = [
+            'subject'           => trans('emails.invitation.subjectResend'),
+            'body'              => trans('emails.invitation.body'),
+            'button_url'        => config('app.frontend_url') . "/accept-invitation?token=" . $this->token . "&email=" . $this->email, // Updated here
+            'button_params'     => [],
+            'button_text'       => trans('emails.invitation.button_text'),
+            'expiration_notice' => trans('emails.invitation.expiration_notice', ['hours' => config('constants.expiration_invitation')]),
+            'signature'         => trans('emails.invitation.signature'),
+        ];
+
+        return $this->subject($content['subject'])
+                    ->markdown('emails.invitation_resend')
+                    ->with(['content' => $content]);
     }
 }
