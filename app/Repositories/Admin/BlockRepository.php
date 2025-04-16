@@ -4,10 +4,12 @@ namespace App\Repositories\Admin;
 
 use App\Interfaces\Admin\BlockRepositoryInterface;
 use App\Models\Block;
+use App\Models\Hospital;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Log;
 
 class BlockRepository implements BlockRepositoryInterface
 {
@@ -59,4 +61,26 @@ class BlockRepository implements BlockRepositoryInterface
         $block->save();
         return $block;
         }
+
+        public function getBlocksByHospitalId(int $hospitalId,?string $search, int $per_page, int $page, string $sort_field, string $sort_direction): LengthAwarePaginator 
+        {
+            $hospitalExists = Hospital::where('id', $hospitalId)->exists();
+            
+            if (!$hospitalExists) {
+                throw new ModelNotFoundException(trans('messages.admin.hospital_not_found'));
+            }
+            
+            $query = $this->model->query()->where('hospital_id', $hospitalId);
+            
+            if (!empty($search)) {
+                $query->search($search);
+            }
+            
+            $query->sort($sort_field, $sort_direction);
+            $countBeforePagination = $query->count();
+            $result = $query->paginate($per_page, ['*'], 'page', $page);
+            
+            return $result;
+        }
+        
 }

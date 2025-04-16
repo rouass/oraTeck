@@ -66,5 +66,19 @@ class DepartmentRepository implements DepartmentRepositoryInterface
         $department = $this->model->with('block.hospital')->findOrFail($id);
         return $department;
     }
+    public function getDepartmentsByBlockId(
+        int $blockId, 
+        ?string $search, 
+        int $perPage, 
+        int $page, 
+        string $sortField, 
+        string $sortDirection
+    ): LengthAwarePaginator {
+        return $this->model->query()
+            ->where('block_id', $blockId)
+            ->search($search)
+            ->sort($sortField, $sortDirection)
+            ->paginate($perPage, ['*'], 'page', $page);
+    }
 
 }

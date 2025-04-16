@@ -6,11 +6,13 @@ use App\Http\Controllers\Admin\Block\{
    CreateBlockController,
    ShowBlockController,
    UpdateBlockController,
-   DestroyBlockController
+   DestroyBlockController,
+   ListBlockByHospitalController
 };
 use \App\Http\Middleware\AdminMiddleware;
 
 Route::prefix('/block')->middleware(AdminMiddleware::class)->group(function () {
+    Route::post('/hospital', ListBlockByHospitalController::class);
     Route::get('/', ListBlockController::class);
     Route::post('/', CreateBlockController::class);
     Route::get('/{id}', ShowBlockController::class);
