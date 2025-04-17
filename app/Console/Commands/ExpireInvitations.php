@@ -9,7 +9,6 @@ use Carbon\Carbon;
 class ExpireInvitations extends Command
 {
     protected $signature = 'invitations:expire';
-    protected $description = 'Mark expired invitations as expired';
 
     public function handle()
     {
@@ -18,8 +17,6 @@ class ExpireInvitations extends Command
         $count = UserInvitation::where('status', config('constants.invitation_status.pending'))
             ->where('expires_at', '<', $now)
             ->update(['status' => config('constants.invitation_status.expired')]);
-        
-        $this->info("Expired {$count} invitations.");
         
         return Command::SUCCESS;
     }

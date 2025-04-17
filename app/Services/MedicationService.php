@@ -6,9 +6,8 @@ use App\Interfaces\MedicationRepositoryInterface;
 
 class MedicationService 
 {
-    public function __construct(
-        private readonly MedicationRepositoryInterface $medicationRepository
-    ) {}
+    public function __construct(private readonly MedicationRepositoryInterface $medicationRepository)
+    {}
     
     public function getMedicationDosageOptions(int $id): array
     {

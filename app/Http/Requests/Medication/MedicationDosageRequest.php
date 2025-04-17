@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests\Medication;
 
-use Illuminate\Foundation\Http\FormRequest;
+use App\Http\Requests\BaseRequest;
 
-class MedicationDosageRequest extends FormRequest
+class MedicationDosageRequest extends BaseRequest
 {
     public function authorize(): bool
     {
@@ -16,10 +16,5 @@ class MedicationDosageRequest extends FormRequest
         return [
             'id' => 'required|integer|exists:medications,id'
         ];
-    }
-    
-    public function validationData()
-    {
-        return array_merge($this->route()->parameters(), $this->all());
     }
 }

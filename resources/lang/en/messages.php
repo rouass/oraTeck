@@ -75,5 +75,6 @@ return [
 'patient' => [
     'show' => 'Patient details retrieved successfully',
     'list' => 'Patients list retrieved successfully'
-    ]        
+],
+'dosage_retrieved' => 'Medication dosage options retrieved successfully',        
 ];

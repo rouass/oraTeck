@@ -6,18 +6,30 @@ use App\Interfaces\AllergyRepositoryInterface;
 use App\Models\Allergy;
 use App\Models\AllergyMedication;
 use Illuminate\Database\Eloquent\Collection;
-use App\Models\AllergyMedication;
 
 class AllergyRepository implements AllergyRepositoryInterface
 {
     public function createOrUpdate(array $data): Allergy
     {
-        return Allergy::firstOrCreate(
-            ['name' => $data['name']],
-            $data
-        );
+        $allergy = Allergy::where('name', $data['name'])->first();
+
+        if (!$allergy) {
+            $allergy = new Allergy();
+        }
+
+        if (isset($data['name'])) {
+            $allergy->setName($data['name']);
+        }
+
+        if (isset($data['severity'])) {
+            $allergy->setSeverity($data['severity']);
+        }
+
+        $allergy->save();
+
+        return $allergy;
     }
-    
+
     public function associateWithMedication(int $allergyId, int $medicationId): void
     {
         AllergyMedication::firstOrCreate([
@@ -32,7 +44,7 @@ class AllergyRepository implements AllergyRepositoryInterface
             $query->where('patient_id', $patientId);
         })->get();
     }
-    
+
     public function getAllergiesByMedicationIds(array $medicationIds): Collection
     {
         return Allergy::whereHas('medications', function($query) use ($medicationIds) {

@@ -29,11 +29,31 @@ class DoctorDepartmentService
 
     public function removeDoctorFromDepartment(string $doctorId, string $departmentId): bool
     {
-        return $this->repository->removeDoctorFromDepartment($doctorId, $departmentId);
+    DB::beginTransaction();
+
+    try {
+        $result = $this->repository->removeDoctorFromDepartment($doctorId, $departmentId);
+        DB::commit();
+        
+        return $result;
+    } catch (\Exception $e) {
+        DB::rollBack();
+        throw $e;
+    }
     }
 
     public function restoreDoctorToDepartment(string $doctorId, string $departmentId): bool
     {
-        return $this->repository->restoreDoctorToDepartment($doctorId, $departmentId);
+        DB::beginTransaction();
+
+        try {
+            $result =$this->repository->restoreDoctorToDepartment($doctorId, $departmentId);
+            DB::commit();
+            
+            return $result;
+        } catch (\Exception $e) {
+            DB::rollBack();
+            throw $e;
+        }
     }
 }
