@@ -6,6 +6,7 @@ use App\Interfaces\AllergyRepositoryInterface;
 use App\Models\Allergy;
 use App\Models\AllergyMedication;
 use Illuminate\Database\Eloquent\Collection;
+use App\Models\AllergyMedication;
 
 class AllergyRepository implements AllergyRepositoryInterface
 {
