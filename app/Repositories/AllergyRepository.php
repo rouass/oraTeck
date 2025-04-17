@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Models\Allergy;
 use Illuminate\Database\Eloquent\Collection;
+use App\Models\AllergyMedication;
 
 class AllergyRepository
 {
@@ -17,7 +18,7 @@ class AllergyRepository
     
     public function associateWithMedication(int $allergyId, int $medicationId): void
     {
-        \App\Models\AllergyMedication::firstOrCreate([
+        AllergyMedication::firstOrCreate([
             'medication_id' => $medicationId,
             'allergy_id' => $allergyId
         ]);
