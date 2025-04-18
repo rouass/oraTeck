@@ -23,14 +23,14 @@ class GetDepartmentDetailedController extends Controller
                 'id' => $department->id,
                 'name' => $department->name,
                 'block' => [
-                    'id'   => $department->block->id ?? null,
-                    'name' => $department->block->name ?? null,
+                    'id'   => $department->block->id,
+                    'name' => $department->block->name,
                 ],
                 'hospital' => [
-                    'id'      => $department->block->hospital->id ?? null,
-                    'name'    => $department->block->hospital->name ?? null,
-                    'address' => $department->block->hospital->address ?? null,
-                    'email'   => $department->block->hospital->email ?? null,
+                    'id'      => $department->block->hospital->id,
+                    'name'    => $department->block->hospital->name,
+                    'address' => $department->block->hospital->address,
+                    'email'   => $department->block->hospital->email,
                 ]
             ];
 

@@ -20,9 +20,9 @@ class DeleteInvitationController extends Controller
     {
         try {
             $this->service->deleteInvitation($id);
-            return response()->json(['success' => true], 200);
+            return response()->json(['success' => true],Response::HTTP_OK);
         } catch (\Exception $e) {
-            return response()->json(['success' => false, 'message' => $e->getMessage()], 400);
+            return response()->json(['success' => false, 'message' => $e->getMessage()], Response::HTTP_BAD_REQUEST);
         }
     }
 }
