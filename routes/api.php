@@ -10,6 +10,7 @@ use App\Http\Controllers\PasswordReset\ShowResetFormController;
 use App\Http\Controllers\PasswordReset\ResetPasswordController;
 use App\Http\Controllers\Allergy\CheckAllergyController;
 use App\Http\Controllers\Medication\GetMedicationDosageController;
+use App\Http\Controllers\Prescription\CreatePrescriptionController;
 
 Route::prefix('auth')->group(function ()
     {

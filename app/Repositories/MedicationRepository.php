@@ -2,8 +2,8 @@
 
 namespace App\Repositories;
 
-use App\Interfaces\MedicationRepositoryInterface;
 use App\Models\Medication;
+use App\Interfaces\MedicationRepositoryInterface;
 use Illuminate\Database\Eloquent\Collection;
 
 class MedicationRepository implements MedicationRepositoryInterface
@@ -16,7 +16,7 @@ class MedicationRepository implements MedicationRepositoryInterface
         );
     }
     
-    public function getByName(string $name): ?Medication
+    public function findByName(string $name): ?Medication
     {
         return Medication::where('name', $name)->first();
     }
@@ -26,11 +26,19 @@ class MedicationRepository implements MedicationRepositoryInterface
         return Medication::whereIn('id', $medicationIds)->get();
     }
 
-    public function findById(int $id)
+    public function findById(int $id): ?Medication
     {
         return Medication::find($id);
     }
     
+    public function searchByName(string $query): Collection
+    {
+        return Medication::where('name', 'LIKE', "%{$query}%")
+            ->orWhere('brand_name', 'LIKE', "%{$query}%")
+            ->orWhere('generic_name', 'LIKE', "%{$query}%")
+            ->orderBy('name')
+            ->get();
+    }
     public function getDosageOptions(int $id): array
     {
         $medication = $this->findById($id);
@@ -42,6 +50,17 @@ class MedicationRepository implements MedicationRepositoryInterface
         $dosageOptions = $this->parseDosageInformation($medication);
         
         return $dosageOptions;
+    }
+
+    public function createMedication(array $medicationData): Medication
+    {
+        $medication = new Medication();
+        $medication->setName($medicationData['name']);
+        $medication->setDescription($medicationData['description']||null);
+        $medication->setSideEffects($medicationData['side_effects']||null);
+        // $medication->setManufacturer($medicationData['manufacturer']||null);
+        $medication->save();
+        return $medication;
     }
     
     private function parseDosageInformation(Medication $medication): array
@@ -60,9 +79,7 @@ class MedicationRepository implements MedicationRepositoryInterface
     
         return $options;
     }
-    
-    
-    
+
     private function parseInstructions(string $instructions): array
     {
         $lines = preg_split('/[\n;]+/', $instructions);

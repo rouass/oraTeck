@@ -28,6 +28,8 @@ use App\Interfaces\MedicationRepositoryInterface;
 use App\Repositories\MedicationRepository;
 use App\Interfaces\PasswordReset\ResetPasswordRepositoryInterface;
 use App\Repositories\PasswordReset\ResetPasswordRepository;
+use App\Interfaces\PrescriptionRepositoryInterface;
+use App\Repositories\PrescriptionRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -51,5 +53,6 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(AllergyRepositoryInterface::class, AllergyRepository::class);
         $this->app->bind(MedicationRepositoryInterface::class, MedicationRepository::class);
         $this->app->bind(MedicationRepositoryInterface::class, MedicationRepository::class);
+        $this->app->bind(PrescriptionRepositoryInterface::class, PrescriptionRepository::class);
     }
 }

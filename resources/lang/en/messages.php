@@ -76,5 +76,10 @@ return [
     'show' => 'Patient details retrieved successfully',
     'list' => 'Patients list retrieved successfully'
 ],
-'dosage_retrieved' => 'Medication dosage options retrieved successfully',        
+'dosage_retrieved' => 'Medication dosage options retrieved successfully',
+'medication' => [
+    'not_found' => 'Medication not found.',
+    'found' => 'Medication found.',
+    'name_required' => 'Name medication required.',
+],
 ];

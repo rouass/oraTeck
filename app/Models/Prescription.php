@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use DateTimeInterface;
 
 class Prescription extends Model
 {
@@ -16,7 +17,74 @@ class Prescription extends Model
 
     public function medications()
     {
-        return $this->belongsToMany(Medication::class)->withPivot('dosage', 'frequency', 'duration');
+        return $this->belongsToMany(Medication::class, 'medication_prescriptions')->withPivot('dosage', 'frequency', 'duration');
+    }
+
+    protected $dateFormat = 'U';
+    
+    protected function serializeDate(DateTimeInterface $date): int|string
+    {
+        return $date->getTimestamp();
+    }
+    
+    public function getId(): string
+    {
+        return (string) $this->getAttribute('id');
+    }
+    
+    public function getInstructions(): string
+    {
+        return $this->getAttribute('instructions');
+    }
+    
+    public function getStartDate(): ?string
+    {
+        return $this->getAttribute('start_date');
+    }
+    
+    public function getEndDate(): ?string
+    {
+        return $this->getAttribute('end_date');
+    }
+    
+    public function getPatientId(): string
+    {
+        return (string) $this->getAttribute('patient_id');
+    }
+    
+    public function getDoctorId(): string
+    {
+        return (string) $this->getAttribute('doctor_id');
+    }
+    
+    public function setInstructions(string $instructions): self
+    {
+        $this->setAttribute('instructions', $instructions);
+        return $this;
+    }
+    
+    public function setStartDate(?string $startDate): self
+    {
+        $this->setAttribute('start_date', $startDate);
+        return $this;
+    }
+    
+    public function setEndDate(?string $endDate): self
+    {
+        $this->setAttribute('end_date', $endDate);
+        return $this;
+    }
+    
+    public function setPatientId(string $patientId): self
+    {
+        $this->setAttribute('patient_id', $patientId);
+        return $this;
+    }
+    
+    public function setDoctorId(string $doctorId): self
+    {
+        $this->setAttribute('doctor_id', $doctorId);
+        return $this;
     }
 
 }
