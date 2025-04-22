@@ -3,11 +3,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
-
 use DateTimeInterface;
 
-class Doctor extends Model
-{
+class Doctor extends Model {
     protected $fillable = ['speciality', 'user_id'];
 
     public function user()
@@ -30,6 +28,26 @@ class Doctor extends Model
     public function prescriptions()
     {
         return $this->hasMany(Prescription::class);
+    }
+
+    public function patients()
+    {
+        return $this->belongsToMany(Patient::class, 'doctor_patient')
+            ->withPivot(['assigned_at', 'is_active'])
+            ->withTimestamps();
+    }
+
+    public function accessLogs()
+    {
+        return $this->hasMany(AccessLog::class);
+    }
+
+    public function hasAccessToPatient($patientId)
+    {
+        return $this->patients()
+            ->where('patient_id', $patientId)
+            ->where('is_active', true)
+            ->exists();
     }
 
     public function getUserEmail(): string
@@ -65,7 +83,7 @@ class Doctor extends Model
     }
 
     protected $dateFormat = 'U';
-
+    
     protected function serializeDate(DateTimeInterface $date): int|string
     {
         return $date->getTimestamp();
@@ -87,7 +105,7 @@ class Doctor extends Model
     }
 
     public function scopeSort(Builder $query, ?string $sortField, ?string $sortDirection): Builder 
-    {   
+    {
         return $query->orderBy($sortField, $sortDirection);
     }
 }

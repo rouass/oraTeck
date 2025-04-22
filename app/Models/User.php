@@ -48,6 +48,11 @@ class User extends Authenticatable
         return $this->hasOne(Admin::class);
     }
 
+    public function chiefDoctor(): HasOne
+    {
+        return $this->hasOne(ChiefDoctor::class);
+    }
+
     public function profile()
     {
         return match ($this->role) {
@@ -55,6 +60,7 @@ class User extends Authenticatable
             'patient' => $this->patient,
             'assistant' => $this->assistant,
             'admin' => $this->admin,
+            'chief_doctor' => $this->chiefDoctor,
             default => null
         };
     }
@@ -146,4 +152,5 @@ class User extends Authenticatable
     {   
         return $query->orderBy($sortField, $sortDirection);
     }
+
 }

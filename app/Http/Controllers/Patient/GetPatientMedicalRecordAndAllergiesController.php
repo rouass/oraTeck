@@ -7,7 +7,7 @@ use App\Classes\ApiResponseClass;
 use App\Services\PatientService;
 use Symfony\Component\HttpFoundation\Response;
 
-class GetPatientController extends Controller
+class GetPatientMedicalRecordAndAllergiesController extends Controller
 {
     public function __construct(private readonly PatientService $service)
     {}
@@ -15,7 +15,7 @@ class GetPatientController extends Controller
     public function __invoke(string $id)
     {
         try {
-            $patient = $this->service->getPatient($id);
+            $patient = $this->service->getPatientMedicalRecordAndAllergies($id);
             
             return ApiResponseClass::sendResponse($patient,trans('messages.patient.show'),Response::HTTP_OK,true);
         } catch (\Exception $e) {

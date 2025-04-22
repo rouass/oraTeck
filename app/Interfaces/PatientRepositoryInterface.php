@@ -7,6 +7,9 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 interface PatientRepositoryInterface
 {
-    public function getById(string $id): Patient;
+    public function getUserMedicalRecordAndAllergies(string $id): Patient;
     public function listPatients(?string $search,int $perPage,int $page,?string $sortField,?string $sortDirection): LengthAwarePaginator;
+    public function create(array $data);
+    public function findById(int $id);
+    public function findByAccessKey(string $accessKey);
 }

@@ -1,12 +1,14 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
-class Patient extends Model
-{
-    protected $fillable = ['user_id','gender', 'blood_group','medical_record_id'];
+use DateTimeInterface;
+use Illuminate\Support\Str;
+
+class Patient extends Model {
+    protected $fillable = ['user_id','gender', 'blood_group','medical_record_id','access_key','emergency_contact_name','emergency_contact_phone'
+    ];
 
     public function user()
     {
@@ -25,12 +27,58 @@ class Patient extends Model
 
     public function medicalRecord()
     {
-        return $this->hasOne(MedicalRecord::class, 'id','medical_record_id');
+        return $this->hasOne(MedicalRecord::class, 'id', 'medical_record_id');
     }
 
     public function allergies()
     {
         return $this->belongsToMany(Allergy::class, 'allergy_patient')->withPivot(['document_path']);
+    }
+
+    public function hospitals()
+    {
+        return $this->belongsToMany(Hospital::class, 'hospital_patient')
+            ->withPivot(['registered_at'])
+            ->withTimestamps();
+    }
+
+    public function departments()
+    {
+        return $this->belongsToMany(Department::class, 'department_patient')
+            ->withPivot(['registered_at'])
+            ->withTimestamps();
+    }
+
+    public function doctors()
+    {
+        return $this->belongsToMany(Doctor::class, 'doctor_patient')
+            ->withPivot(['assigned_at', 'is_active'])
+            ->withTimestamps();
+    }
+
+    public function getFullNameAttribute()
+    {
+        return $this->user->first_name . ' ' . $this->user->last_name;
+    }
+
+    public function generateAccessKey()
+    {
+        $this->access_key = Str::uuid();
+        $this->access_key_expiry ='55555555';
+        $this->save();
+        
+        return $this->access_key;
+    }
+
+    public function verifyAccessKey($key)
+    {
+        return $this->access_key === $key && $this->access_key_expiry > now();
+    }
+
+    public function deactivateAccessKey()
+    {
+        $this->access_key_expiry = now()->subDay();
+        $this->save();
     }
 
     public function scopeSearch(Builder $query, ?string $search): Builder
@@ -39,7 +87,7 @@ class Patient extends Model
             $query->where(function ($q) use ($search) {
                 $q->orWhere('gender', 'LIKE', "%{$search}%")
                   ->orWhere('blood_group', 'LIKE', "%{$search}%");
-                  
+                
                 $q->orWhereHas('user', function ($userQuery) use ($search) {
                     $userQuery->where('first_name', 'LIKE', "%{$search}%")
                         ->orWhere('last_name', 'LIKE', "%{$search}%")
@@ -53,8 +101,14 @@ class Patient extends Model
     }
 
     public function scopeSort(Builder $query, ?string $sortField, ?string $sortDirection): Builder 
-    {   
+    {
         return $query->orderBy($sortField, $sortDirection);
+    }
+
+    public function scopeByAccessKey(Builder $query, string $accessKey): Builder
+    {
+        return $query->where('access_key', $accessKey)
+                    ->where('access_key_expiry', '>', now());
     }
 
     public function getId()
@@ -107,4 +161,20 @@ class Patient extends Model
         $this->attributes['medical_record_id'] = $value;
     }
 
+    public function getAccessKey()
+    {
+        return $this->attributes['access_key'];
+    }
+
+    public function setAccessKey($value)
+    {
+        $this->attributes['access_key'] = $value;
+    }
+
+    protected $dateFormat = 'U';
+    
+    protected function serializeDate(DateTimeInterface $date): int|string
+    {
+        return $date->getTimestamp();
+    }
 }

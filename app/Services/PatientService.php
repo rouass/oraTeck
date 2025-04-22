@@ -3,20 +3,36 @@
 namespace App\Services;
 
 use App\Interfaces\PatientRepositoryInterface;
+use App\Interfaces\Admin\HospitalRepositoryInterface;
 
-class PatientService
-{
-    public function __construct(
-        private readonly PatientRepositoryInterface $repository
-    ) {}
-
-    public function getPatient(string $id)
+class PatientService {
+    public function __construct(private readonly PatientRepositoryInterface $repository,private readonly HospitalRepositoryInterface $hospitalRepository)
+    {}
+    
+    public function getPatientMedicalRecordAndAllergies(string $id)
     {
-        return $this->repository->getById($id);
+        return $this->repository->getUserMedicalRecordAndAllergies($id);
     }
-
-    public function listPatients(?string $search,int $perPage,int $page,?string $sortField,?string $sortDirection)
+    
+    public function listPatients(?string $search, int $perPage, int $page, ?string $sortField, ?string $sortDirection)
     {
-        return $this->repository->listPatients($search,$perPage,$page,$sortField,$sortDirection);
+        return $this->repository->listPatients($search, $perPage, $page, $sortField, $sortDirection);
+    }
+    
+    public function createPatient(array $data)
+    {
+        $patient = $this->repository->create($data);
+        
+        $medicalRecord = $this->repository->createMedicalRecord(
+            $patient->id,
+            $data['hospital_id'],
+            $data['doctor_id'] ?? null
+        );
+        
+        $patient = $this->repository->updatePatientMedicalRecordId($patient->id, $medicalRecord->id);
+        
+        $patient = $this->repository->registerPatientToHospital($patient->id, $data['hospital_id']);
+        
+        return $patient;
     }
 }

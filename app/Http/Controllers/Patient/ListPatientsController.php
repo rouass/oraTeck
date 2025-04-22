@@ -20,7 +20,7 @@ class ListPatientsController extends Controller
             $filters = $this->extractFilters($request);
             $patients = $this->service->listPatients($filters['search'],$filters['per_page'],$filters['page'],$filters['sort_field'],$filters['sort_direction']);
             
-            return ApiResponseClass::sendResponse($patients,trans('messages.patient.list', [], 'en'),Response::HTTP_OK,true);
+            return ApiResponseClass::sendResponse($patients,trans('messages.patient.list'),Response::HTTP_OK,true);
         } catch (\Exception $e) {
             return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }
