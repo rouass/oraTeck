@@ -25,7 +25,7 @@ class ResendInvitationController {
             return ApiResponseClass::sendResponse(null,trans('messages.invitation_still_valid'),Response::HTTP_OK,false);
             
         } catch (\Exception $e) {
-            return ApiResponseClass::throwError($e,trans('messages.error_occurred'),Response::HTTP_INTERNAL_SERVER_ERROR);
+            return ApiResponseClass::throwError($e,trans('messages.error_occurred'),Response::HTTP_INTERNAL_BAD_REQUEST);
         }
     }
 }

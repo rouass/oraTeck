@@ -70,5 +70,6 @@ return [
 'patient' => [
     'show' => 'Patient details retrieved successfully',
     'list' => 'Patients list retrieved successfully'
-    ]        
+],
+'mark_invitation_expired' =>'mark_invitation_expired'        
 ];
