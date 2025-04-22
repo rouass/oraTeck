@@ -23,7 +23,7 @@ class InvitationResendMail extends Mailable {
         $content = [
             'subject'           => trans('emails.invitation.subjectResend'),
             'body'              => trans('emails.invitation.body'),
-            'button_url'        => config('app.frontend_url') . "/accept-invitation?token=" . $this->token . "&email=" . $this->email, // Updated here
+            'button_url'        => config('app.frontend_url') . "/accept-invitation?token=" . $this->token . "&email=" . $this->email,
             'button_params'     => [],
             'button_text'       => trans('emails.invitation.button_text'),
             'expiration_notice' => trans('emails.invitation.expiration_notice', ['hours' => config('constants.expiration_invitation')]),
