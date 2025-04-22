@@ -73,9 +73,7 @@ class MedicationRepository implements MedicationRepositoryInterface
         if ($medication->dosage_instructions && $dosageStrength && $dosageForm) {
             $instructions = $this->parseInstructions($medication->dosage_instructions);
             $options = $this->generateDosageOptions($medication, $dosageStrength, $dosageForm, $instructions);
-        } else {
-            $options = $this->generateStandardDosageOptions($medication);
-        }
+        } 
     
         return $options;
     }
@@ -128,135 +126,10 @@ class MedicationRepository implements MedicationRepositoryInterface
             ];
         }
         
-        $standardOptions = $this->generateStandardDosageOptions($medication);
-        
         $options = array_merge($options, $standardOptions);
         $options = $this->removeDuplicateDosages($options);
         
         return $options;
     }
     
-    private function generateStandardDosageOptions(Medication $medication): array
-    {
-        $options = [];
-        $drugClass = strtolower($medication->drug_class ?? '');
-        $dosageForm = strtolower($medication->dosage_form ?? '');
-        $dosageStrength = $medication->dosage_strength ?? '';
-        
-        $strengthValue = null;
-        $strengthUnit = null;
-        
-        if (preg_match('/(\d+(?:\.\d+)?)\s*(mg|g|ml|mcg)/i', $dosageStrength, $matches)) {
-            $strengthValue = $matches[1];
-            $strengthUnit = strtolower($matches[2]);
-        }
-        
-        if (strpos($drugClass, 'antibiotic') !== false) {
-            $options[] = [
-                'strength' => $dosageStrength,
-                'form' => $dosageForm,
-                'route' => $this->determineRoute($dosageForm),
-                'frequency' => 'Every 8 hours',
-                'description' => 'Standard antibiotic dosing'
-            ];
-            
-            $options[] = [
-                'strength' => $dosageStrength,
-                'form' => $dosageForm,
-                'route' => $this->determineRoute($dosageForm),
-                'frequency' => 'Every 12 hours',
-                'description' => 'Extended interval dosing'
-            ];
-        } elseif (strpos($drugClass, 'analgesic') !== false || strpos($drugClass, 'pain') !== false) {
-            $options[] = [
-                'strength' => $dosageStrength,
-                'form' => $dosageForm,
-                'route' => $this->determineRoute($dosageForm),
-                'frequency' => 'Every 4-6 hours as needed',
-                'description' => 'For pain management'
-            ];
-            
-            $options[] = [
-                'strength' => $dosageStrength,
-                'form' => $dosageForm,
-                'route' => $this->determineRoute($dosageForm),
-                'frequency' => 'Every 6-8 hours',
-                'description' => 'Regular dosing for pain control'
-            ];
-        } else {
-            if ($strengthValue && $strengthUnit) {
-                $options[] = [
-                    'strength' => $dosageStrength,
-                    'form' => $dosageForm,
-                    'route' => $this->determineRoute($dosageForm),
-                    'frequency' => 'Once daily',
-                    'description' => 'Standard daily dosing'
-                ];
-                
-                $options[] = [
-                    'strength' => $dosageStrength,
-                    'form' => $dosageForm,
-                    'route' => $this->determineRoute($dosageForm),
-                    'frequency' => 'Twice daily',
-                    'description' => 'Divided dose for better efficacy'
-                ];
-            }
-        }
-        
-        if (empty($options)) {
-            $options[] = [
-                'strength' => $dosageStrength ?: 'As prescribed',
-                'form' => $dosageForm ?: 'Unknown',
-                'route' => $this->determineRoute($dosageForm),
-                'frequency' => 'As directed',
-                'description' => 'Consult medication guidelines for specific dosing'
-            ];
-        }
-        
-        return $options;
-    }
-    
-    private function determineRoute(string $dosageForm): string
-    {
-        $dosageForm = strtolower($dosageForm);
-        
-        if (strpos($dosageForm, 'tablet') !== false || strpos($dosageForm, 'capsule') !== false) {
-            return 'Oral';
-        } elseif (strpos($dosageForm, 'injection') !== false || strpos($dosageForm, 'injectable') !== false) {
-            return 'Intravenous';
-        } elseif (strpos($dosageForm, 'cream') !== false || strpos($dosageForm, 'ointment') !== false) {
-            return 'Topical';
-        } elseif (strpos($dosageForm, 'eye') !== false) {
-            return 'Ophthalmic';
-        } elseif (strpos($dosageForm, 'ear') !== false) {
-            return 'Otic';
-        } elseif (strpos($dosageForm, 'nasal') !== false) {
-            return 'Intranasal';
-        } elseif (strpos($dosageForm, 'inhaler') !== false || strpos($dosageForm, 'inhalation') !== false) {
-            return 'Inhalation';
-        } elseif (strpos($dosageForm, 'rectal') !== false) {
-            return 'Rectal';
-        } elseif (strpos($dosageForm, 'vaginal') !== false) {
-            return 'Vaginal';
-        } else {
-            return 'As directed';
-        }
-    }
-    
-    private function removeDuplicateDosages(array $options): array
-    {
-        $uniqueOptions = [];
-        $seen = [];
-        
-        foreach ($options as $option) {
-            $key = $option['strength'] . '_' . $option['frequency'];
-            
-            if (!isset($seen[$key])) {
-                $seen[$key] = true;
-                $uniqueOptions[] = $option;
-            }
-        }
-        
-        return $uniqueOptions;
-    }
 }
