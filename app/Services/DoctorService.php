@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
 use App\Mail\UserInvitationMail;
-
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class DoctorService
 {
@@ -28,7 +28,7 @@ class DoctorService
                 ->send(new UserInvitationMail(
                     user: $doctor->user,
                     token: $token,
-                    role: 'assistant',
+                    role: config('constants.roles.doctor'),
                     acceptRouteName: 'doctor.invite.accept'));
             
             DB::commit();
@@ -37,5 +37,10 @@ class DoctorService
             DB::rollBack();
             throw $e;
         }
+    }
+
+    public function getAllDoctors(?string $search, int $per_page, int $page, string $sort_field, string $sort_direction): LengthAwarePaginator
+    {
+        return $this->repository->getAllPaginatedDoctors($search, $per_page, $page, $sort_field, $sort_direction);
     }
 }

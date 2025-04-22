@@ -10,7 +10,11 @@ return [
         'logout_failed'=>'Logout failed',
         'invalid_refresh_token' =>'invalid refresh token',
         'token_refreshed' =>'Token refreshed',
-        'failed_to_refresh_token'=>'failed to refresh token'
+        'failed_to_refresh_token'=>'failed to refresh token',
+        'password_reset_subject' => 'Reset Your Password',
+        'password_reset_request' => 'You have requested a password reset.',
+        'reset_password_action' => 'Reset Password',
+        'password_reset_ignore' => 'If you did not request this reset, you can ignore this email.',
     ],
     'admin' => [
         'not_admin' => 'Unauthorized. User is not an admin.',
@@ -55,5 +59,12 @@ return [
         'department_assigned' => 'Doctor successfully assigned to department',
         'departments_list' => 'Doctor departments retrieved successfully',
         'doctors_list' => 'Department doctors retrieved successfully',
-        ]           
+    ],       
+        
+'import_medications_description' => 'Import medications and allergies data from OpenFDA',
+'importing_medications'          => 'Importing :limit medications from OpenFDA...',
+'import_completed'               => 'Import completed!',
+'import_stats'                   => 'Added :medicationsAdded medications and :allergiesAdded allergy associations.',
+'skipped_records'                => 'Skipped :skippedRecords records due to errors or missing data.',
+'import_error'                   => 'Error importing medications: :error',        
 ];

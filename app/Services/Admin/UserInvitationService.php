@@ -44,6 +44,7 @@ class UserInvitationService{
         return [
             'status'  => config("constants.invitation_status.$status"),
             'message' => trans("messages.invitation.$status"),
+            'email'   => $email
         ];
     }
 
@@ -62,16 +63,28 @@ class UserInvitationService{
     }
 
     public function resendInvitation(string $email): void
-    {
-        DB::beginTransaction();
+{
+    DB::beginTransaction();
 
-        try {
-            $newToken = $this->repository->resendInvitation($email);
-            Mail::to($email)->send(new InvitationResendMail($newToken));
-            DB::commit();
-        } catch (\Exception $e) {
-            DB::rollBack();
-            throw $e;
+    try {
+        $invitation = $this->repository->getInvitationByEmail($email);
+        
+        if (!$invitation) {
+            throw new ModelNotFoundException(trans('messages.invitation_not_found'));
         }
+
+        if ($invitation->expires_at > now()->timestamp) {
+            throw new \LogicException(trans('messages.invitation_still_valid'));
+        }
+
+        $newToken = $this->repository->resendInvitation($email);
+        Mail::to($email)->send(new InvitationResendMail($newToken, $email));
+        
+        DB::commit();
+        
+    } catch (\Exception $e) {
+        DB::rollBack();
+        throw $e;
     }
+}
 }

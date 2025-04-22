@@ -6,20 +6,20 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 
-class InvitationResendMail extends Mailable
-{
+class InvitationResendMail extends Mailable {
     use Queueable, SerializesModels;
 
     public $token;
+    public $email;
 
-    public function __construct(string $token)
+    public function __construct(string $email)
     {
-        $this->token = $token;
+        $this->email = $email;
     }
 
     public function build()
     {
-        return $this->subject('emails.invitation.subjectResend')
-                    ->view('emails.invitation_resend');
+        return $this->subject(trans('emails.invitation.subjectResend'))
+                    ->markdown('emails.invitation_resend');
     }
 }

@@ -23,7 +23,7 @@ class ResetPasswordController extends Controller
             return ApiResponseClass::sendResponse(null,trans('messages.auth.password_reset_success'), Response::HTTP_OK, true);
         } catch (InvalidCredentialsException $ex) {
             return ApiResponseClass::sendResponse(null, trans('messages.invalid_credentials'), Response::HTTP_UNAUTHORIZED, false);  
-        } catch (\Exception $e) {
+        } catch (\Exception $ex) {
             return ApiResponseClass::throwError($ex,trans('messages.error_occurred'));
         }
     }

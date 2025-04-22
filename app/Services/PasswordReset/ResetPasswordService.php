@@ -27,9 +27,10 @@ class ResetPasswordService
         try {
             $this->resetPasswordRepository->sendResetLink($credentials);
         } catch (InvalidCredentialsException $e) {
-            throw new InvalidCredentialsException($e->getMessage(),Response::HTTP_BAD_REQUEST);
+            throw new InvalidCredentialsException($e->getMessage(), Response::HTTP_BAD_REQUEST);
         } catch (\Exception $e) {
-            throw new InvalidCredentialsException(trans('messages.auth.reset_link_failed'),Response::HTTP_BAD_REQUEST);
+            Log::error($e->getMessage());
+            throw new InvalidCredentialsException(trans('messages.auth.reset_link_failed'), Response::HTTP_BAD_REQUEST);
         }
     }
 }

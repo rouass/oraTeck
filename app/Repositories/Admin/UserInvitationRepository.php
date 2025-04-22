@@ -52,7 +52,15 @@ class UserInvitationRepository implements UserInvitationRepositoryInterface
     
         $invitation->delete(); 
     }
-    
+    public function getInvitationByEmail(string $email): ?UserInvitation
+    {
+        return UserInvitation::where('email', $email)
+                        ->whereIn('status', [
+                            config('constants.invitation_status.expired'),
+                            config('constants.invitation_status.pending')
+                        ])
+                        ->first();
+    }
     public function resendInvitation(string $email): string
     {
         $invitation = UserInvitation::where('email', $email)
