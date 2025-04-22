@@ -8,13 +8,12 @@ use App\Services\MedicationImportService;
 class ImportMedicationData extends Command
 {
     protected $signature = 'import:medications {limit=100} {--start=0} {--batch-size=100}';
-    protected $description = 'Import medications and allergies data from OpenFDA with pagination support';
-    
-    protected $medicationImportService;
-    
+    protected $description;
+
     public function __construct(MedicationImportService $medicationImportService)
     {
         parent::__construct();
+        $this->description = trans('messages.import_medications_allergies');
         $this->medicationImportService = $medicationImportService;
     }
     
@@ -54,7 +53,6 @@ class ImportMedicationData extends Command
                 $totalStats['skippedRecords'] += $stats['skippedRecords'];
                 
                 $bar->advance();
-                
                 sleep(1);
             }
             
@@ -71,8 +69,7 @@ class ImportMedicationData extends Command
             ]));
             
             $nextStart = $start + $limit;
-            $this->info("\nTo continue from where you left off, run:");
-            $this->line("php artisan import:medications {$limit} --start={$nextStart} --batch-size={$batchSize}");
+            $this->line("run this commane when you stop php artisan import:medications {$limit} --start={$nextStart} --batch-size={$batchSize}");
             
         } catch (\Exception $e) {
             $this->error(trans('messages.import_error', ['error' => $e->getMessage()]));
