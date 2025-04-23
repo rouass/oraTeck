@@ -121,4 +121,13 @@ class PatientRepository implements PatientRepositoryInterface {
         return $patient;
     }
     
+    public function generateAccessKey(int $patientId): string
+    {
+        $patient = $this->findById($patientId);
+        if(!$patient){
+            return false;
+        }
+        return $patient->generateAccessKey();
+    }
+    
 }

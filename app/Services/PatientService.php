@@ -40,11 +40,20 @@ class PatientService {
 
     public function getGeneralInfoById(int $id): ?array
     {
-      return  $this->patientRepository->getGeneralInfoById($id);
+      return  $this->repository->getGeneralInfoById($id);
     }
 
     public function getPatientHospitalRegistrations(int $patientId)
     {
         return $this->repository->getHospitalRegistrationsById($patientId);
+    }
+    public function generateAccessKey(int $patientId): array
+    {
+        $accessKey = $this->repository->generateAccessKey($patientId);
+        
+        return [
+            'access_key' => $accessKey,
+            'expiry' => now()->addMonth()->timestamp
+        ];
     }
 }

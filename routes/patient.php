@@ -6,7 +6,8 @@ use App\Http\Controllers\Patient\{
     ListPatientsController,
     RegisterPatientController,
     ShowPatientGeneralInfoController,
-    ShowPatientHospitalRegistrationsController
+    ShowPatientHospitalRegistrationsController,
+    GenerateAccessKeyController
 };
 use App\Http\Controllers\PatientDepartment\RegisterPatientToDepartmentController;
 use \App\Http\Middleware\AdminMiddleware;
@@ -18,4 +19,5 @@ Route::prefix('/patient')->middleware(AdminMiddleware::class)->group(function ()
     Route::post('/{patient_id}/department/{department_id}/register', RegisterPatientToDepartmentController::class);
     Route::get('/generalInfo/{patientId}', ShowPatientGeneralInfoController::class)->name('patients.general.info');
     Route::get('/{patientId}/hospitalRegistrations', ShowPatientHospitalRegistrationsController::class)->name('patients.registrations');
+    Route::post('/access-key/generate', GenerateAccessKeyController::class);
 });

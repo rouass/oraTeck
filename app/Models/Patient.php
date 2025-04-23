@@ -61,8 +61,9 @@ class Patient extends Model {
 
     public function generateAccessKey()
     {
-        $this->access_key = Str::uuid();
-        $this->access_key_expiry ='55555555';
+        $key = random_int(0, 999999);
+        $this->access_key  = str_pad($key, 6, 0, STR_PAD_LEFT);
+        $this->access_key_expiry = now()->addMonth()->timestamp;
         $this->save();
         
         return $this->access_key;
@@ -85,8 +86,8 @@ class Patient extends Model {
             $query->where(function ($q) use ($search) {
                 $q->orWhere('gender', 'LIKE', "%{$search}%")
                   ->orWhere('blood_group', 'LIKE', "%{$search}%")
-                  ->orWhere('emergency_contact_name', 'LIKE', "%{$query}%")
-                  ->orWhere('emergency_contact_phone', 'LIKE', "%{$query}%");
+                  ->orWhere('emergency_contact_name', 'LIKE', "%{$search}%")
+                  ->orWhere('emergency_contact_phone', 'LIKE', "%{$search}%");
                 $q->orWhereHas('user', function ($userQuery) use ($search) {
                     $userQuery->where('first_name', 'LIKE', "%{$search}%")
                         ->orWhere('last_name', 'LIKE', "%{$search}%")
