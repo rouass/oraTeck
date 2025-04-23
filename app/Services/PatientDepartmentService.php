@@ -35,25 +35,18 @@ class PatientDepartmentService implements PatientDepartmentRegistrationServiceIn
     public function validateRegistration(int $patientId, int $departmentId): bool
     {
         try {
-            // Check if patient exists
             $patient = $this->patientRepository->findById($patientId);
             
-            // Check if department exists
             $department = $this->departmentRepository->getDepartmentById($departmentId);
             
-            // Get the hospital ID associated with the department
             $hospitalId = $department->block->hospital_id;
             
             if (!$patient->isRegisteredAtHospital($hospitalId)) {
-                throw new \Exception(
-                    trans('messages.patient.not_registered_to_hospital')
-                );
+                throw new \Exception(trans('messages.patient.not_registered_to_hospital'));
             }
             
             if ($this->departmentPatientRepository->isPatientRegisteredInDepartment($patientId, $departmentId)) {
-                throw new \Exception(
-                    trans('messages.patient.already_registered_to_department')
-                );
+                throw new \Exception(trans('messages.patient.already_registered_to_department'));
             }
             
             return true;
