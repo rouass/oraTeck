@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests\Admin\Block;
 
-use App\Http\Requests\BaseRequest ;
+use App\Http\Requests\BaseRequest;
 
 class ListBlockRequest extends BaseRequest
 {
