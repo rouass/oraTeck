@@ -10,8 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 class ShowPatientHospitalRegistrationsController
 {
     public function __construct(private readonly PatientRepositoryInterface $service)
-    {
-    }
+    {}
 
     public function __invoke(int $patientId): JsonResponse
     {

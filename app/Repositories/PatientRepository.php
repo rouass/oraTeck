@@ -129,5 +129,10 @@ class PatientRepository implements PatientRepositoryInterface {
         }
         return $patient->generateAccessKey();
     }
-    
+
+    public function validateAccessKey(string $accessKey): bool
+    {
+        $patient = $this->findByAccessKey($accessKey);
+        return $patient !== null;
+    }
 }

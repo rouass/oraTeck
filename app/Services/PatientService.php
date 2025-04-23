@@ -56,4 +56,27 @@ class PatientService {
             'expiry' => now()->addMonth()->timestamp
         ];
     }
+
+    public function validateAccessKey(string $accessKey): array
+{
+    $isValid = $this->repository->validateAccessKey($accessKey);
+    
+    if (!$isValid) {
+        return [
+            'valid' => false,
+            'message' => trans("messages.invalid_expired_access_key")
+        ];
+    }
+    
+    $patient = $this->repository->findByAccessKey($accessKey);
+    
+    return [
+        'valid' => true,
+        'patient' => [
+            'id' => $patient->getId(),
+            'name' => $patient->getFullNameAttribute(),
+            'expiry' => $patient->access_key_expiry
+        ]
+    ];
+}
 }
