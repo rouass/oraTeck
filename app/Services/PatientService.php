@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Interfaces\PatientRepositoryInterface;
 use App\Interfaces\Admin\HospitalRepositoryInterface;
 use App\Interfaces\PatientHospital\PatientHospitalRepositoryInterface; 
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class PatientService {
     public function __construct(private readonly PatientRepositoryInterface $repository,private readonly HospitalRepositoryInterface $hospitalRepository,private readonly PatientHospitalRepositoryInterface $patientHospitalRepository)
@@ -35,5 +36,10 @@ class PatientService {
         $this->patientHospitalRepository->registerPatientToHospital($patient->id, $data['hospital_id']);
         
         return $patient;
+    }
+
+    public function getGeneralInfoById(int $id): ?array
+    {
+      return  $this->patientRepository->getGeneralInfoById($id);
     }
 }

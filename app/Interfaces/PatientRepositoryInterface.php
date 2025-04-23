@@ -12,4 +12,6 @@ interface PatientRepositoryInterface
     public function create(array $data);
     public function findById(int $id);
     public function findByAccessKey(string $accessKey);
+    public function getGeneralInfoById(int $id);
+
 }

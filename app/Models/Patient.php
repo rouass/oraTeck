@@ -86,8 +86,9 @@ class Patient extends Model {
         if (!empty($search)) {
             $query->where(function ($q) use ($search) {
                 $q->orWhere('gender', 'LIKE', "%{$search}%")
-                  ->orWhere('blood_group', 'LIKE', "%{$search}%");
-                
+                  ->orWhere('blood_group', 'LIKE', "%{$search}%")
+                  ->orWhere('emergency_contact_name', 'LIKE', "%{$query}%")
+                  ->orWhere('emergency_contact_phone', 'LIKE', "%{$query}%");
                 $q->orWhereHas('user', function ($userQuery) use ($search) {
                     $userQuery->where('first_name', 'LIKE', "%{$search}%")
                         ->orWhere('last_name', 'LIKE', "%{$search}%")

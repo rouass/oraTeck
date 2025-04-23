@@ -4,7 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Patient\{
     GetPatientMedicalRecordAndAllergiesController,
     ListPatientsController,
-    RegisterPatientController
+    RegisterPatientController,
+    ShowPatientGeneralInfoController
 };
 use App\Http\Controllers\PatientDepartment\RegisterPatientToDepartmentController;
 use \App\Http\Middleware\AdminMiddleware;
@@ -14,4 +15,5 @@ Route::prefix('/patient')->middleware(AdminMiddleware::class)->group(function ()
     Route::get('', ListPatientsController::class)->name('patients.index');
     Route::post('/create', RegisterPatientController::class);
     Route::post('/{patient_id}/department/{department_id}/register', RegisterPatientToDepartmentController::class);
+    Route::get('/generalInfo/{patientId}', ShowPatientGeneralInfoController::class)->name('patients.general.info');
 });

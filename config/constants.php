@@ -33,7 +33,6 @@ return [
     'sort_directions' => ['asc', 'desc'],
     'department_sort_fields' => ['created_at', 'name'],
     'hospital_sort_fields' => ['created_at','name', 'address', 'email'],
-    'sort_directions' => ['asc', 'desc'],
     'block_sort_fields' => ['created_at', 'name'],
     'block_name_length' => 150,
     'assistant_name_length'=>255,
@@ -55,7 +54,8 @@ return [
     'department_sort_fields' => ['created_at','name'],
     'doctor_sort_fields' => ['created_at','speciality','user.first_name','user.last_name'],
     'patient_sort_fields' => ['created_at','gender','blood_group','user.first_name','user.last_name'],
-    
+    'per_page_min' => 1,
+    'patient_sort_fields' => ['id', 'created_at', 'updated_at', 'gender', 'blood_group'],
     'roles' => [
         'admin' => 1,
         'chief_doctor' => 2,
