@@ -2,12 +2,12 @@
 
 namespace App\Services;
 
-use App\Interfaces\PatientHospital\PatientHospitalRegistrationServiceInterface;
+use App\Interfaces\PatientHospital\PatientHospitalRepositoryInterface;
 use App\Interfaces\PatientRepositoryInterface;
 use App\Interfaces\Admin\HospitalRepositoryInterface;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
-class PatientHospitalRegistrationService implements PatientHospitalRegistrationServiceInterface {
+class PatientHospitalRegistrationService implements PatientHospitalRepositoryInterface {
     private PatientRepositoryInterface $patientRepository;
     private HospitalRepositoryInterface $hospitalRepository;
     
