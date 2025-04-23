@@ -109,5 +109,16 @@ class PatientRepository implements PatientRepositoryInterface {
             
         return $patient;
     }
+
+    public function getHospitalRegistrationsById(int $patientId)
+    {
+        $patient = $this->patient->where('id', $patientId)
+            ->with(['hospitals' => function($query) {
+                $query->select(['hospitals.id', 'hospitals.name']);
+            }])
+            ->first(['id', 'user_id']);
+            
+        return $patient;
+    }
     
 }

@@ -38,14 +38,12 @@ class Patient extends Model {
     public function hospitals()
     {
         return $this->belongsToMany(Hospital::class, 'hospital_patient')
-            ->withPivot(['registered_at'])
             ->withTimestamps();
     }
 
     public function departments()
     {
         return $this->belongsToMany(Department::class, 'department_patient')
-            ->withPivot(['registered_at'])
             ->withTimestamps();
     }
 

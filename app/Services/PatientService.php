@@ -42,4 +42,9 @@ class PatientService {
     {
       return  $this->patientRepository->getGeneralInfoById($id);
     }
+
+    public function getPatientHospitalRegistrations(int $patientId)
+    {
+        return $this->repository->getHospitalRegistrationsById($patientId);
+    }
 }

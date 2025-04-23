@@ -17,7 +17,6 @@ class Hospital extends Model {
     public function patients()
     {
         return $this->belongsToMany(Patient::class, 'hospital_patient')
-            ->withPivot(['registered_at'])
             ->withTimestamps();
     }
 
@@ -76,7 +75,7 @@ class Hospital extends Model {
     {
         if (!$this->isPatientRegistered($patientId)) {
             $this->patients()->attach($patientId, [
-                'registered_at' => now()
+                'created_at' => now()
             ]);
         }
         

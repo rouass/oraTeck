@@ -13,5 +13,5 @@ interface PatientRepositoryInterface
     public function findById(int $id);
     public function findByAccessKey(string $accessKey);
     public function getGeneralInfoById(int $id);
-
+    public function getHospitalRegistrationsById(int $patientId);
 }
