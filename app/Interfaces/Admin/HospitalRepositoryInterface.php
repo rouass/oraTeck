@@ -12,4 +12,5 @@ interface HospitalRepositoryInterface
     public function update(int $id, string $name, string $address, string $email);
     public function delete($id);
     public function getAllPaginated(string $search,int $perPage,int $page ,string $sortField,string $sortDirection): LengthAwarePaginator;
+    public function isPatientRegistered(int $id,int $patientId):bool;
 }

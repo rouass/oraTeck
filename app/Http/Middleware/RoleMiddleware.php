@@ -10,7 +10,7 @@ use App\Classes\ApiResponseClass;
 
 class RoleMiddleware
 {
-    public function handle(Request $request, Closure $next, string $roles)
+    public function handle(Request $request, Closure $next, int $roles)
     {
         $user = getAuthenticatedUser('api'); 
 

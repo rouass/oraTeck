@@ -82,5 +82,12 @@ return [
     'found' => 'Medication found.',
     'name_required' => 'Name medication required.',
 ],
-'mark_invitation_expired' =>'mark_invitation_expired'        
+'mark_invitation_expired' =>'mark_invitation_expired'        ,
+'patient' => [
+        'not_found' => 'Patient not found',
+        'hospital' => [
+            'registered' => 'Patient successfully registered to hospital',
+            'already_registered' => 'Patient is already registered to this hospital'
+        ]
+    ],
 ];

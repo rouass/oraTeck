@@ -77,28 +77,6 @@ class PatientRepository implements PatientRepositoryInterface {
         return $patient;
     }
     
-    public function registerPatientToHospital(int $patientId, int $hospitalId)
-    {
-        $patient = $this->findById($patientId);
-        
-        if (!$patient->hospitals()->where('hospital_id', $hospitalId)->exists()) {
-            $patient->hospitals()->attach($hospitalId, ['registered_at' => now()]);
-        }
-        
-        return $patient;
-    }
-    
-    public function registerPatientToDepartment(int $patientId, int $departmentId)
-    {
-        $patient = $this->findById($patientId);
-        
-        if (!$patient->departments()->where('department_id', $departmentId)->exists()) {
-            $patient->departments()->attach($departmentId, ['registered_at' => now()]);
-        }
-        
-        return $patient;
-    }
-    
     public function findById(int $id)
     {
         return $this->patient->with('user')->findOrFail($id);
@@ -108,4 +86,18 @@ class PatientRepository implements PatientRepositoryInterface {
     {
         return $this->patient->byAccessKey($accessKey)->with('user')->first();
     }
+
+    public function registerToHospital(int $patientId, int $hospitalId): bool
+    {
+        $patient = $this->findById($patientId);
+        
+        if (!$patient) {
+            return false;
+        }
+
+        $patient->hospitals()->attach($hospitalId);
+        
+        return true;
+    }
+
 }

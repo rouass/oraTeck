@@ -4,9 +4,10 @@ namespace App\Services;
 
 use App\Interfaces\PatientRepositoryInterface;
 use App\Interfaces\Admin\HospitalRepositoryInterface;
+use App\Interfaces\PatientHospital\PatientHospitalRepositoryInterface; 
 
 class PatientService {
-    public function __construct(private readonly PatientRepositoryInterface $repository,private readonly HospitalRepositoryInterface $hospitalRepository)
+    public function __construct(private readonly PatientRepositoryInterface $repository,private readonly HospitalRepositoryInterface $hospitalRepository,private readonly PatientHospitalRepositoryInterface $patientHospitalRepository)
     {}
     
     public function getPatientMedicalRecordAndAllergies(string $id)
@@ -31,7 +32,7 @@ class PatientService {
         
         $patient = $this->repository->updatePatientMedicalRecordId($patient->id, $medicalRecord->id);
         
-        $patient = $this->repository->registerPatientToHospital($patient->id, $data['hospital_id']);
+        $this->patientHospitalRepository->registerPatientToHospital($patient->id, $data['hospital_id']);
         
         return $patient;
     }

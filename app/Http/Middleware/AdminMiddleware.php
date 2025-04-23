@@ -9,7 +9,7 @@ use App\Classes\ApiResponseClass;
 
 class AdminMiddleware extends RoleMiddleware
 {
-    public function handle(Request $request, Closure $next, $role = 'admin')
+    public function handle(Request $request, Closure $next, $role = 1)
     {
         return parent::handle($request, $next, $role);
     }

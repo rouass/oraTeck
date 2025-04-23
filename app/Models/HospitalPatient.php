@@ -8,7 +8,7 @@ class HospitalPatient extends Pivot
 {
     protected $table = 'hospital_patient';
     
-    protected $fillable = ['hospital_id', 'patient_id', 'registered_at'];
+    protected $fillable = ['hospital_id', 'patient_id', ];
 
     public function hospital()
     {

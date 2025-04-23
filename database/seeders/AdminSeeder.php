@@ -53,12 +53,14 @@ class AdminSeeder extends Seeder
                 'role' => config('constants.roles.admin'),
                 'created_at' => $timestamp,
                 'updated_at' => $timestamp,
+                'deleted_at' => NULL,
             ]);
 
             Admin::create([
                 'user_id' => $user->id,
                 'created_at' => $timestamp,
                 'updated_at' => $timestamp,
+                'deleted_at' => NULL,
             ]);
 
             $this->command->info(trans('messages.admin_created'));

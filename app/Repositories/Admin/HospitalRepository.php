@@ -63,4 +63,15 @@ class HospitalRepository implements HospitalRepositoryInterface
         
         return $record->delete();
     }
+
+    public function isPatientRegistered(int $hospitalId, int $patientId): bool
+    {
+        $hospital = $this->findById($hospitalId);
+        
+        if (!$hospital) {
+            return false;
+        }
+        
+        return $hospital->isPatientRegistered($patientId);
+    }
 }

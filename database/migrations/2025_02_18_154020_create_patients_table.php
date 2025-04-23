@@ -12,10 +12,17 @@ class CreatePatientsTable extends Migration {
             $table->string('gender');
             $table->string('blood_group');
             $table->unsignedBigInteger('user_id');
+            $table->string('emergency_contact_name');
+            $table->integer('emergency_contact_phone');
+            $table->string('access_key');
+            $table->unsignedBigInteger('hospital_id')->nullable();
+            $table->foreign('hospital_id')->references('id')->on('hospitals')->onDelete('set null');
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
             $table->unsignedBigInteger('deleted_at')->nullable();
+            $table->unsignedBigInteger('access_key_expiry')->nullable();
+
         });
     }
 

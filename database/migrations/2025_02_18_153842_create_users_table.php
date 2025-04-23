@@ -20,6 +20,7 @@ return new class extends Migration {
             $table->unsignedTinyInteger('role')->default(5);
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
+            $table->unsignedBigInteger('deleted_at')->nullable();
         });
     }
 
