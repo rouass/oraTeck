@@ -6,11 +6,12 @@ use App\Http\Controllers\Patient\{
     ListPatientsController,
     RegisterPatientController
 };
-
+use App\Http\Controllers\PatientDepartment\RegisterPatientToDepartmentController;
 use \App\Http\Middleware\AdminMiddleware;
 
 Route::prefix('/patient')->middleware(AdminMiddleware::class)->group(function () {
     Route::get('/{patient}/medicalRecordAllergies', GetPatientMedicalRecordAndAllergiesController::class)->name('patients.show');
     Route::get('', ListPatientsController::class)->name('patients.index');
     Route::post('/create', RegisterPatientController::class);
+    Route::post('/{patient_id}/department/{department_id}/register', RegisterPatientToDepartmentController::class);
 });

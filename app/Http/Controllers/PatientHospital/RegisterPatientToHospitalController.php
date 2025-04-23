@@ -19,7 +19,7 @@ class RegisterPatientToHospitalController
             
             return ApiResponseClass::sendResponse($result,trans('messages.patient.hospital.registered'),Response::HTTP_OK,true);
         } catch (\Exception $e) {
-            return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
+            return ApiResponseClass::throwError($e, $e->getMessage());
         }
     }
 }
