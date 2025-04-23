@@ -8,7 +8,7 @@ class DepartmentPatient extends Pivot
 {
     protected $table = 'department_patient';
     
-    protected $fillable = ['department_id', 'patient_id', 'registered_at'];
+    protected $fillable = ['department_id', 'patient_id', ];
 
     public function department()
     {
@@ -22,7 +22,7 @@ class DepartmentPatient extends Pivot
 
     protected $dateFormat = 'U';
     
-    protected function serializeDate(DateTimeInterface $date): int
+    protected function serializeDate(DateTimeInterface $date): int|string
     {
         return $date->getTimestamp();
     }

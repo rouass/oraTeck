@@ -56,7 +56,13 @@ return [
     'doctor_sort_fields' => ['created_at','speciality','user.first_name','user.last_name'],
     'patient_sort_fields' => ['created_at','gender','blood_group','user.first_name','user.last_name'],
     
-    
+    'roles' => [
+        'admin' => 1,
+        'chief_doctor' => 2,
+        'doctor' => 3,
+        'assistant' => 4,
+        'patient' => 5
+    ],
     
     'openfda' => [
         'api_url' => 'https://api.fda.gov/drug/label.json',

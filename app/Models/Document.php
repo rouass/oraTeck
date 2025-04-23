@@ -8,7 +8,7 @@ use DateTimeInterface;
 class Document extends Model {
     use SoftDeletes;
     
-    protected $fillable = ['title','file_path','medical_record_id','document_type','created_by','hospital_id','department_id'];
+    protected $fillable = ['title','file_path','medical_record_id','document_type','created_by','department_id'];
 
     public function medicalRecord()
     {
@@ -28,11 +28,6 @@ class Document extends Model {
     public function createdByUser()
     {
         return $this->belongsTo(Doctor::class, 'created_by');
-    }
-
-    public function hospital()
-    {
-        return $this->belongsTo(Hospital::class);
     }
 
     public function department()

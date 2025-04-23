@@ -1,12 +1,12 @@
 <?php
+
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     public function up()
-    {   
+    {
         $roles = config('constants.roles');
 
         Schema::create('users', function (Blueprint $table) {
@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('password');
             $table->unsignedBigInteger('date_of_birth')->nullable();
             $table->string('phone_number');
-            $table->enum('role', array_values($roles))->default('patient');
+            $table->unsignedTinyInteger('role')->default(5);
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
         });

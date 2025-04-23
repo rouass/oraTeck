@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreatePatientsTable extends Migration
-{
+class CreatePatientsTable extends Migration {
     public function up()
     {
         Schema::create('patients', function (Blueprint $table) {
@@ -16,6 +15,7 @@ class CreatePatientsTable extends Migration
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
+            $table->unsignedBigInteger('deleted_at')->nullable();
         });
     }
 
@@ -23,5 +23,4 @@ class CreatePatientsTable extends Migration
     {
         Schema::dropIfExists('patients');
     }
-    
 }

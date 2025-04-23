@@ -15,6 +15,7 @@ class CreateBlocksTable extends Migration
             $table->foreign('hospital_id')->references('id')->on('hospitals')->onDelete('cascade');
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
+            $table->unsignedBigInteger('deleted_at')->nullable();
         });
     }
 

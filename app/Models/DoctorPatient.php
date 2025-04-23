@@ -11,7 +11,11 @@ class DoctorPatient extends Pivot
     
     protected $table = 'doctor_patient';
     
-    protected $fillable = ['doctor_id', 'patient_id', 'assigned_at', 'is_active'];
+    protected $fillable = ['doctor_id', 'patient_id', 'is_active'];
+
+    protected $casts = [
+        'is_active' => 'boolean',
+    ];
 
     public function doctor()
     {

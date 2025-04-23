@@ -8,28 +8,23 @@ use DateTimeInterface;
 class MedicalRecord extends Model {
     use SoftDeletes;
     
-    protected $fillable = ['description_summarization','patient_id','hospital_id','doctor_id'];
+    protected $fillable = ['description_summarization','patient_id','created_by','last_updated_by'];
 
     public function patient()
     {
         return $this->belongsTo(Patient::class);
     }
 
-    public function doctor()
-    {
-        return $this->belongsTo(Doctor::class);
-    }
-
-    public function hospital()
-    {
-        return $this->belongsTo(Hospital::class);
-    }
-
     public function createdByDoctor()
     {
-        return $this->belongsTo(Doctor::class, 'doctor_id');
+        return $this->belongsTo(Doctor::class, 'created_by');
     }
-    
+
+    public function lastUpdatedByDoctor()
+    {
+        return $this->belongsTo(Doctor::class, 'last_updated_by');
+    }
+
     public function documents()
     {
         return $this->hasMany(Document::class);

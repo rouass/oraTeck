@@ -10,17 +10,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('hospital_patient', function (Blueprint $table) {
-            $table->id();
             $table->unsignedBigInteger('hospital_id');
             $table->unsignedBigInteger('patient_id');
-            $table->timestamp('registered_at')->nullable();
-            $table->timestamps();
-
-            $table->foreign('hospital_id')->references('id')->on('hospitals')
-                  ->onDelete('cascade');
-            $table->foreign('patient_id')->references('id')->on('patients')
-                  ->onDelete('cascade');
-            
+            $table->unsignedBigInteger('created_at')->nullable();
+            $table->unsignedBigInteger('updated_at')->nullable();
+            $table->unsignedBigInteger('deleted_at')->nullable();
+            $table->foreign('hospital_id')->references('id')->on('hospitals')->onDelete('cascade');
+            $table->foreign('patient_id')->references('id')->on('patients')->onDelete('cascade');
             $table->unique(['hospital_id', 'patient_id']);
         });
     }

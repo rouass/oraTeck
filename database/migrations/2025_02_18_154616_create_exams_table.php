@@ -12,9 +12,13 @@ class CreateExamsTable extends Migration
             $table->id();
             $table->string('type');
             $table->text('result');
-            $table->unsignedBigInteger('date_examen');
+            $table->unsignedBigInteger('date_examen')->nullable();
+            $table->text('notes')->nullable();
+            $table->unsignedBigInteger('doctor_id')->nullable();
+            $table->foreign('doctor_id')->references('id')->on('doctors')->onDelete('set null');
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
+            $table->unsignedBigInteger('deleted_at')->nullable();
             $table->foreignId('document_id')->constrained()->onDelete('cascade');
         });
     }
@@ -23,5 +27,4 @@ class CreateExamsTable extends Migration
     {
         Schema::dropIfExists('exams');
     }
-    
 }

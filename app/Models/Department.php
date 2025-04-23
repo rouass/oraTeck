@@ -37,7 +37,6 @@ class Department extends Model
     {
         return $this->belongsToMany(Patient::class)
             ->using(DepartmentPatient::class)
-            ->withPivot(['registered_at'])
             ->withTimestamps();
     }
 
