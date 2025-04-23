@@ -82,4 +82,5 @@ return [
     'found' => 'Medication found.',
     'name_required' => 'Name medication required.',
 ],
+'mark_invitation_expired' =>'mark_invitation_expired'        
 ];
