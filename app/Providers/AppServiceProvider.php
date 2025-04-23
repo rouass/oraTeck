@@ -18,6 +18,8 @@ use App\Repositories\DoctorDepartmentRepository;
 use App\Interfaces\DoctorDepartmentRepositoryInterface;
 use App\Interfaces\Admin\DepartmentRepositoryInterface;
 use App\Repositories\Admin\DepartmentRepository;
+use App\Interfaces\PatientRepositoryInterface;
+use App\Repositories\PatientRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -35,5 +37,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(UserInvitationRepositoryInterface::class, UserInvitationRepository::class);
         $this->app->bind(DoctorRepositoryInterface::class, DoctorRepository::class);
         $this->app->bind(DoctorDepartmentRepositoryInterface::class, DoctorDepartmentRepository::class);
+        $this->app->bind(PatientRepositoryInterface::class, PatientRepository::class);
+
     }
 }

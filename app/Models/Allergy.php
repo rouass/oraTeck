@@ -24,5 +24,24 @@ class Allergy extends Model
     {
         return $date->getTimestamp();
     }
+    public function getId()
+    {
+        return $this->attributes['id'];
+    }
+    
+    public function setId($value)
+    {
+        $this->attributes['id'] = $value;
+    }
+
+    public function getName()
+    {
+        return $this->attributes['name'];
+    }
+    
+    public function setName($value)
+    {
+        $this->attributes['name'] = $value;
+    }
 
 }

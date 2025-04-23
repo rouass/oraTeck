@@ -66,5 +66,10 @@ return [
 'import_completed'               => 'Import completed!',
 'import_stats'                   => 'Added :medicationsAdded medications and :allergiesAdded allergy associations.',
 'skipped_records'                => 'Skipped :skippedRecords records due to errors or missing data.',
-'import_error'                   => 'Error importing medications: :error',        
+'import_error'                   => 'Error importing medications: :error',
+'patient' => [
+    'show' => 'Patient details retrieved successfully',
+    'list' => 'Patients list retrieved successfully'
+],
+'mark_invitation_expired' =>'mark_invitation_expired'        
 ];

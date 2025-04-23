@@ -159,7 +159,6 @@ class MedicationImportService
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
-            Log::error("Error processing medication: " . $e->getMessage());
             $stats['skippedRecords']++;
         }
         
