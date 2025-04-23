@@ -2,50 +2,40 @@
 
 namespace App\Http\Controllers\Admin\Department;
 
-use App\Http\Controllers\Controller;
-use App\Repositories\Admin\DepartmentRepository;
-use Illuminate\Http\Request;
+use App\Http\Requests\Admin\Department\ListDepartmentsByBlockRequest;
+use App\Interfaces\Admin\DepartmentRepositoryInterface;
+use App\Classes\ApiResponseClass;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
-class ListDepartmentsByBlockController extends Controller
+class ListDepartmentsByBlockController
 {
-    protected $departmentRepository;
-
-    public function __construct(DepartmentRepository $departmentRepository)
+    public function __construct(private readonly DepartmentRepositoryInterface $departmentRepositoryInterface)
     {
-        $this->departmentRepository = $departmentRepository;
     }
 
-    public function __invoke(Request $request): JsonResponse
+    public function __invoke(ListDepartmentsByBlockRequest $request): JsonResponse
     {
-        $blockId = $request->query('blockId');
-        if (!$blockId) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Block ID is required'
-            ], Response::HTTP_BAD_REQUEST);
+        try {
+            $blockId = $request->query('blockId');
+            $filters = $this->getFilters($request);
+            
+            $departments = $this->departmentRepositoryInterface->getDepartmentsByBlockId($blockId,$filters['search'],$filters['per_page'],$filters['page'],$filters['sort_field'],$filters['sort_direction']);
+            
+            return ApiResponseClass::sendResponse($departments, trans('messages.admin.department_list'), Response::HTTP_OK, true);
+        } catch (\Exception $e) {
+            return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }
+    }
 
-        $perPage = $request->query('per_page', 10);
-        $page = $request->query('page', 1);
-        $search = $request->query('search');
-        $sortField = $request->query('sort_field', 'id');
-        $sortDirection = $request->query('sort_direction', 'desc');
-
-        $departments = $this->departmentRepository->getDepartmentsByBlockId(
-            $blockId,
-            $search,
-            $perPage,
-            $page,
-            $sortField,
-            $sortDirection
-        );
-
-        return response()->json([
-            'success' => true,
-            'data' => $departments,
-            'message' => 'messages.admin.department_list'
-        ], Response::HTTP_OK);
+    protected function getFilters(ListDepartmentsByBlockRequest $request): array
+    {
+        return [
+            'search'         => $request->input('search'),
+            'per_page'       => $request->input('per_page', config('constants.per_page_default')),
+            'page'           => $request->input('page', config('constants.page_default')),
+            'sort_field'     => $request->input('sort_field', config('constants.department_sort_fields.0')),
+            'sort_direction' => $request->input('sort_direction', config('constants.sort_directions.0')),
+        ];
     }
 }

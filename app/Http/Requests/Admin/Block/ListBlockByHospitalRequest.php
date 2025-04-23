@@ -15,9 +15,9 @@ class ListBlockByHospitalRequest extends BaseRequest
     {
         return [
             'hospitalId' => 'required|integer|exists:hospitals,id',
-            'search' => 'nullable|string|max:255',
-            'per_page' => 'nullable|integer|min:1',
-            'page' => 'nullable|integer|min:1',
+            'search' => 'nullable|string',
+            'per_page' => 'nullable|integer',
+            'page' => 'nullable|integer',
             'sort_field' => 'nullable|string',
             'sort_direction' => 'nullable|string',
         ];

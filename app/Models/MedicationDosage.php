@@ -8,22 +8,22 @@ class MedicationDosage extends Model
 {
     protected $fillable = [
         'medication_id',
-        'patient_group', // e.g., 'adult', 'pediatric', 'geriatric'
-        'condition',     // specific condition this dosage applies to
+        'patient_group',
+        'condition', 
         'min_age',
         'max_age',
         'min_weight',
         'max_weight',
-        'dosage_form',   // e.g., 'tablet', 'capsule', 'liquid'
-        'route',         // administration route
+        'dosage_form',
+        'route',
         'initial_dose',
         'maintenance_dose',
         'max_dose',
-        'dose_units',    // e.g., 'mg', 'ml'
-        'frequency',     // e.g., 'once daily', 'twice daily'
-        'with_food',     // boolean
-        'instructions',  // additional instructions
-        'duration',      // recommended duration
+        'dose_units',
+        'frequency',
+        'with_food',
+        'instructions',
+        'duration',
     ];
 
     protected $casts = [
