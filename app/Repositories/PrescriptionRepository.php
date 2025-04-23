@@ -55,7 +55,7 @@ class PrescriptionRepository implements PrescriptionRepositoryInterface
         }
     }
     
-    public function getById(string $id): ?Prescription
+    public function getUserMedicalRecordAndAllergies(string $id): ?Prescription
     {
         return Prescription::with(['medications', 'patient', 'patient.user'])->find($id);
     }

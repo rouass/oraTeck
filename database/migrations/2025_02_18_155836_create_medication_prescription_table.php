@@ -9,7 +9,6 @@ class CreateMedicationPrescriptionTable extends Migration
     public function up()
     {
         Schema::create('medication_prescription', function (Blueprint $table) {
-            $table->id();
             $table->foreignId('medication_id')->constrained()->onDelete('cascade');
             $table->foreignId('prescription_id')->constrained()->onDelete('cascade');
             $table->string('dosage');
@@ -17,6 +16,7 @@ class CreateMedicationPrescriptionTable extends Migration
             $table->integer('duration');
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
+            $table->unsignedBigInteger('deleted_at')->nullable();
         });
     }
 
@@ -24,5 +24,4 @@ class CreateMedicationPrescriptionTable extends Migration
     {
         Schema::dropIfExists('medication_prescription');
     }
-    
 }

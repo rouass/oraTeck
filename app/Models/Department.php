@@ -33,6 +33,13 @@ class Department extends Model
             ->wherePivot('deleted_at', null);
     }
 
+    public function patients()
+    {
+        return $this->belongsToMany(Patient::class)
+            ->using(DepartmentPatient::class)
+            ->withTimestamps();
+    }
+
     public function getId(): string
     {
         return (string) $this->getAttribute('id');

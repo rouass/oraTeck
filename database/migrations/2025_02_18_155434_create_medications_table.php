@@ -12,23 +12,25 @@ class CreateMedicationsTable extends Migration
             $table->id();
             $table->string('name');
             $table->text('description');
-            $table->unsignedBigInteger('created_at')->nullable();
-            $table->unsignedBigInteger('updated_at')->nullable();
             $table->string('brand_name')->nullable();
             $table->string('generic_name')->nullable();
             $table->string('manufacturer')->nullable();
             $table->string('drug_class')->nullable();
             $table->text('indications')->nullable();
             $table->text('contraindications')->nullable();
-            $table->text('dosage_form')->nullable(); 
+            $table->text('dosage_form')->nullable();
             $table->text('dosage_strength')->nullable();
             $table->text('dosage_instructions')->nullable();
+            $table->string('route')->nullable();
             $table->text('side_effects')->nullable();
             $table->text('warnings')->nullable();
+            $table->text('drug_interactions')->nullable();
             $table->text('storage_instructions')->nullable();
             $table->string('active_ingredients')->nullable();
             $table->boolean('prescription_required')->default(true);
-
+            $table->unsignedBigInteger('created_at')->nullable();
+            $table->unsignedBigInteger('updated_at')->nullable();
+            $table->unsignedBigInteger('deleted_at')->nullable();
         });
     }
 
@@ -36,5 +38,4 @@ class CreateMedicationsTable extends Migration
     {
         Schema::dropIfExists('medications');
     }
-    
 }
