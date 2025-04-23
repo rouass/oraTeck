@@ -41,11 +41,13 @@ class DepartmentDoctor extends Pivot
         $this->setAttribute('is_active', $isActive);
         return $this;
     }
-
     public function softDeleteDepartment(): self
-    {   
-        $this->is_active = false;
+    {
+        $this->setAttribute('is_active', false);
+        $this->save();
+        
         $this->delete();
+        
         return $this;
     }
 

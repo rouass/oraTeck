@@ -1,15 +1,12 @@
 
-@component('mail::message')
+<x-mail::message>
 # {{ $content['subject'] }}
 
 {{ $content['body'] }}
 
-@component('mail::button', ['url' => route($content['button_url'], $content['button_params'])])
-{{ $content['button_text'] }}
-@endcomponent
 
+<x-mail::button :url="$content['button_url']">
 {{ $content['expiration_notice'] }}
-
+</x-mail::button>
 {{ $content['signature'] }}<br>
-{{ $content['signature_name'] }}
-@endcomponent
+</x-mail::message>

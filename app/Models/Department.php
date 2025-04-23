@@ -4,11 +4,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use DateTimeInterface;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Department extends Model
 {
     protected $fillable = ['name', 'block_id'];
-
+    use SoftDeletes;
     public function block()
     {
         return $this->belongsTo(Block::class);

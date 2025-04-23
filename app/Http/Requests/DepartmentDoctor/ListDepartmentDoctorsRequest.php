@@ -17,8 +17,8 @@ class ListDepartmentDoctorsRequest extends BaseRequest
             'per_page' => 'nullable|integer|min:'.config('constants.per_page_min'),
             'page' => 'nullable|integer|min:'.config('constants.page_min'),
             'search' => 'nullable|string',
-            'sort_field' => 'nullable|string|in:speciality,created_at',
-            'sort_direction' => 'nullable|string|in:asc,desc',
+            'sort_field' => 'nullable|string|in:'.implode(',', config('constants.doctor_sort_fields')),
+            'sort_direction' => 'nullable|string|in:'.implode(',', config('constants.sort_directions')),
             'is_active' => 'nullable|boolean'
         ];
     }

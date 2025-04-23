@@ -61,4 +61,14 @@ class DepartmentService
     {
         return $this->departmentRepository->deleteDepartment($id);
     }
+
+    public function getDepartmentDetails(int $id): Model
+    {
+        try {
+            $department = $this->departmentRepository->getDepartmentDetails($id);
+            return $department;
+        } catch (ModelNotFoundException $e) {
+            throw new ModelNotFoundException(trans('messages.admin.department_not_found'));
+        }
+    }
 }

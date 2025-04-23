@@ -9,9 +9,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 class GetPatientController extends Controller
 {
-    public function __construct(
-        private readonly PatientService $service
-    ) {}
+    public function __construct(private readonly PatientService $service)
+    {}
 
     public function __invoke(string $id)
     {

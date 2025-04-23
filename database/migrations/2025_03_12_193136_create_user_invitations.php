@@ -17,7 +17,10 @@ return new class extends Migration
             $table->enum('status', array_values(config('constants.invitation_status')))
                 ->default(config('constants.invitation_status.pending'));
             $table->enum('invitation_type', array_values(config('constants.roles')))->nullable();
-            $table->timestamps();
+            $table->unsignedBigInteger('created_at')->nullable();
+            $table->unsignedBigInteger('updated_at')->nullable();
+            $table->unsignedBigInteger('deleted_at')->nullable();
+
         });
     }
 

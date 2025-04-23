@@ -54,6 +54,11 @@ return [
         'used'    => 'Invitation has already been used',
         'expired' => 'Token has expired',
         'valid'   => 'Token is valid',
+        'subjectResend'     => 'Invitation Resent - Activate Your Account',
+        'body'              => 'You have requested a new invitation. Please click the button below to activate your account.',
+        'button_text'       => 'Activate Now',
+        'expiration_notice' => 'This invitation link will expire in :hours hours.',
+        'signature'         => 'Best regards,',
         ],    
     'doctor' => [
         'department_assigned' => 'Doctor successfully assigned to department',
@@ -70,6 +75,12 @@ return [
 'patient' => [
     'show' => 'Patient details retrieved successfully',
     'list' => 'Patients list retrieved successfully'
+],
+'dosage_retrieved' => 'Medication dosage options retrieved successfully',
+'medication' => [
+    'not_found' => 'Medication not found.',
+    'found' => 'Medication found.',
+    'name_required' => 'Name medication required.',
 ],
 'mark_invitation_expired' =>'mark_invitation_expired'        
 ];

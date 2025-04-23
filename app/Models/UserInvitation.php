@@ -5,9 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use DateTimeInterface;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class UserInvitation extends Model
-{   
+{       
+    use SoftDeletes;
+
     protected $fillable = [
         'email', 'token', 'expires_at', 'status', 'invitation_type'
     ];
@@ -91,4 +94,15 @@ class UserInvitation extends Model
     {
         return $date->getTimestamp();
     }
+
+    public function scopeWithoutTrashed($query)
+    {
+        return $query->whereNull('deleted_at');
+    }
+
+    public function scopeWithTrashed($query)
+    {
+        return $query;
+    }
+
 }

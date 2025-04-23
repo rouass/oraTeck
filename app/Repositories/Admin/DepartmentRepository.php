@@ -60,4 +60,11 @@ class DepartmentRepository implements DepartmentRepositoryInterface
     {
         return $this->model->findOrFail($id); 
     }
+
+    public function getDepartmentDetails(int $id): Model
+    {
+        $department = $this->model->with('block.hospital')->findOrFail($id);
+        return $department;
+    }
+
 }

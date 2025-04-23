@@ -29,17 +29,17 @@ class DoctorDepartmentService
 
     public function removeDoctorFromDepartment(string $doctorId, string $departmentId): bool
     {
-        DB::beginTransaction();
+    DB::beginTransaction();
 
-        try {
-            $result = $this->repository->removeDoctorFromDepartment($doctorId, $departmentId);
-            DB::commit();
-            
-            return $result;
-        } catch (\Exception $e) {
-            DB::rollBack();
-            throw $e;
-        }
+    try {
+        $result = $this->repository->removeDoctorFromDepartment($doctorId, $departmentId);
+        DB::commit();
+        
+        return $result;
+    } catch (\Exception $e) {
+        DB::rollBack();
+        throw $e;
+    }
     }
 
     public function restoreDoctorToDepartment(string $doctorId, string $departmentId): bool
@@ -47,7 +47,7 @@ class DoctorDepartmentService
         DB::beginTransaction();
 
         try {
-            $result = $this->repository->restoreDoctorToDepartment($doctorId, $departmentId);
+            $result =$this->repository->restoreDoctorToDepartment($doctorId, $departmentId);
             DB::commit();
             
             return $result;
