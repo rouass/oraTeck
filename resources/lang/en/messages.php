@@ -92,5 +92,10 @@ return [
     ],
 'access_key_valid' => 'The access key is valid.',
 'access_key_invalid' => 'The access key is invalid.',
-'access_key_validation_failed' => 'Failed to validate the access key.',    
+'access_key_validation_failed' => 'Failed to validate the access key.',   
+
+'document' => [
+        'uploaded' => 'Document uploaded successfully',
+        'upload_failed' => 'Failed to upload document',
+    ],
 ];

@@ -36,6 +36,18 @@ use App\Interfaces\DepartmentPatientRepositoryInterface;
 use App\Repositories\DepartmentPatientRepository;
 use App\Interfaces\DoctorPatientRepositoryInterface;
 use App\Repositories\DoctorPatientRepository;
+use App\Interfaces\DocumentRepositoryInterface;
+use App\Repositories\DocumentRepository;
+use App\Interfaces\ExamServiceInterface;
+use App\Interfaces\ReportServiceInterface;
+use App\Services\ExamService;
+use App\Services\ReportService;
+use App\Interfaces\ReportRepositoryInterface;
+use App\Repositories\ReportRepository;
+use App\Repositories\ExamRepository;
+use App\Interfaces\ExamRepositoryInterface;
+
+
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -63,6 +75,12 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(PatientHospitalRepositoryInterface::class, PatientHospitalRepository::class);
         $this->app->bind(DepartmentPatientRepositoryInterface::class,DepartmentPatientRepository::class);
         $this->app->bind(DoctorPatientRepositoryInterface::class,DoctorPatientRepository::class);
+        $this->app->bind(DocumentRepositoryInterface::class, DocumentRepository::class);
+        $this->app->bind(ReportServiceInterface::class, ReportService::class);
+        $this->app->bind(ExamServiceInterface::class, ExamService::class);
+        $this->app->bind(ReportServiceInterface::class, ReportService::class);
+        $this->app->bind(ReportRepositoryInterface::class, ReportRepository::class);
+        $this->app->bind(ExamRepositoryInterface::class, ExamRepository::class);
 
     }
 }

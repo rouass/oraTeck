@@ -8,10 +8,6 @@ class Exam extends Model
 {
     protected $fillable = ['type','result','document_id','doctor_id','notes'];
 
-    protected $casts = [
-        'performed_at' => 'datetime',
-    ];
-
     public function document()
     {
         return $this->belongsTo(Document::class);

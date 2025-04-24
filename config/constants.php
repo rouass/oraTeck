@@ -63,6 +63,10 @@ return [
         'assistant' => 4,
         'patient' => 5
     ],
+    'document_types' => [
+        'report' => 'report',
+        'exam'   => 'exam',
+    ],
     
     'openfda' => [
         'api_url' => 'https://api.fda.gov/drug/label.json',
