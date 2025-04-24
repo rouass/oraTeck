@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Interfaces;
+
+use App\Models\Doctor;
+use App\Models\Patient;
+
+interface DoctorPatientRepositoryInterface {
+    public function findPatient(string $patientId): ?Patient;
+    public function findDoctor(string $doctorId): ?Doctor;
+    public function isDoctorAssignedToPatient(string $patientId, string $doctorId): bool;
+    public function assignDoctorToPatient(string $patientId, string $doctorId, bool $isActive): bool;
+    public function updateDoctorPatientAssignment(string $patientId, string $doctorId, bool $isActive): bool;
+}

@@ -11,6 +11,7 @@ use App\Http\Controllers\Patient\{
     ValidateAccessKeyController
 };
 use App\Http\Controllers\PatientDepartment\RegisterPatientToDepartmentController;
+use App\Http\Controllers\DoctorPatient\AssignDoctorToPatientController;
 use \App\Http\Middleware\AdminMiddleware;
 
 Route::prefix('/patient')->middleware(AdminMiddleware::class)->group(function () {
@@ -22,4 +23,5 @@ Route::prefix('/patient')->middleware(AdminMiddleware::class)->group(function ()
     Route::get('/{patientId}/hospitalRegistrations', ShowPatientHospitalRegistrationsController::class)->name('patients.registrations');
     Route::post('/access-key/generate', GenerateAccessKeyController::class);
     Route::post('/access-key/validate', ValidateAccessKeyController::class);
+    Route::post('{patient_id}/doctors/{doctor_id}/assign', AssignDoctorToPatientController::class)->name('api.patients.doctors.assign');
 });

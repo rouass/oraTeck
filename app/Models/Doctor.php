@@ -33,8 +33,7 @@ class Doctor extends Model {
     public function patients()
     {
         return $this->belongsToMany(Patient::class, 'doctor_patient')
-            ->withPivot(['assigned_at', 'is_active'])
-            ->withTimestamps();
+            ->withPivot(['is_active']);
     }
 
     public function accessLogs()

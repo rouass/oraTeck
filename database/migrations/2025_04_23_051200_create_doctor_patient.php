@@ -11,7 +11,6 @@ return new class extends Migration
         Schema::create('doctor_patient', function (Blueprint $table) {
             $table->unsignedBigInteger('doctor_id');
             $table->unsignedBigInteger('patient_id');
-            $table->unsignedBigInteger('assigned_at');
             $table->boolean('is_active')->default(true);
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();

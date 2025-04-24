@@ -42,4 +42,10 @@ class DoctorRepository implements DoctorRepositoryInterface
             ->sort($sort_field, $sort_direction)
             ->paginate($per_page, ['*'], 'page', $page);
     }
+
+    public function findById(string $id): ?Doctor
+    {
+        $doctor = $this->model->find($id);
+        return $doctor;
+    }
 }

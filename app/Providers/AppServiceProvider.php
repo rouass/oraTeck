@@ -34,6 +34,8 @@ use App\Interfaces\PatientHospital\PatientHospitalRepositoryInterface;
 use App\Repositories\PatientHospitalRepository;
 use App\Interfaces\DepartmentPatientRepositoryInterface;
 use App\Repositories\DepartmentPatientRepository;
+use App\Interfaces\DoctorPatientRepositoryInterface;
+use App\Repositories\DoctorPatientRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -60,5 +62,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(PrescriptionRepositoryInterface::class, PrescriptionRepository::class);
         $this->app->bind(PatientHospitalRepositoryInterface::class, PatientHospitalRepository::class);
         $this->app->bind(DepartmentPatientRepositoryInterface::class,DepartmentPatientRepository::class);
+        $this->app->bind(DoctorPatientRepositoryInterface::class,DoctorPatientRepository::class);
+
     }
 }
