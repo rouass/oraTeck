@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Interfaces;
+namespace App\Interfaces\Exam;
 
 use App\Models\Exam;
 use Illuminate\Http\UploadedFile;

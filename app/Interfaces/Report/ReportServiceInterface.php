@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Interfaces;
+namespace App\Interfaces\Report;
 
 use App\Models\Report;
 use Illuminate\Http\UploadedFile;

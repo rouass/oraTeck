@@ -2,7 +2,7 @@
 
 namespace App\Repositories;
 
-use App\Interfaces\ExamRepositoryInterface;
+use App\Interfaces\Exam\ExamRepositoryInterface;
 use App\Models\Document;
 use App\Models\Exam;
 use Illuminate\Http\UploadedFile;

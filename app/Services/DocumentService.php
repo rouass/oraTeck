@@ -3,8 +3,8 @@
 namespace App\Services;
 
 use App\Interfaces\DocumentRepositoryInterface;
-use App\Interfaces\ExamServiceInterface;
-use App\Interfaces\ReportServiceInterface;
+use App\Interfaces\Exam\ExamServiceInterface;
+use App\Interfaces\Report\ReportServiceInterface;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;

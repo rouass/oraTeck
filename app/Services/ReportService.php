@@ -2,8 +2,8 @@
 
 namespace App\Services;
 
-use App\Interfaces\ReportRepositoryInterface;
-use App\Interfaces\ReportServiceInterface;
+use App\Interfaces\Report\ReportRepositoryInterface;
+use App\Interfaces\Report\ReportServiceInterface;
 use App\Models\Report;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\UploadedFile;

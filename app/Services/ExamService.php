@@ -2,8 +2,8 @@
 
 namespace App\Services;
 
-use App\Interfaces\ExamRepositoryInterface;
-use App\Interfaces\ExamServiceInterface;
+use App\Interfaces\Exam\ExamRepositoryInterface;
+use App\Interfaces\Exam\ExamServiceInterface;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use \App\Models\Exam;

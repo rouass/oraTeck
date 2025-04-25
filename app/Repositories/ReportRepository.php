@@ -2,7 +2,7 @@
 
 namespace App\Repositories;
 
-use App\Interfaces\ReportRepositoryInterface;
+use App\Interfaces\Report\ReportRepositoryInterface;
 use App\Models\Document;
 use App\Models\Report;
 use Illuminate\Http\UploadedFile;
