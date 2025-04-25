@@ -50,6 +50,10 @@ use App\Interfaces\Doctor\DoctorPatientRepositoryInterface;
 use App\Interfaces\Doctor\DoctorPatientServiceInterface;
 use App\Repositories\DoctorPatientRepository;
 use App\Services\DoctorPatientService;
+use App\Interfaces\Doctor\PatientMedicalRecordRepositoryInterface;
+use App\Repositories\PatientMedicalRecordRepository;
+use App\Interfaces\Doctor\PatientMedicalRecordServiceInterface;
+use App\Services\PatientMedicalRecordService;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -85,6 +89,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(TransferRecordRepositoryInterface::class, TransferRecordRepository::class);
         $this->app->bind(DoctorPatientRepositoryInterface::class, DoctorPatientRepository::class);
         $this->app->bind(DoctorPatientServiceInterface::class, DoctorPatientService::class);
-
+        $this->app->bind(PatientMedicalRecordRepositoryInterface::class, PatientMedicalRecordRepository::class);
+        $this->app->bind(PatientMedicalRecordServiceInterface::class, PatientMedicalRecordService::class);
     }
 }

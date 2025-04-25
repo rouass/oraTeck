@@ -9,6 +9,7 @@ use App\Models\Doctor;
 use App\Models\Patient;
 use Illuminate\Support\Facades\DB;
 use Exception;
+use App\Http\Resources\PatientDetailsResource;
 
 class DoctorPatientRepository implements DoctorPatientRepositoryInterface 
 {
@@ -100,6 +101,7 @@ class DoctorPatientRepository implements DoctorPatientRepositoryInterface
         
         return $query->paginate($perPage, ['*'], 'page', $page);
     }
+    
     public function getPatientDetails(int $patientId)
     {
         $patient = Patient::with(['user', 'hospitals', 'departments', 'allergies'])->findOrFail($patientId);
