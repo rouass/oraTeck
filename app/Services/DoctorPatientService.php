@@ -2,12 +2,13 @@
 
 namespace App\Services;
 
-use App\Interfaces\DoctorPatientRepositoryInterface;
+use App\Interfaces\Doctor\DoctorPatientRepositoryInterface;
+use App\Interfaces\Doctor\DoctorPatientServiceInterface;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Exception;
 
-class DoctorPatientService {
+class DoctorPatientService implements DoctorPatientServiceInterface {
     public function __construct(private readonly DoctorPatientRepositoryInterface $doctorPatientRepository)
     {}
     
@@ -54,5 +55,20 @@ class DoctorPatientService {
             DB::rollBack();
             throw $e;
         }
+    }
+    
+    public function listDoctorPatients(int $doctorId,?string $search,int $perPage,int $page,?string $sortField,?string $sortDirection)
+    {
+        return $this->doctorPatientRepository->listDoctorPatients($doctorId,$search,$perPage,$page,$sortField,$sortDirection);
+    }
+    
+    public function isDoctorAssignedToPatient(string $patientId, string $doctorId): bool
+    {
+        return $this->doctorPatientRepository->isDoctorAssignedToPatient($patientId, $doctorId);
+    }
+    
+    public function getPatientDetails(int $patientId)
+    {
+        return $this->doctorPatientRepository->getPatientDetails($patientId);
     }
 }

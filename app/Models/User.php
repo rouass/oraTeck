@@ -10,17 +10,25 @@ use Laravel\Passport\HasApiTokens;
 use DateTimeInterface;
 use App\Notifications\ResetPassword;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
-class User extends Authenticatable
-{
+
+class User extends Authenticatable {
+
+    use SoftDeletes;
     use HasFactory, Notifiable, HasApiTokens;
 
-    protected $fillable = [
-        'first_name','last_name','email','password','date_of_birth','phone_number' , 'role'
-    ];
+    const ROLE_ADMIN = 1;
+    const ROLE_CHIEF_DOCTOR = 2;
+    const ROLE_DOCTOR = 3;
+    const ROLE_ASSISTANT = 4;
+    const ROLE_PATIENT = 5;
+
+    protected $fillable = ['first_name','last_name','email','password','date_of_birth','phone_number','role'];
 
     protected $casts = [
         'password' => 'hashed',
+        'role' => 'integer',
     ];
 
     protected $hidden = [
@@ -28,11 +36,10 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    public function medecin(): HasOne
+    public function doctor()
     {
         return $this->hasOne(Doctor::class);
     }
-
     public function patient(): HasOne
     {
         return $this->hasOne(Patient::class);
@@ -55,12 +62,12 @@ class User extends Authenticatable
 
     public function profile()
     {
-        return match ($this->role) {
-            'medecin' => $this->medecin,
-            'patient' => $this->patient,
-            'assistant' => $this->assistant,
-            'admin' => $this->admin,
-            'chief_doctor' => $this->chiefDoctor,
+        return match ((int)$this->role) {
+            self::ROLE_DOCTOR => $this->medecin,
+            self::ROLE_PATIENT => $this->patient,
+            self::ROLE_ASSISTANT => $this->assistant,
+            self::ROLE_ADMIN => $this->admin,
+            self::ROLE_CHIEF_DOCTOR => $this->chiefDoctor,
             default => null
         };
     }
@@ -118,6 +125,22 @@ class User extends Authenticatable
     {
         $this->attributes['phone_number'] = $phone;
         return $this;
+    }
+    
+    public function getRole(): int
+    {
+        return (int)$this->attributes['role'];
+    }
+    
+    public function setRole(int $role): self
+    {
+        $this->attributes['role'] = $role;
+        return $this;
+    }
+    
+    public function getFullName(): string
+    {
+        return $this->first_name . ' ' . $this->last_name;
     }
     
     public function sendPasswordResetNotification($token)

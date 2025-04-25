@@ -2,39 +2,35 @@
 
 namespace App\Repositories;
 
-use App\Interfaces\DoctorRepositoryInterface;
+use App\Interfaces\Doctor\DoctorPatientRepositoryInterface;
 use App\Interfaces\PatientRepositoryInterface;
-use App\Interfaces\DoctorPatientRepositoryInterface;
+use App\Interfaces\DoctorRepositoryInterface;
 use App\Models\Doctor;
 use App\Models\Patient;
 use Illuminate\Support\Facades\DB;
 use Exception;
 
-class DoctorPatientRepository implements DoctorPatientRepositoryInterface {
-    public function __construct(private readonly PatientRepositoryInterface $patientRepository,private readonly DoctorRepositoryInterface $doctorRepository)
-    {}
+class DoctorPatientRepository implements DoctorPatientRepositoryInterface 
+{
+    public function __construct( private readonly PatientRepositoryInterface $patientRepository, private readonly DoctorRepositoryInterface $doctorRepository ) {}
     
     public function findPatient(string $patientId): ?Patient
     {
-        $patient = $this->patientRepository->findById($patientId);
-        return $patient;
+        return $this->patientRepository->findById($patientId);
     }
     
     public function findDoctor(string $doctorId): ?Doctor
     {
-        $doctor = $this->doctorRepository->findById($doctorId);
-        return $doctor;
+        return $this->doctorRepository->findById($doctorId);
     }
     
     public function isDoctorAssignedToPatient(string $patientId, string $doctorId): bool
     {
-        $exists = DB::table('doctor_patient')
+        return DB::table('doctor_patient')
             ->where('patient_id', $patientId)
             ->where('doctor_id', $doctorId)
             ->whereNull('deleted_at')
             ->exists();
-
-            return $exists;
     }
     
     public function assignDoctorToPatient(string $patientId, string $doctorId, bool $isActive): bool
@@ -61,14 +57,13 @@ class DoctorPatientRepository implements DoctorPatientRepositoryInterface {
     public function updateDoctorPatientAssignment(string $patientId, string $doctorId, bool $isActive): bool
     {
         $patient = $this->findPatient($patientId);
-        
         if (!$patient) {
             return false;
         }
-        
         try {
-            $affected = $patient->doctors()->updateExistingPivot($doctorId, [
+            $patient->doctors()->updateExistingPivot($doctorId, [
                 'is_active' => $isActive,
+                'updated_at' => now()
             ]);
 
             return true;
@@ -76,4 +71,39 @@ class DoctorPatientRepository implements DoctorPatientRepositoryInterface {
             return false;
         }
     }
+    
+    public function listDoctorPatients(int $doctorId, ?string $search, int $perPage, int $page, ?string $sortField, ?string $sortDirection)
+    {
+        $query = Patient::whereHas('doctors', function ($query) use ($doctorId) {
+            $query->where('doctor_id', $doctorId);
+        });
+        
+        if ($search) {
+            $query->whereHas('user', function ($query) use ($search) {
+                $query->where('first_name', 'LIKE', "%{$search}%")
+                      ->orWhere('last_name', 'LIKE', "%{$search}%")
+                      ->orWhere('email', 'LIKE', "%{$search}%");
+            });
+        }
+        
+        $sortField = $sortField ;
+        $sortDirection = $sortDirection;
+        
+        if ($sortField === 'name') {
+            $query->join('users', 'patients.user_id', '=', 'users.id')
+                  ->orderBy('users.first_name', $sortDirection)
+                  ->orderBy('users.last_name', $sortDirection)
+                  ->select('patients.*');
+        } else {
+            $query->orderBy($sortField, $sortDirection);
+        }
+        
+        return $query->paginate($perPage, ['*'], 'page', $page);
+    }
+    public function getPatientDetails(int $patientId)
+    {
+        $patient = Patient::with(['user', 'hospitals', 'departments', 'allergies'])->findOrFail($patientId);
+        return new PatientDetailsResource($patient);
+    }
+    
 }

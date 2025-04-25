@@ -14,7 +14,7 @@ use App\Http\Controllers\Prescription\CreatePrescriptionController;
 
 Route::prefix('auth')->group(function ()
     {
-        Route::post('/login', LoginController::class);
+        Route::post('/login', LoginController::class)->name('login');;
         Route::post('/logout', LogoutController::class)->middleware(AuthenticateMiddleware::class);
         Route::post('/refresh-token', RefreshTokenController::class);
     });

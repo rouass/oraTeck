@@ -34,8 +34,6 @@ use App\Interfaces\PatientHospital\PatientHospitalRepositoryInterface;
 use App\Repositories\PatientHospitalRepository;
 use App\Interfaces\DepartmentPatientRepositoryInterface;
 use App\Repositories\DepartmentPatientRepository;
-use App\Interfaces\DoctorPatientRepositoryInterface;
-use App\Repositories\DoctorPatientRepository;
 use App\Interfaces\DocumentRepositoryInterface;
 use App\Repositories\DocumentRepository;
 use App\Interfaces\Exam\ExamServiceInterface;
@@ -48,8 +46,10 @@ use App\Repositories\ExamRepository;
 use App\Interfaces\Exam\ExamRepositoryInterface;
 use App\Interfaces\TransferRecordRepositoryInterface;
 use App\Repositories\TransferRecordRepository;
-
-
+use App\Interfaces\Doctor\DoctorPatientRepositoryInterface;
+use App\Interfaces\Doctor\DoctorPatientServiceInterface;
+use App\Repositories\DoctorPatientRepository;
+use App\Services\DoctorPatientService;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -76,7 +76,6 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(PrescriptionRepositoryInterface::class, PrescriptionRepository::class);
         $this->app->bind(PatientHospitalRepositoryInterface::class, PatientHospitalRepository::class);
         $this->app->bind(DepartmentPatientRepositoryInterface::class,DepartmentPatientRepository::class);
-        $this->app->bind(DoctorPatientRepositoryInterface::class,DoctorPatientRepository::class);
         $this->app->bind(DocumentRepositoryInterface::class, DocumentRepository::class);
         $this->app->bind(ReportServiceInterface::class, ReportService::class);
         $this->app->bind(ExamServiceInterface::class, ExamService::class);
@@ -84,5 +83,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(ReportRepositoryInterface::class, ReportRepository::class);
         $this->app->bind(ExamRepositoryInterface::class, ExamRepository::class);
         $this->app->bind(TransferRecordRepositoryInterface::class, TransferRecordRepository::class);
+        $this->app->bind(DoctorPatientRepositoryInterface::class, DoctorPatientRepository::class);
+        $this->app->bind(DoctorPatientServiceInterface::class, DoctorPatientService::class);
+
     }
 }
