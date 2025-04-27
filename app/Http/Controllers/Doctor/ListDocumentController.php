@@ -10,7 +10,7 @@ use App\Classes\ApiResponseClass;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
-class LisDocumenttController extends Controller
+class ListDocumentController extends Controller
 {
     public function __construct(private readonly PatientMedicalRecordServiceInterface $medicalRecordService)
     {}

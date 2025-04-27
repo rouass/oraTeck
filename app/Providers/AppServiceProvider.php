@@ -54,6 +54,8 @@ use App\Interfaces\Doctor\PatientMedicalRecordRepositoryInterface;
 use App\Repositories\PatientMedicalRecordRepository;
 use App\Interfaces\Doctor\PatientMedicalRecordServiceInterface;
 use App\Services\PatientMedicalRecordService;
+use App\Interfaces\DocumentViewInterface;
+use App\Services\DocumentService;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -91,5 +93,6 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(DoctorPatientServiceInterface::class, DoctorPatientService::class);
         $this->app->bind(PatientMedicalRecordRepositoryInterface::class, PatientMedicalRecordRepository::class);
         $this->app->bind(PatientMedicalRecordServiceInterface::class, PatientMedicalRecordService::class);
+        $this->app->bind(DocumentViewInterface::class, DocumentService::class);
     }
 }

@@ -11,9 +11,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 class ViewDocumentController extends Controller
 {
-    public function __construct(
-        private readonly PatientMedicalRecordServiceInterface $medicalRecordService
-    ) {}
+    public function __construct(private readonly PatientMedicalRecordServiceInterface $medicalRecordService)
+    {}
 
     public function __invoke(int $documentId): JsonResponse
     {
