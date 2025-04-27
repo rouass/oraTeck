@@ -21,15 +21,7 @@ class PatientSearchRepository implements PatientSearchRepositoryInterface
         });
         
         if ($search) {
-            $query->where(function($q) use ($search) {
-                $q->whereHas('user', function($subQ) use ($search) {
-                    $subQ->where('first_name', 'LIKE', "%{$search}%")
-                        ->orWhere('last_name', 'LIKE', "%{$search}%")
-                        ->orWhere('email', 'LIKE', "%{$search}%")
-                        ->orWhere('phone_number', 'LIKE', "%{$search}%");
-                })
-                ->orWhere('access_key', 'LIKE', "%{$search}%");
-            });
+            $query->search($search);
         }
         
         if ($sortField === 'name') {
@@ -46,11 +38,15 @@ class PatientSearchRepository implements PatientSearchRepositoryInterface
     
     public function findByIdentifier(string $identifier)
     {
-        return $this->patient->where('access_key', $identifier)
-            ->orWhereHas('user', function($q) use ($identifier) {
+        $patient = $this->patient->byAccessKey($identifier)->first();
+        
+        if (!$patient) {
+            $patient = $this->patient->whereHas('user', function($q) use ($identifier) {
                 $q->where('cin', $identifier);
-            })
-            ->first();
+            })->first();
+        }
+        
+        return $patient;
     }
     
     public function isPatientInDepartment(string $patientId, int $departmentId): bool
@@ -73,8 +69,8 @@ class PatientSearchRepository implements PatientSearchRepositoryInterface
         }
         
         return [
-            'id' => $patient->id,
-            'name' => $patient->user->first_name . ' ' . $patient->user->last_name,
+            'id' => $patient->getId(),
+            'name' => $patient->getFullNameAttribute(),
             'message' => trans('messages.patient.not_in_department_limited_info')
         ];
     }
