@@ -4,17 +4,14 @@ namespace App\Services;
 
 use App\Interfaces\PatientRepositoryInterface;
 use App\Interfaces\Admin\HospitalRepositoryInterface;
-use App\Interfaces\PatientHospital\PatientHospitalRepositoryInterface; 
 use Illuminate\Pagination\LengthAwarePaginator;
 
-class PatientService {
-    public function __construct(private readonly PatientRepositoryInterface $repository,private readonly HospitalRepositoryInterface $hospitalRepository,private readonly PatientHospitalRepositoryInterface $patientHospitalRepository)
-    {}
-    
-    public function getPatientMedicalRecordAndAllergies(string $id)
-    {
-        return $this->repository->getUserMedicalRecordAndAllergies($id);
-    }
+class PatientService
+{
+    public function __construct(
+        private readonly PatientRepositoryInterface $repository,
+        private readonly HospitalRepositoryInterface $hospitalRepository
+    ) {}
     
     public function listPatients(?string $search, int $perPage, int $page, ?string $sortField, ?string $sortDirection)
     {
@@ -23,6 +20,8 @@ class PatientService {
     
     public function createPatient(array $data)
     {
+        $data['role'] = config('constants.roles.patient');
+        
         $patient = $this->repository->create($data);
         
         $medicalRecord = $this->repository->createMedicalRecord(
@@ -33,22 +32,22 @@ class PatientService {
         
         $patient = $this->repository->updatePatientMedicalRecordId($patient->id, $medicalRecord->id);
         
-        $this->patientHospitalRepository->registerPatientToHospital($patient->id, $data['hospital_id']);
+        $this->repository->registerToHospital($patient->id, $data['hospital_id']);
+        
+        if (!empty($data['department_id'])) {
+            $this->registerPatientToDepartment($patient->id, $data['department_id']);
+        }
         
         return $patient;
     }
-
-    public function getGeneralInfoById(int $id): ?array
-    {
-      return  $this->repository->getGeneralInfoById($id);
-    }
-
-    public function getPatientHospitalRegistrations(int $patientId)
-    {
-        return $this->repository->getHospitalRegistrationsById($patientId);
-    }
+    
     public function generateAccessKey(int $patientId): array
     {
+        $departmentId = getAuthenticatedUser('api')->assistant->department_id;
+        if (!$this->repository->isPatientInDepartment($patientId, $departmentId)) {
+            throw new \Exception(trans('messages.patient.not_in_department'));
+        }
+        
         $accessKey = $this->repository->generateAccessKey($patientId);
         
         return [
@@ -56,27 +55,26 @@ class PatientService {
             'expiry' => now()->addMonth()->timestamp
         ];
     }
-
-    public function validateAccessKey(string $accessKey): array
-{
-    $isValid = $this->repository->validateAccessKey($accessKey);
     
-    if (!$isValid) {
+    public function validateAccessKey(string $accessKey): array {
+        $isValid = $this->repository->validateAccessKey($accessKey);
+        
+        if (!$isValid) {
+            return [
+                'valid' => false,
+                'message' => trans("messages.invalid_expired_access_key")
+            ];
+        }
+        
+        $patient = $this->repository->findByAccessKey($accessKey);
+        
         return [
-            'valid' => false,
-            'message' => trans("messages.invalid_expired_access_key")
+            'valid' => true,
+            'patient' => [
+                'id' => $patient->getId(),
+                'name' => $patient->getFullNameAttribute(),
+                'expiry' => $patient->access_key_expiry
+            ]
         ];
     }
-    
-    $patient = $this->repository->findByAccessKey($accessKey);
-    
-    return [
-        'valid' => true,
-        'patient' => [
-            'id' => $patient->getId(),
-            'name' => $patient->getFullNameAttribute(),
-            'expiry' => $patient->access_key_expiry
-        ]
-    ];
-}
 }

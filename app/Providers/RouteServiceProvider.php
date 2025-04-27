@@ -24,6 +24,8 @@ class RouteServiceProvider extends ServiceProvider
                 $this->loadRoutesFrom(base_path('routes/prescription.php'));
                 $this->loadRoutesFrom(base_path('routes/patientHospital.php'));
                 $this->loadRoutesFrom(base_path('routes/medicalRecord.php'));
+                $this->loadRoutesFrom(base_path('routes/assitantPatientManagement.php'));
+
             });
     }
 }

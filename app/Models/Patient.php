@@ -170,6 +170,11 @@ class Patient extends Model {
         $this->attributes['access_key'] = $value;
     }
 
+    public function isRegisteredAtHospital($hospitalId)
+    {
+        return $this->hospitals()->where('hospital_id', $hospitalId)->exists();
+    }
+
     protected $dateFormat = 'U';
     
     protected function serializeDate(DateTimeInterface $date): int|string

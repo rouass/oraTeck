@@ -2,33 +2,34 @@
 
 namespace App\Services;
 
-use App\Interfaces\PatientDepartmentRegistrationServiceInterface;
 use App\Interfaces\DepartmentPatientRepositoryInterface;
 use App\Interfaces\PatientRepositoryInterface;
 use App\Repositories\Admin\DepartmentRepository;
-use App\Exceptions\PatientNotRegisteredToHospitalException;
-use App\Exceptions\PatientAlreadyRegisteredToDepartmentException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
-class PatientDepartmentService implements PatientDepartmentRegistrationServiceInterface
+class PatientDepartmentService
 {
     public function __construct(
         private readonly DepartmentPatientRepositoryInterface $departmentPatientRepository,
         private readonly PatientRepositoryInterface $patientRepository,
         private readonly DepartmentRepository $departmentRepository
     ) {}
-
-    public function registerPatientToDepartment(int $patientId, int $departmentId): array
+    
+    public function registerPatientToDepartment(int $patientId, int $departmentId, string $accessKey): array
     {
+        $patient = $this->patientRepository->findById($patientId);
+        if (!$patient || $patient->access_key !== $accessKey) {
+            throw new \Exception(trans('messages.invalid_access_key'));
+        }
+        
         $this->validateRegistration($patientId, $departmentId);
         
         $this->departmentPatientRepository->registerPatientToDepartment($patientId, $departmentId);
         
-        $departments = $this->departmentPatientRepository->getDepartmentsByPatientId($patientId);
-        
         return [
-            'patient' => $this->patientRepository->findById($patientId),
-            'departments' => $departments
+            'patient_id' => $patientId,
+            'department_id' => $departmentId,
+            'status' => 'registered'
         ];
     }
     
@@ -36,8 +37,14 @@ class PatientDepartmentService implements PatientDepartmentRegistrationServiceIn
     {
         try {
             $patient = $this->patientRepository->findById($patientId);
+            if (!$patient) {
+                throw new ModelNotFoundException(trans('messages.patient.not_found'));
+            }
             
             $department = $this->departmentRepository->getDepartmentById($departmentId);
+            if (!$department) {
+                throw new ModelNotFoundException(trans('messages.department.not_found'));
+            }
             
             $hospitalId = $department->block->hospital_id;
             

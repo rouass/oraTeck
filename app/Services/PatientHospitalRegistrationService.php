@@ -2,23 +2,24 @@
 
 namespace App\Services;
 
-use App\Interfaces\PatientHospital\PatientHospitalRepositoryInterface;
 use App\Interfaces\PatientRepositoryInterface;
 use App\Interfaces\Admin\HospitalRepositoryInterface;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
-class PatientHospitalRegistrationService implements PatientHospitalRepositoryInterface {
-    private PatientRepositoryInterface $patientRepository;
-    private HospitalRepositoryInterface $hospitalRepository;
+class PatientHospitalRegistrationService
+{
+    public function __construct(
+        private readonly PatientRepositoryInterface $patientRepository,
+        private readonly HospitalRepositoryInterface $hospitalRepository
+    ) {}
     
-    public function __construct(PatientRepositoryInterface $patientRepository,HospitalRepositoryInterface $hospitalRepository)
+    public function registerPatientToHospital(int $patientId, int $hospitalId, string $accessKey): array
     {
-        $this->patientRepository = $patientRepository;
-        $this->hospitalRepository = $hospitalRepository;
-    }
-    
-    public function registerPatientToHospital(int $patientId, int $hospitalId): array {
         $patient = $this->patientRepository->findById($patientId);
+        if (!$patient || $patient->access_key !== $accessKey) {
+            throw new \Exception(trans('messages.invalid_access_key'));
+        }
+        
         if (!$patient) {
             throw new ModelNotFoundException(trans('messages.patient.not_found'));
         }
@@ -37,6 +38,7 @@ class PatientHospitalRegistrationService implements PatientHospitalRepositoryInt
         return [
             'patient_id' => $patientId,
             'hospital_id' => $hospitalId,
+            'status' => 'registered'
         ];
     }
 }

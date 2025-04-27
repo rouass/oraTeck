@@ -100,15 +100,7 @@ class PatientRepository implements PatientRepositoryInterface {
         return true;
     }
 
-    public function getGeneralInfoById(int $id)
-    {
-        $patient = $this->patient->select(['id', 'user_id', 'gender', 'blood_group', 'emergency_contact_name', 'emergency_contact_phone'])
-        ->where('id', $id)
-        ->with(['user:id,first_name,last_name,email,phone_number'])
-        ->first();
-            
-        return $patient;
-    }
+    
 
     public function getHospitalRegistrationsById(int $patientId)
     {
