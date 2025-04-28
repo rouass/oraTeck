@@ -9,6 +9,7 @@ use Carbon\Carbon;
 use App\Models\Assistant;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class AppointmentService implements AppointmentServiceInterface {
     protected $repository;
@@ -32,7 +33,7 @@ class AppointmentService implements AppointmentServiceInterface {
         return $this->repository->getAppointmentById($id);
     }
     
-    public function createAppointment(int $patientId, int $doctorId, string $dateHour, string $reason, ?string $notes , ?string $status, ?int $departmentId , ?int $assistantId )
+    public function createAppointment(int $patientId, int $doctorId, string $dateHour, string $reason, ?string $notes = null, ?string $status = 'scheduled', ?int $departmentId = null, ?int $assistantId = null)
     {
         if (!$assistantId) {
             throw new \Exception(trans('messages.appointment.assistant_not_found'),Response::HTTP_BAD_REQUEST);
@@ -68,12 +69,21 @@ class AppointmentService implements AppointmentServiceInterface {
             throw new \Exception(trans('messages.appointment.patient_not_in_department'),Response::HTTP_FORBIDDEN);
         }
         
-        $appointmentData = ['patient_id' => $patientId,'doctor_id' => $doctorId,'date_hour' => $dateHour,'reason' => $reason,'notes' => $notes,'status' => $status ?: 'scheduled','department_id' => $departmentId,'created_by' => $assistantId ];
+        $appointmentData = [
+            'patient_id' => $patientId,
+            'doctor_id' => $doctorId,
+            'date_hour' => $dateHour,
+            'reason' => $reason,
+            'notes' => $notes,
+            'status' => $status ?: 'scheduled',
+            'department_id' => $departmentId,
+            'created_by' => $assistantId
+        ];
         
         return $this->repository->createAppointment($appointmentData);
     }
     
-    public function updateAppointment(int $id, int $departmentId, ?int $doctorId , ?string $dateHour , ?string $reason , ?string $notes , ?string $status ,?int $assistantId )
+    public function updateAppointment(int $id, int $departmentId, ?int $doctorId = null, ?string $dateHour = null, ?string $reason = null, ?string $notes = null, ?string $status = null,?int $assistantId = null)
     {
         if (!$assistantId) {
             throw new \Exception(trans('messages.appointment.assistant_not_found'),Response::HTTP_BAD_REQUEST);
@@ -104,13 +114,13 @@ class AppointmentService implements AppointmentServiceInterface {
         }
         
         $appointmentData = [];
-        
+
             $appointmentData['doctor_id'] = $doctorId;
             $appointmentData['date_hour'] = $dateHour;
             $appointmentData['reason'] = $reason;
             $appointmentData['notes'] = $notes;
             $appointmentData['status'] = $status;
-        
+    
         return $this->repository->updateAppointment($id, $appointmentData);
     }
     
@@ -140,4 +150,10 @@ class AppointmentService implements AppointmentServiceInterface {
         
         return $this->repository->deleteAppointment($id);
     }
+
+    public function getDoctorAppointments(int $doctorId,?string $dateStart,?string $dateEnd  ,?string $status   ,int $perPage,int $page): LengthAwarePaginator
+    {
+        return $this->repository->getDoctorAppointments( $doctorId, $dateStart, $dateEnd, $status, $perPage, $page );
+    }
+
 }

@@ -2,6 +2,8 @@
 
 namespace App\Interfaces\Appointment;
 
+use Illuminate\Pagination\LengthAwarePaginator;
+
 interface AppointmentRepositoryInterface
 {
     public function getDepartmentAppointments(int $departmentId, array $filters = []);
@@ -12,4 +14,5 @@ interface AppointmentRepositoryInterface
     public function checkDoctorBelongsToDepartment(int $doctorId, int $departmentId): bool;
     public function checkPatientBelongsToDepartment(int $patientId, int $departmentId): bool;
     public function checkAppointmentBelongsToDepartment(int $appointmentId, int $departmentId): bool;
+    public function getDoctorAppointments(int $doctorId,?string $dateStart = null,?string $dateEnd  = null,?string $status    = null,int $perPage  ,int $page  ): LengthAwarePaginator;
 }

@@ -16,6 +16,9 @@ use \App\Http\Middleware\AdminMiddleware;
 use \App\Http\Middleware\DoctorMiddleware;
 use  App\Http\Middleware\VerifyDocumentAccess;
 
+use App\Http\Controllers\Doctor\GetDoctorAppointmentsController;
+use App\Http\Controllers\Document\UploadMedicalRecordDocumentController;
+
 Route::prefix('/doctor')->middleware(AdminMiddleware::class)->group(function () {
     Route::post('/invite', InviteDoctorController::class)->name('doctor.invite.accept');
     Route::get('/', GetDoctorsController::class);
@@ -32,4 +35,7 @@ Route::prefix('doctor')->middleware(DoctorMiddleware::class)->group(function () 
     
     Route::get('documents/{documentId}', ViewDocumentController::class)->middleware(VerifyDocumentAccess::class);
     Route::get('documents/{documentId}/stream', StreamDocumentController::class)->middleware(VerifyDocumentAccess::class)->name('documents.stream');
+    Route::get('/appointments', GetDoctorAppointmentsController::class)->name('doctor.appointments.list');
 });
+
+Route::post('/medical-records/{record_id}/documents', UploadMedicalRecordDocumentController::class);

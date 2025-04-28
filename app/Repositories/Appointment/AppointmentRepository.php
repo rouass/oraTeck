@@ -9,6 +9,7 @@ use App\Interfaces\Appointment\AppointmentRepositoryInterface;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Log;
 
 class AppointmentRepository implements AppointmentRepositoryInterface
 {
@@ -88,5 +89,24 @@ class AppointmentRepository implements AppointmentRepositoryInterface
             ->where('id', $appointmentId)
             ->where('department_id', $departmentId)
             ->exists();
+    }
+    public function getDoctorAppointments(int $doctorId,?string $dateStart = null,?string $dateEnd   = null,?string $status = null,int $perPage,int $page): LengthAwarePaginator
+    {
+        $query = $this->model->where('doctor_id', $doctorId);
+
+        if ($dateStart) {
+            $query->where('date_hour', '>=', Carbon::parse($dateStart)->startOfDay());
+        }
+        if ($dateEnd) {
+            $query->where('date_hour', '<=', Carbon::parse($dateEnd)->endOfDay());
+        }
+        if ($status) {
+            $query->where('status', $status);
+        }
+
+        return $query
+            ->with(['patient.user', 'department'])
+            ->orderBy('date_hour', 'asc')
+            ->paginate($perPage, ['*'], 'page', $page);
     }
 }
