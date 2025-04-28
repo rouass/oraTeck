@@ -41,4 +41,18 @@ class DepartmentPatientRepository implements DepartmentPatientRepositoryInterfac
         $patient = $this->patient->findOrFail($patientId);
         return $patient->departments()->get();
     }
+    
+    public function getDepartmentById(int $id)
+    {
+        return $this->department->findOrFail($id);
+    }
+    
+    public function getDepartmentPatients(int $departmentId)
+    {
+        return $this->patient->with('user')
+            ->whereHas('departments', function($query) use ($departmentId) {
+                $query->where('department_id', $departmentId);
+            })
+            ->get();
+    }
 }

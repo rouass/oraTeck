@@ -61,4 +61,14 @@ class PatientDepartmentService
             throw $e;
         }
     }
+
+    public function getDepartmentDetails(int $departmentId)
+    {
+        return $this->departmentPatientRepository->getDepartmentById($departmentId);
+    }
+    
+    public function getDepartmentPatients(int $departmentId)
+    {
+        return $this->departmentPatientRepository->getDepartmentPatients($departmentId);
+    }
 }
