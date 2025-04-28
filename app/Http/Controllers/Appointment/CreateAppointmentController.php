@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Http\Controllers\Appointment;
+
+use App\Http\Controllers\Controller;
+use App\Classes\ApiResponseClass;
+use App\Interfaces\Appointment\AppointmentServiceInterface;
+use App\Http\Requests\Appointment\CreateAppointmentRequest;
+use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Facades\Log;
+
+class CreateAppointmentController extends Controller
+{
+    public function __construct(private readonly AppointmentServiceInterface $appointmentService)
+    {}
+
+    public function __invoke(CreateAppointmentRequest $request)
+    {
+        try {
+            $data = $this->getAppointmentData($request);
+
+            $departmentId = (int)$request->attributes->get('department_id');
+
+            $assistant = getAuthenticatedUser('api')->assistant;
+            $assistantId = $assistant ? $assistant->id : null;
+
+            if (!$assistantId) {
+                throw new \Exception(trans('messages.appointment.assistant_not_found'),Response::HTTP_BAD_REQUEST);
+            }
+
+            $appointment = $this->appointmentService->createAppointment($departmentId,$data['doctor_id'],$data['date_hour'],$data['reason'],$data['notes'],$data['status'],$assistantId);
+
+            return ApiResponseClass::sendResponse($appointment,trans('messages.appointment.create_success'),Response::HTTP_CREATED,true);
+        } catch (\Exception $e) {
+            return ApiResponseClass::sendResponse(null,$e->getMessage(),$e->getCode() ?: Response::HTTP_BAD_REQUEST,false);
+        }
+    }
+
+    protected function getAppointmentData(CreateAppointmentRequest $request): array
+    {
+        return [
+            'doctor_id' => (int)$request->input('doctor_id'),
+            'date_hour' =>  $request->input('date_hour'),
+            'reason'    =>  $request->input('reason'),
+            'notes'     =>  $request->input('notes'),
+            'status'    => $request->input('status'),
+        ];
+    }
+}

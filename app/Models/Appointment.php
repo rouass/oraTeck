@@ -4,7 +4,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use DateTimeInterface;
-
+use \Carbon\Carbon;
 class Appointment extends Model {
     use SoftDeletes;
     
@@ -53,6 +53,31 @@ class Appointment extends Model {
                         ->orWhere('reason', 'LIKE', "%{$search}%");
         }
         
+        return $query;
+    }
+
+    public function scopeFilterByDate($query, $date)
+    {
+        if (!empty($date)) {
+            $parsedDate = Carbon::parse($date)->format('Y-m-d');
+            return $query->whereDate('date_hour', $parsedDate);
+        }
+        return $query;
+    }
+
+    public function scopeFilterByDoctor($query, $doctorId)
+    {
+        if (!empty($doctorId)) {
+            return $query->where('doctor_id', $doctorId);
+        }
+        return $query;
+    }
+
+    public function scopeFilterByStatus($query, $status)
+    {
+        if (!empty($status)) {
+            return $query->where('status', $status);
+        }
         return $query;
     }
 

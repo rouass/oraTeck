@@ -12,6 +12,8 @@ use App\Http\Controllers\Patient\{
 use App\Http\Controllers\PatientDepartment\RegisterPatientToDepartmentController;
 use App\Http\Controllers\DoctorPatient\AssignDoctorToPatientController;
 use App\Http\Controllers\ConsentRequest\TransferRecordsController;
+use App\Http\Controllers\Patient\ShowPatientHospitalRegistrationsController;
+
 use App\Http\Middleware\AdminMiddleware;
 
 Route::prefix('/patient')->middleware(AdminMiddleware::class)->group(function () {

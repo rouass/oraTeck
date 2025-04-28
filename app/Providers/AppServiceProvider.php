@@ -34,6 +34,9 @@ use App\Interfaces\Patient\PatientSearchRepositoryInterface;
 use App\Interfaces\Patient\PatientStatusRepositoryInterface;
 use App\Interfaces\Patient\PatientUpdateRepositoryInterface;
 use App\Interfaces\Patient\PatientProfileRepositoryInterface;
+use App\Interfaces\Appointment\AppointmentRepositoryInterface;
+use App\Interfaces\Appointment\AppointmentServiceInterface;
+use App\Models\Hospital;
 use App\Repositories\Admin\HospitalRepository;
 use App\Repositories\Admin\BlockRepository;
 use App\Repositories\Admin\UserInvitationRepository;
@@ -71,6 +74,8 @@ use App\Services\Patient\PatientUpdateService;
 use App\Services\Patient\PatientProfileService;
 use App\Services\RegisterPatientToDepartmentService;
 use App\Services\RegisterPatientToHospitalService;
+use App\Repositories\Appointment\AppointmentRepository;
+use App\Services\Appointment\AppointmentService;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -111,12 +116,14 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(PatientStatusRepositoryInterface::class, PatientStatusRepository::class);
         $this->app->bind(PatientUpdateRepositoryInterface::class, PatientUpdateRepository::class);
         $this->app->bind(PatientProfileRepositoryInterface::class, PatientProfileRepository::class);
-        $this->app->bind(PatientService::classPatientRepositoryInterface::class);
+        $this->app->bind(PatientService::class, PatientRepositoryInterface::class);
         $this->app->bind(PatientSearchService::class, PatientSearchRepositoryInterface::class);
-        $this->app->bind(PatientStatusService::class,PatientStatusRepositoryInterface::class); 
+        $this->app->bind(PatientStatusService::class, PatientStatusRepositoryInterface::class); 
         $this->app->bind(PatientUpdateService::class, PatientUpdateRepositoryInterface::class);
         $this->app->bind(PatientProfileService::class, PatientProfileRepositoryInterface::class);
         $this->app->bind(RegisterPatientToDepartmentService::class, RegisterPatientToDepartmentService::class);
         $this->app->bind(RegisterPatientToHospitalService::class, RegisterPatientToHospitalService::class);
+        $this->app->bind(AppointmentRepositoryInterface::class, AppointmentRepository::class);
+        $this->app->bind(AppointmentServiceInterface::class, AppointmentService::class);
     }
 }

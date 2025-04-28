@@ -116,4 +116,18 @@ return [
 'medical_record_retrieved' => 'Medical record retrieved successfully.',
 'documents_retrieved' => 'Documents retrieved successfully.',
 'document_retrieved' => 'Document retrieved successfully.',    
+'appointment' => [
+        'list_success' => 'Appointments retrieved successfully',
+        'create_success' => 'Appointment created successfully',
+        'get_success' => 'Appointment details retrieved successfully',
+        'update_success' => 'Appointment updated successfully',
+        'cancel_success' => 'Appointment cancelled successfully',
+        'slots_success' => 'Available time slots retrieved successfully',
+        'not_found' => 'Appointment not found',
+        'not_in_department' => 'This appointment is not from your department',
+        'doctor_not_in_department' => 'This doctor does not belong to your department',
+        'patient_not_in_department' => 'This patient is not registered in your department',
+        'invalid_department' => 'You can only access appointments from your own department',
+        'invalid_date_format' => 'Invalid date format'
+    ],
 ];

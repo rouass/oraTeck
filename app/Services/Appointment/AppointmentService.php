@@ -1,0 +1,143 @@
+<?php
+
+namespace App\Services\Appointment;
+
+use App\Interfaces\Appointment\AppointmentRepositoryInterface;
+use App\Interfaces\Appointment\AppointmentServiceInterface;
+use Symfony\Component\HttpFoundation\Response;
+use Carbon\Carbon;
+use App\Models\Assistant;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Auth;
+
+class AppointmentService implements AppointmentServiceInterface {
+    protected $repository;
+    
+    public function __construct(AppointmentRepositoryInterface $repository)
+    {
+        $this->repository = $repository;
+    }
+    
+    public function getDepartmentAppointments(int $departmentId, array $filters = [])
+    {
+        return $this->repository->getDepartmentAppointments($departmentId, $filters);
+    }
+    
+    public function getAppointmentById(int $id, int $departmentId)
+    {
+        if (!$this->repository->checkAppointmentBelongsToDepartment($id, $departmentId)) {
+            throw new \Exception(trans('messages.appointment.not_in_department'),Response::HTTP_FORBIDDEN);
+        }
+        
+        return $this->repository->getAppointmentById($id);
+    }
+    
+    public function createAppointment(int $patientId, int $doctorId, string $dateHour, string $reason, ?string $notes , ?string $status, ?int $departmentId , ?int $assistantId )
+    {
+        if (!$assistantId) {
+            throw new \Exception(trans('messages.appointment.assistant_not_found'),Response::HTTP_BAD_REQUEST);
+        }
+        
+        $assistant = Assistant::find($assistantId);
+        
+        if (!$assistant) {
+            throw new \Exception(trans('messages.appointment.assistant_not_found'),Response::HTTP_BAD_REQUEST);
+        }
+        
+        if (!$assistant->department_id) {
+            throw new \Exception(trans('messages.appointment.assistant_no_department'),Response::HTTP_BAD_REQUEST);
+        }
+        
+        if (!$departmentId || $departmentId <= 0) {
+            $departmentId = $assistant->department_id;
+        }
+        
+        if ($departmentId <= 0) {
+            throw new \Exception(trans('messages.appointment.invalid_department'),Response::HTTP_BAD_REQUEST);
+        }
+        
+        if ($assistant->department_id != $departmentId) {
+            throw new \Exception(trans('messages.appointment.not_your_department'),Response::HTTP_FORBIDDEN);
+        }
+        
+        if (!$this->repository->checkDoctorBelongsToDepartment($doctorId, $departmentId)) {
+            throw new \Exception(trans('messages.appointment.doctor_not_in_department'),Response::HTTP_FORBIDDEN);
+        }
+        
+        if (!$this->repository->checkPatientBelongsToDepartment($patientId, $departmentId)) {
+            throw new \Exception(trans('messages.appointment.patient_not_in_department'),Response::HTTP_FORBIDDEN);
+        }
+        
+        $appointmentData = ['patient_id' => $patientId,'doctor_id' => $doctorId,'date_hour' => $dateHour,'reason' => $reason,'notes' => $notes,'status' => $status ?: 'scheduled','department_id' => $departmentId,'created_by' => $assistantId ];
+        
+        return $this->repository->createAppointment($appointmentData);
+    }
+    
+    public function updateAppointment(int $id, int $departmentId, ?int $doctorId , ?string $dateHour , ?string $reason , ?string $notes , ?string $status ,?int $assistantId )
+    {
+        if (!$assistantId) {
+            throw new \Exception(trans('messages.appointment.assistant_not_found'),Response::HTTP_BAD_REQUEST);
+        }
+        
+        $assistant = Assistant::find($assistantId);
+        
+        if (!$assistant) {
+            throw new \Exception(trans('messages.appointment.assistant_not_found'),Response::HTTP_BAD_REQUEST);
+        }
+        
+        if (!$assistant->department_id) {
+            throw new \Exception(trans('messages.appointment.assistant_no_department'),Response::HTTP_BAD_REQUEST);
+        }
+        
+        if ($assistant->department_id != $departmentId) {
+            throw new \Exception(trans('messages.appointment.not_your_department'),Response::HTTP_FORBIDDEN);
+        }
+    
+        if (!$this->repository->checkAppointmentBelongsToDepartment($id, $departmentId)) {
+            throw new \Exception(trans('messages.appointment.not_in_department'),Response::HTTP_FORBIDDEN);
+        }
+        
+        if ($doctorId !== null) {
+            if (!$this->repository->checkDoctorBelongsToDepartment($doctorId, $departmentId)) {
+                throw new \Exception(trans('messages.appointment.doctor_not_in_department'),Response::HTTP_FORBIDDEN);
+            }
+        }
+        
+        $appointmentData = [];
+        
+            $appointmentData['doctor_id'] = $doctorId;
+            $appointmentData['date_hour'] = $dateHour;
+            $appointmentData['reason'] = $reason;
+            $appointmentData['notes'] = $notes;
+            $appointmentData['status'] = $status;
+        
+        return $this->repository->updateAppointment($id, $appointmentData);
+    }
+    
+    public function cancelAppointment(int $id, int $departmentId, ?int $assistantId = null)
+    {
+        if (!$assistantId) {
+            throw new \Exception(trans('messages.appointment.assistant_not_found'),Response::HTTP_BAD_REQUEST);
+        }
+        
+        $assistant = Assistant::find($assistantId);
+        
+        if (!$assistant) {
+            throw new \Exception(trans('messages.appointment.assistant_not_found'),Response::HTTP_BAD_REQUEST);
+        }
+        
+        if (!$assistant->department_id) {
+            throw new \Exception(trans('messages.appointment.assistant_no_department'),Response::HTTP_BAD_REQUEST);
+        }
+        
+        if ($assistant->department_id != $departmentId) {
+            throw new \Exception(trans('messages.appointment.not_your_department'),Response::HTTP_FORBIDDEN);
+        }
+        
+        if (!$this->repository->checkAppointmentBelongsToDepartment($id, $departmentId)) {
+            throw new \Exception(trans('messages.appointment.not_in_department'),Response::HTTP_FORBIDDEN);
+        }
+        
+        return $this->repository->deleteAppointment($id);
+    }
+}
