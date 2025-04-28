@@ -100,7 +100,6 @@ class PatientRepository implements PatientRepositoryInterface {
         return true;
     }
 
-    
 
     public function getHospitalRegistrationsById(int $patientId)
     {

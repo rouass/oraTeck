@@ -30,15 +30,16 @@ class DoctorDepartmentRepository implements DoctorDepartmentRepositoryInterface
             throw new ModelNotFoundException(trans('messages.doctor.not_found'));
         }
     
-        $query = $doctor->departments()->withTrashed();
-        
+        $query = $doctor->departments();
+        $query->withPivot('deleted_at');
+       
         if (isset($isActive)) {
             $query->wherePivot('is_active', $isActive);
         }
         
         $query->search($search)
-              ->sort($sortField, $sortDirection);
-    
+            ->sort($sortField, $sortDirection);
+
         return $query->paginate($perPage, ['*'], 'page', $page);
     }
     
@@ -51,8 +52,9 @@ class DoctorDepartmentRepository implements DoctorDepartmentRepositoryInterface
             );
         }
     
-        $query = $department->doctors()->withTrashed()
+        $query = $department->doctors()
             ->with('user');
+        $query->withPivot('deleted_at');
         
         if (isset($isActive)) {
             $query->wherePivot('is_active', $isActive);
