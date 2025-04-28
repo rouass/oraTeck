@@ -66,4 +66,17 @@ class PatientMedicalRecordRepository implements PatientMedicalRecordRepositoryIn
             $doctorId
         );
     }
+    
+    public function canDoctorAccessMedicalRecord(int $doctorId, int $medicalRecordId): bool
+    {
+        $medicalRecord = MedicalRecord::find($medicalRecordId);
+        if (!$medicalRecord) {
+            return false;
+        }
+        
+        return $this->doctorPatientRepository->isDoctorAssignedToPatient(
+            $medicalRecord->patient_id,
+            $doctorId
+        );
+    }
 }

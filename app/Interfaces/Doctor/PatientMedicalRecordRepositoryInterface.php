@@ -11,4 +11,6 @@ interface PatientMedicalRecordRepositoryInterface
     public function getDocuments(int $medicalRecordId, ?string $documentType, int $perPage);
     public function getDocument(int $documentId): ?Document;
     public function canDoctorAccessDocument(int $doctorId, int $documentId): bool;
+    public function canDoctorAccessMedicalRecord(int $doctorId, int $medicalRecordId): bool;
+
 }
