@@ -4,37 +4,23 @@ namespace App\Http\Controllers\Assistant;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Assistant\AssistantCreateRequest;
+use App\Services\AssistantService;
 use App\Classes\ApiResponseClass;
 use Symfony\Component\HttpFoundation\Response;
-use App\Services\AssistantService;
+use Illuminate\Http\JsonResponse;
 
 class InviteAssistantController extends Controller
 {
-    public function __construct(private readonly AssistantService $assistantService)
-    {
-    }
+    public function __construct(private readonly AssistantService $assistantService) {}
 
-    public function __invoke(AssistantCreateRequest $request)
+    public function __invoke(AssistantCreateRequest $request): JsonResponse
     {
         try {
-            $data = $this->extractRequestData($request);
-            $assistant = $this->assistantService->createAssistant($data['first_name'],$data['last_name'],$data['email'],$data['date_of_birth'],$data['phone_number'],$data['department_id']);
+            $assistant = $this->assistantService->createAssistant($request->input('first_name'),$request->input('last_name'),$request->input('email'),$request->input('date_of_birth'),$request->input('phone_number'),$request->input('department_id'),$request->file('cin_document'),$request->file('contract_document'),$request->input('contract_type'));
 
             return ApiResponseClass::sendResponse($assistant,trans('messages.admin.assistant_created'),Response::HTTP_CREATED,true);
         } catch (\Exception $e) {
-            return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
+            return ApiResponseClass::throwError($e,trans('messages.error_occurred'));
         }
-    }
-
-    private function extractRequestData(AssistantCreateRequest $request): array
-    {
-        return [
-            'first_name'    => $request->input('first_name'),
-            'last_name'     => $request->input('last_name'),
-            'email'         => $request->input('email'),
-            'date_of_birth' => $request->input('date_of_birth'),
-            'phone_number'  => $request->input('phone_number'),
-            'department_id' => $request->input('department_id'),
-        ];
     }
 }

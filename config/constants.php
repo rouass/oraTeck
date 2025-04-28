@@ -67,7 +67,8 @@ return [
         'report' => 'report',
         'exam'   => 'exam',
     ],
-    
+    'age_min' => 20,
+    'age_max' => 100,
     'openfda' => [
         'api_url' => 'https://api.fda.gov/drug/label.json',
         'search_params' => '_exists_:adverse_reactions+AND+_exists_:drug_interactions',

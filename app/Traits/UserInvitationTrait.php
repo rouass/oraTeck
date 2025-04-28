@@ -1,30 +1,38 @@
-<?php
-
+<?php 
 namespace App\Traits;
 
-use App\Models\User;
+use App\Models\User; 
 use App\Models\UserInvitation;
 use Carbon\Carbon;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
-trait UserInvitationTrait
-{
-    protected function createUser(string $firstName,string $lastName,string $email,string $dateOfBirth,string $phoneNumber,string $role): User
+trait UserInvitationTrait {
+    protected function createUser(string $firstName,string $lastName,string $email,string $dateOfBirth,string $phoneNumber,string $role,UploadedFile $cinDocument, UploadedFile $contractDocument, int $contractType): User
     {
+        $cinPath = $this->storeDocumentInPrivateStorage($cinDocument, 'cin');
+        $contractPath = $this->storeDocumentInPrivateStorage($contractDocument, 'contracts');
+        
         $user = new User();
         $user->setFirstName($firstName)
             ->setLastName($lastName)
             ->setEmail($email)
             ->setDateOfBirth($dateOfBirth)
             ->setPhoneNumber($phoneNumber)
-            ->forceFill([
-                'role' => $role,
-                'password' => generateRandom(config('constants.password_length')),
-            ])->save();
-
+            ->forceFill(['role' => $role,'password' => generateRandom(config('constants.password_length')),'cin_document' => $cinPath,'contract_document' => $contractPath,'contract_type' => $contractType,])->save();
+            
         return $user;
     }
-
-    protected function createUserInvitation(string $email,string $token,int $expirationHours,string $invitationType): void
+    
+    protected function storeDocumentInPrivateStorage(UploadedFile $file, string $directory): string
+    {
+        $filename = time() . '_' . $file->getClientOriginalName();
+        $path = $file->storeAs("private/{$directory}", $filename);
+        
+        return $path;
+    }
+    
+    protected function createUserInvitation(string $email, string $token, int $expirationHours, string $invitationType): void
     {
         UserInvitation::create([
             'email'           => $email,

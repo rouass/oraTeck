@@ -24,11 +24,11 @@ class User extends Authenticatable {
     const ROLE_ASSISTANT = 4;
     const ROLE_PATIENT = 5;
 
-    protected $fillable = ['first_name','last_name','email','password','date_of_birth','phone_number','role'];
-
+    protected $fillable = ['first_name','last_name','email','password','date_of_birth','phone_number','role','cin_document','contract_document','contract_type'];
     protected $casts = [
         'password' => 'hashed',
         'role' => 'integer',
+        'contract_type' => 'integer'
     ];
 
     protected $hidden = [
