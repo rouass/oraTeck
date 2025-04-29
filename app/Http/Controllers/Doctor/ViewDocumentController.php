@@ -2,26 +2,32 @@
 
 namespace App\Http\Controllers\Doctor;
 
-use App\Http\Controllers\Controller;
-use App\Interfaces\Doctor\PatientMedicalRecordServiceInterface;
-use App\Http\Resources\DocumentDetailResource;
 use App\Classes\ApiResponseClass;
+use App\Http\Controllers\Controller;
+use App\Http\Resources\DocumentResource;
+use App\Interfaces\Document\DocumentServiceInterface;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Http\Request;
 
 class ViewDocumentController extends Controller
 {
-    public function __construct(private readonly PatientMedicalRecordServiceInterface $medicalRecordService)
-    {}
+    public function __construct(private readonly DocumentServiceInterface $documentService) {}
 
-    public function __invoke(int $documentId): JsonResponse
+    public function __invoke(Request $request, int $documentId): JsonResponse
     {
         try {
             $doctorId = getAuthenticatedUser('api')->doctor->id;
 
-            $result = $this->medicalRecordService->getDocument($documentId, $doctorId);
+            $result = $this->documentService->getDocument($documentId, $doctorId, 'doctor');
 
-            return ApiResponseClass::sendResponse(new DocumentDetailResource($result['data']),$result['message'],Response::HTTP_OK,true);
+            return ApiResponseClass::sendResponse(new DocumentResource($result['data']),$result['message'],Response::HTTP_OK,true);
+        } catch (AuthorizationException $e) {
+            return ApiResponseClass::sendResponse(null, $e->getMessage(), Response::HTTP_FORBIDDEN, false);
+        } catch (ModelNotFoundException $e) {
+            return ApiResponseClass::sendResponse(null, $e->getMessage(), Response::HTTP_NOT_FOUND, false);
         } catch (\Exception $e) {
             return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }

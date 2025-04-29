@@ -19,7 +19,6 @@ use App\Interfaces\PasswordReset\ResetPasswordRepositoryInterface;
 use App\Interfaces\PrescriptionRepositoryInterface;
 use App\Interfaces\PatientHospital\PatientHospitalRepositoryInterface;
 use App\Interfaces\DepartmentPatientRepositoryInterface;
-use App\Interfaces\DocumentRepositoryInterface;
 use App\Interfaces\Exam\ExamServiceInterface;
 use App\Interfaces\Report\ReportServiceInterface;
 use App\Interfaces\Report\ReportRepositoryInterface;
@@ -27,9 +26,6 @@ use App\Interfaces\Exam\ExamRepositoryInterface;
 use App\Interfaces\TransferRecordRepositoryInterface;
 use App\Interfaces\Doctor\DoctorPatientRepositoryInterface;
 use App\Interfaces\Doctor\DoctorPatientServiceInterface;
-use App\Interfaces\Doctor\PatientMedicalRecordRepositoryInterface;
-use App\Interfaces\Doctor\PatientMedicalRecordServiceInterface;
-use App\Interfaces\DocumentViewInterface;
 use App\Interfaces\Patient\PatientSearchRepositoryInterface;
 use App\Interfaces\Patient\PatientStatusRepositoryInterface;
 use App\Interfaces\Patient\PatientUpdateRepositoryInterface;
@@ -52,7 +48,6 @@ use App\Repositories\PasswordReset\ResetPasswordRepository;
 use App\Repositories\PrescriptionRepository;
 use App\Repositories\PatientHospitalRepository;
 use App\Repositories\DepartmentPatientRepository;
-use App\Repositories\DocumentRepository;
 use App\Services\ExamService;
 use App\Services\ReportService;
 use App\Repositories\ReportRepository;
@@ -60,9 +55,6 @@ use App\Repositories\ExamRepository;
 use App\Repositories\TransferRecordRepository;
 use App\Repositories\DoctorPatientRepository;
 use App\Services\DoctorPatientService;
-use App\Repositories\PatientMedicalRecordRepository;
-use App\Services\PatientMedicalRecordService;
-use App\Services\DocumentService;
 use App\Repositories\Patient\PatientSearchRepository;
 use App\Repositories\Patient\PatientStatusRepository;
 use App\Repositories\Patient\PatientUpdateRepository;
@@ -76,6 +68,12 @@ use App\Services\RegisterPatientToDepartmentService;
 use App\Services\RegisterPatientToHospitalService;
 use App\Repositories\Appointment\AppointmentRepository;
 use App\Services\Appointment\AppointmentService;
+use App\Interfaces\Document\DocumentRepositoryInterface;
+use App\Interfaces\Document\DocumentServiceInterface;
+use App\Repositories\Document\DocumentRepository;
+use App\Services\Document\DocumentService;
+use App\Repositories\MedicalRecord\MedicalRecordAccessRepository;
+use App\Interfaces\MedicalRecord\MedicalRecordAccessInterface;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -101,7 +99,6 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(PrescriptionRepositoryInterface::class, PrescriptionRepository::class);
         $this->app->bind(PatientHospitalRepositoryInterface::class, PatientHospitalRepository::class);
         $this->app->bind(DepartmentPatientRepositoryInterface::class, DepartmentPatientRepository::class);
-        $this->app->bind(DocumentRepositoryInterface::class, DocumentRepository::class);
         $this->app->bind(ExamServiceInterface::class, ExamService::class);
         $this->app->bind(ReportServiceInterface::class, ReportService::class);
         $this->app->bind(ReportRepositoryInterface::class, ReportRepository::class);
@@ -109,9 +106,6 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(TransferRecordRepositoryInterface::class, TransferRecordRepository::class);
         $this->app->bind(DoctorPatientRepositoryInterface::class, DoctorPatientRepository::class);
         $this->app->bind(DoctorPatientServiceInterface::class, DoctorPatientService::class);
-        $this->app->bind(PatientMedicalRecordRepositoryInterface::class, PatientMedicalRecordRepository::class);
-        $this->app->bind(PatientMedicalRecordServiceInterface::class, PatientMedicalRecordService::class);
-        $this->app->bind(DocumentViewInterface::class, DocumentService::class);
         $this->app->bind(PatientSearchRepositoryInterface::class, PatientSearchRepository::class);
         $this->app->bind(PatientStatusRepositoryInterface::class, PatientStatusRepository::class);
         $this->app->bind(PatientUpdateRepositoryInterface::class, PatientUpdateRepository::class);
@@ -125,5 +119,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(RegisterPatientToHospitalService::class, RegisterPatientToHospitalService::class);
         $this->app->bind(AppointmentRepositoryInterface::class, AppointmentRepository::class);
         $this->app->bind(AppointmentServiceInterface::class, AppointmentService::class);
+        $this->app->bind(DocumentRepositoryInterface::class,DocumentRepository::class);
+        $this->app->bind(DocumentServiceInterface::class,DocumentService::class);
+        $this->app->bind(MedicalRecordAccessInterface::class,MedicalRecordAccessRepository::class);
     }
 }
