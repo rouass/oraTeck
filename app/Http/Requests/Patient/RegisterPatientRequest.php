@@ -25,8 +25,6 @@ class RegisterPatientRequest extends BaseRequest
             'blood_group' => 'nullable|string',
             'emergency_contact_name' => 'nullable|string',
             'emergency_contact_phone' => 'nullable|string',
-            'hospital_id' => 'required|exists:hospitals,id',
-            'department_id' => 'nullable|exists:departments,id'
         ];
     }
 }

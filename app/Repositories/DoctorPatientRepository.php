@@ -10,10 +10,13 @@ use App\Models\Patient;
 use Illuminate\Support\Facades\DB;
 use Exception;
 use App\Http\Resources\PatientDetailsResource;
+use Illuminate\Support\Facades\Log;
 
-class DoctorPatientRepository implements DoctorPatientRepositoryInterface 
-{
-    public function __construct( private readonly PatientRepositoryInterface $patientRepository, private readonly DoctorRepositoryInterface $doctorRepository ) {}
+class DoctorPatientRepository implements DoctorPatientRepositoryInterface {
+    public function __construct(
+        private readonly PatientRepositoryInterface $patientRepository, 
+        private readonly DoctorRepositoryInterface $doctorRepository
+    ) {}
     
     public function findPatient(string $patientId): ?Patient
     {
@@ -44,31 +47,50 @@ class DoctorPatientRepository implements DoctorPatientRepositoryInterface
         }
         
         try {
+            $timestamp = time();
+            
             $patient->doctors()->attach($doctorId, [
                 'is_active' => $isActive,
-                'created_at' => now(),
-                'updated_at' => now()
+                'created_at' => $timestamp,
+                'updated_at' => $timestamp
             ]);
             return true;
         } catch (Exception $e) {
+            Log::error("Error attaching doctor to patient: " . $e->getMessage(), [
+                'patient_id' => $patientId,
+                'doctor_id' => $doctorId,
+                'trace' => $e->getTraceAsString()
+            ]);
             return false;
         }
     }
     
     public function updateDoctorPatientAssignment(string $patientId, string $doctorId, bool $isActive): bool
     {
-        $patient = $this->findPatient($patientId);
-        if (!$patient) {
-            return false;
-        }
         try {
-            $patient->doctors()->updateExistingPivot($doctorId, [
-                'is_active' => $isActive,
-                'updated_at' => now()
-            ]);
-
+            $timestamp = time();
+            
+            $count = DB::table('doctor_patient')
+                ->where('patient_id', $patientId)
+                ->where('doctor_id', $doctorId)
+                ->whereNull('deleted_at')
+                ->update([
+                    'is_active' => $isActive,
+                    'updated_at' => $timestamp
+                ]);
+            
+            if ($count === 0) {
+                Log::warning("No doctor-patient relationship found to update for patient ID: {$patientId} and doctor ID: {$doctorId}");
+                return false;
+            }
+            
             return true;
         } catch (Exception $e) {
+            Log::error("Error updating doctor-patient assignment: " . $e->getMessage(), [
+                'patient_id' => $patientId,
+                'doctor_id' => $doctorId,
+                'trace' => $e->getTraceAsString()
+            ]);
             return false;
         }
     }
@@ -87,8 +109,8 @@ class DoctorPatientRepository implements DoctorPatientRepositoryInterface
             });
         }
         
-        $sortField = $sortField ;
-        $sortDirection = $sortDirection;
+        $sortField = $sortField ?? 'created_at';
+        $sortDirection = $sortDirection ?? 'desc';
         
         if ($sortField === 'name') {
             $query->join('users', 'patients.user_id', '=', 'users.id')
@@ -107,5 +129,4 @@ class DoctorPatientRepository implements DoctorPatientRepositoryInterface
         $patient = Patient::with(['user', 'hospitals', 'departments', 'allergies'])->findOrFail($patientId);
         return new PatientDetailsResource($patient);
     }
-    
 }

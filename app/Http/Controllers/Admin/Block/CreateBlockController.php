@@ -11,8 +11,7 @@ use App\Interfaces\Admin\BlockRepositoryInterface;
 class CreateBlockController
 {
     public function __construct(private readonly BlockRepositoryInterface $blockRepositoryInterface)
-    {
-    }
+    {}
 
     public function __invoke(CreateBlockRequest $request): JsonResponse
     {

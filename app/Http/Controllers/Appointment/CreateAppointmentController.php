@@ -18,32 +18,53 @@ class CreateAppointmentController extends Controller
     {
         try {
             $data = $this->getAppointmentData($request);
-
+            
             $departmentId = (int)$request->attributes->get('department_id');
-
+            
             $assistant = getAuthenticatedUser('api')->assistant;
             $assistantId = $assistant ? $assistant->id : null;
-
+            
             if (!$assistantId) {
-                throw new \Exception(trans('messages.appointment.assistant_not_found'),Response::HTTP_BAD_REQUEST);
+                throw new \Exception(trans('messages.appointment.assistant_not_found'), Response::HTTP_BAD_REQUEST);
             }
-
-            $appointment = $this->appointmentService->createAppointment($departmentId,$data['doctor_id'],$data['date_hour'],$data['reason'],$data['notes'],$data['status'],$assistantId);
-
-            return ApiResponseClass::sendResponse($appointment,trans('messages.appointment.create_success'),Response::HTTP_CREATED,true);
+            
+            $appointment = $this->appointmentService->createAppointment(
+                $data['patient_id'], 
+                $data['doctor_id'],
+                $data['date_hour'],
+                $data['reason'],
+                $data['notes'],
+                $data['status'],
+                $departmentId,
+                $assistantId
+            );
+            
+            return ApiResponseClass::sendResponse(
+                $appointment,
+                trans('messages.appointment.create_success'),
+                Response::HTTP_CREATED,
+                true
+            );
         } catch (\Exception $e) {
-            return ApiResponseClass::sendResponse(null,$e->getMessage(),$e->getCode() ?: Response::HTTP_BAD_REQUEST,false);
+            Log::error($e);  
+            return ApiResponseClass::sendResponse(
+                null,
+                $e->getMessage(),
+                $e->getCode() ?: Response::HTTP_BAD_REQUEST,
+                false
+            );
         }
     }
 
     protected function getAppointmentData(CreateAppointmentRequest $request): array
     {
         return [
+            'patient_id' => (int)$request->input('patient_id'),
             'doctor_id' => (int)$request->input('doctor_id'),
-            'date_hour' =>  $request->input('date_hour'),
-            'reason'    =>  $request->input('reason'),
-            'notes'     =>  $request->input('notes'),
-            'status'    => $request->input('status'),
+            'date_hour' => $request->input('date_hour'),
+            'reason'    => $request->input('reason'),
+            'notes'     => $request->input('notes'),
+            'status'    => $request->input('status') ?? 'scheduled', 
         ];
     }
 }

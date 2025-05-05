@@ -69,6 +69,17 @@ return [
     ],
     'age_min' => 20,
     'age_max' => 100,
+
+    'working_days' => [
+        1 => 'Monday',
+        2 => 'Tuesday',
+        3 => 'Wednesday',
+        4 => 'Thursday',
+        5 => 'Friday',
+        6 => 'Saturday',
+        7 => 'Sunday',
+    ],
+
     'openfda' => [
         'api_url' => 'https://api.fda.gov/drug/label.json',
         'search_params' => '_exists_:adverse_reactions+AND+_exists_:drug_interactions',

@@ -9,9 +9,11 @@ use Carbon\Carbon;
 use App\Models\Assistant;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 
-class AppointmentService implements AppointmentServiceInterface {
+class AppointmentService implements AppointmentServiceInterface 
+{
     protected $repository;
     
     public function __construct(AppointmentRepositoryInterface $repository)
@@ -83,7 +85,7 @@ class AppointmentService implements AppointmentServiceInterface {
         return $this->repository->createAppointment($appointmentData);
     }
     
-    public function updateAppointment(int $id, int $departmentId, ?int $doctorId = null, ?string $dateHour = null, ?string $reason = null, ?string $notes = null, ?string $status = null,?int $assistantId = null)
+    public function updateAppointment(int $id, int $departmentId, ?int $doctorId = null, ?string $dateHour = null, ?string $reason = null, ?string $notes = null, ?string $status = null, ?int $assistantId = null)
     {
         if (!$assistantId) {
             throw new \Exception(trans('messages.appointment.assistant_not_found'),Response::HTTP_BAD_REQUEST);
@@ -115,11 +117,11 @@ class AppointmentService implements AppointmentServiceInterface {
         
         $appointmentData = [];
 
-            $appointmentData['doctor_id'] = $doctorId;
-            $appointmentData['date_hour'] = $dateHour;
-            $appointmentData['reason'] = $reason;
-            $appointmentData['notes'] = $notes;
-            $appointmentData['status'] = $status;
+        $appointmentData['doctor_id'] = $doctorId;
+        $appointmentData['date_hour'] = $dateHour;
+        $appointmentData['reason'] = $reason;
+        $appointmentData['notes'] = $notes;
+        $appointmentData['status'] = $status;
     
         return $this->repository->updateAppointment($id, $appointmentData);
     }
@@ -151,9 +153,27 @@ class AppointmentService implements AppointmentServiceInterface {
         return $this->repository->deleteAppointment($id);
     }
 
-    public function getDoctorAppointments(int $doctorId,?string $dateStart,?string $dateEnd  ,?string $status   ,int $perPage,int $page): LengthAwarePaginator
+    public function getDoctorAppointments(int $doctorId, ?string $dateStart, ?string $dateEnd, ?string $status, int $perPage, int $page): LengthAwarePaginator
     {
-        return $this->repository->getDoctorAppointments( $doctorId, $dateStart, $dateEnd, $status, $perPage, $page );
+        return $this->repository->getDoctorAppointments($doctorId, $dateStart, $dateEnd, $status, $perPage, $page);
     }
 
+    public function getDoctorAvailableSlots(int $doctorId, string $date, int $departmentId): Collection
+    {
+        try {
+            $parsedDate = Carbon::parse($date)->format('Y-m-d');
+        } catch (\Exception $e) {
+            throw new \Exception(trans('messages.appointment.invalid_date'), Response::HTTP_BAD_REQUEST);
+        }
+        
+        if (Carbon::parse($parsedDate)->startOfDay()->isPast()) {
+            throw new \Exception(trans('messages.appointment.date_in_past'), Response::HTTP_BAD_REQUEST);
+        }
+        
+        if (!$this->repository->checkDoctorBelongsToDepartment($doctorId, $departmentId)) {
+            throw new \Exception(trans('messages.appointment.doctor_not_in_department'), Response::HTTP_FORBIDDEN);
+        }
+        
+        return $this->repository->getDoctorAvailableSlots($doctorId, $parsedDate, $departmentId);
+    }
 }

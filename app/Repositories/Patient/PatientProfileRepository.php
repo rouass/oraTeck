@@ -31,6 +31,6 @@ class PatientProfileRepository implements PatientProfileRepositoryInterface
             return null;
         }
         
-        return new PatientProfileResource($patient);
+        return $patient ? new PatientProfileResource($patient) : null;
     }
 }

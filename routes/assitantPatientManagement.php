@@ -24,6 +24,6 @@ Route::middleware(AssistantMiddleware::class)->prefix('patients')->group(functio
     Route::post('/register-to-hospital', RegisterPatientToHospitalController::class)->name('patients.register.hospital');
     Route::post('/access-key/generate', GenerateAccessKeyController::class)->middleware(DepartmentRestrictionMiddleware::class)->name('patients.access-key.generate');
     Route::post('/access-key/validate', ValidateAccessKeyController::class)->name('patients.access-key.validate');
-    Route::post('/{id}/doctors/{doctorId}/assign', AssignDoctorToPatientController::class)->middleware(DepartmentRestrictionMiddleware::class)->name('patients.doctors.assign');
+    Route::post('/{patientId}/doctors/{doctorId}/assign', AssignDoctorToPatientController::class)->middleware(DepartmentRestrictionMiddleware::class)->name('patients.doctors.assign');
     Route::get('/', ListPatientsController::class)->name('patients.index');
 });

@@ -7,6 +7,7 @@ use App\Classes\ApiResponseClass;
 use App\Services\TransferRecordService;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Log;
 
 class TransferRecordsController
 {
@@ -17,11 +18,13 @@ class TransferRecordsController
     {
         try {
             $data = $this->getRequestData($request);
+            $departmentId  = getAuthenticatedUser('api')->assistant->department->id;
 
-            $result = $this->transferRecordService->transferPatientRecords($patientId,$data['hospital_id'],$data['access_key'],$data['department_id']);
+            $result = $this->transferRecordService->transferPatientRecords($patientId,$data['hospital_id'],$data['access_key'],$departmentId);
 
             return ApiResponseClass::sendResponse($result,trans('messages.patient.records_transferred'),Response::HTTP_OK,true);
         } catch (\Exception $e) {
+            Log::error($e);
             return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }
     }

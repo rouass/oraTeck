@@ -29,6 +29,8 @@ hphp artisan passport:client --password
 
 Once you get the PASSPORT_PASSWORD_GRANT_CLIENT_SECRET & PASSPORT_PASSWORD_SECRET, copy them to your .env file.
 
+php artisan import:medications 63385 --start=0 --batch-size=50
+
 .Access Your Application
 
 Main application: [server_ip_address]:8000

@@ -18,10 +18,10 @@ Route::prefix('departmentDoctor')->middleware([AdminMiddleware::class])
     Route::post('/doctor/{doctorId}/departments', GetDoctorDepartmentsController::class);
     Route::delete('/doctor/{doctor}/department/{departmentId}', RemoveDoctorFromDepartmentController::class);
     Route::post('/doctor/{doctor}/department/{departmentId}/restore', RestoreDoctorToDepartmentController::class);
-    Route::post('department/{departmentId}/doctors', GetDepartmentDoctorsController::class)->middleware(AdminMiddleware::class);
+    Route::post('department/doctors', GetDepartmentDoctorsController::class);
 });
 
-Route::prefix('/departments/{departmentId}/doctors')->middleware([AssistantMiddleware::class])
+Route::prefix('/departments/doctors')->middleware([AssistantMiddleware::class])
     ->group(function () {
         Route::get('', GetDepartmentDoctorsController::class);
     });

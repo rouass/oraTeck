@@ -5,6 +5,7 @@ namespace App\Repositories\Appointment;
 use App\Models\Appointment;
 use App\Models\Doctor;
 use App\Models\Patient;
+use App\Models\DoctorDepartmentWorkingDay;
 use App\Interfaces\Appointment\AppointmentRepositoryInterface;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
@@ -90,7 +91,8 @@ class AppointmentRepository implements AppointmentRepositoryInterface
             ->where('department_id', $departmentId)
             ->exists();
     }
-    public function getDoctorAppointments(int $doctorId,?string $dateStart = null,?string $dateEnd   = null,?string $status = null,int $perPage,int $page): LengthAwarePaginator
+    
+    public function getDoctorAppointments(int $doctorId, ?string $dateStart = null, ?string $dateEnd = null, ?string $status = null, int $perPage, int $page): LengthAwarePaginator
     {
         $query = $this->model->where('doctor_id', $doctorId);
 
@@ -108,5 +110,60 @@ class AppointmentRepository implements AppointmentRepositoryInterface
             ->with(['patient.user', 'department'])
             ->orderBy('date_hour', 'asc')
             ->paginate($perPage, ['*'], 'page', $page);
+    }
+
+    public function getDoctorAvailableSlots(int $doctorId, string $date, int $departmentId): Collection
+    {
+        $selectedDate = Carbon::parse($date);
+        $dayOfWeek = $selectedDate->dayOfWeek; 
+        
+        $workingDays = DoctorDepartmentWorkingDay::where('doctor_id', $doctorId)
+            ->where('department_id', $departmentId)
+            ->where('day', $dayOfWeek)
+            ->get();
+            
+        if ($workingDays->isEmpty()) {
+            return collect([]);
+        }
+        
+        $availableSlots = collect();
+        
+        foreach ($workingDays as $workingDay) {
+            $startTime = Carbon::parse($workingDay->getStartTime());
+            $endTime = Carbon::parse($workingDay->getEndTime());
+            $slotDuration = 30; 
+            
+            $currentSlot = clone $startTime;
+            
+            while ($currentSlot < $endTime) {
+                $slotStart = $currentSlot->format('H:i');
+                $slotEnd = (clone $currentSlot)->addMinutes($slotDuration)->format('H:i');
+                
+                $slotDateTime = Carbon::parse($date . ' ' . $slotStart);
+                
+                if ($slotDateTime->isPast()) {
+                    $currentSlot->addMinutes($slotDuration);
+                    continue;
+                }
+                
+                $existingAppointment = Appointment::where('doctor_id', $doctorId)
+                    ->where('department_id', $departmentId)
+                    ->where('date_hour', $slotDateTime)
+                    ->whereIn('status', ['scheduled', 'confirmed'])
+                    ->exists();
+                
+                if (!$existingAppointment) {
+                    $availableSlots->push([
+                        'start_time' => $slotStart,
+                        'end_time' => $slotEnd,
+                        'date_hour' => $slotDateTime->format('Y-m-d H:i:s')
+                    ]);
+                }
+                
+                $currentSlot->addMinutes($slotDuration);
+            }
+        }
+        
+        return $availableSlots->sortBy('start_time')->values();
     }
 }

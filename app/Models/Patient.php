@@ -37,8 +37,7 @@ class Patient extends Model {
 
     public function hospitals()
     {
-        return $this->belongsToMany(Hospital::class, 'hospital_patient')
-            ->withTimestamps();
+        return $this->belongsToMany(Hospital::class, 'hospital_patient');
     }
 
     public function departments()

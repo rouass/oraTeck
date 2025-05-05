@@ -4,13 +4,14 @@ namespace App\Services\Patient;
 
 use App\Interfaces\Patient\PatientProfileRepositoryInterface;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use App\Http\Resources\PatientProfileResource;
 
 class PatientProfileService
 {
     public function __construct(private readonly PatientProfileRepositoryInterface $patientProfileRepository)
     {}
     
-    public function getPatientProfile(string $id): array
+    public function getPatientProfile(string $id): PatientProfileResource
     {
         $patient = $this->patientProfileRepository->findById($id);
         

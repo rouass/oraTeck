@@ -10,6 +10,7 @@ Route::prefix('/assistant')->middleware([AssistantMiddleware::class])->group(fun
     Route::get('/department', GetAssistantDepartmentController::class);
 });
 
-Route::prefix('/departments')->middleware([AssistantMiddleware::class])->group(function () {
-    Route::get('/{id}/patients', GetDepartmentPatientsController::class);
+Route::prefix('/departments')->middleware([AssistantMiddleware::class])->group(function () { 
+    /*works*/
+    Route::get('/assistant/patients', GetDepartmentPatientsController::class);
 });

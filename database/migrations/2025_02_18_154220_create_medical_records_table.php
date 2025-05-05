@@ -20,6 +20,7 @@ class CreateMedicalRecordsTable extends Migration
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
             $table->unsignedBigInteger('deleted_at')->nullable();
+            //lazimni nziid lenna hospital_id
         });
     }
 

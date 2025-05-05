@@ -5,7 +5,7 @@ namespace App\Interfaces\Doctor;
 use App\Models\Doctor;
 use App\Models\Patient;
 
-interface DoctorPatientRepositoryInterface 
+interface DoctorPatientRepositoryInterface
 {
     public function listDoctorPatients(int $doctorId, ?string $search, int $perPage, int $page, ?string $sortField, ?string $sortDirection);
     public function findPatient(string $patientId): ?Patient;

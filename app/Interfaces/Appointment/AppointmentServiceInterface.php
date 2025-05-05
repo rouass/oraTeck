@@ -2,6 +2,7 @@
 
 namespace App\Interfaces\Appointment;
 
+use Illuminate\Support\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 interface AppointmentServiceInterface {
@@ -11,4 +12,5 @@ interface AppointmentServiceInterface {
     public function updateAppointment(int $id, int $departmentId, ?int $doctorId = null, ?string $dateHour = null, ?string $reason = null, ?string $notes = null, ?string $status = null, ?int $assistantId = null);
     public function cancelAppointment(int $id, int $departmentId, ?int $assistantId = null);
     public function getDoctorAppointments(int $doctorId,?string $dateStart,?string $dateEnd ,?string $status,int $perPage,int $page): LengthAwarePaginator;
+    public function getDoctorAvailableSlots(int $doctorId, string $date, int $departmentId): Collection;
 }

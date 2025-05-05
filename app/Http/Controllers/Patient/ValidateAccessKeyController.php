@@ -10,15 +10,17 @@ use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
 use Exception;
 
-class ValidateAccessKeyController extends Controller
-{
+class ValidateAccessKeyController extends Controller {
     public function __construct(private readonly PatientService $service)
     {}
     
     public function __invoke(ValidateAccessKeyRequest $request): JsonResponse
     {
         try {
-            $result = $this->service->validateAccessKey($request->access_key);
+            $result = $this->service->validateAccessKey(
+                $request->access_key,
+                $request->patient_id
+            );
             
             $message = $result['valid'] ? trans('messages.access_key_valid') : trans('messages.access_key_invalid');
             $status = $result['valid'] ? Response::HTTP_OK : Response::HTTP_BAD_REQUEST;

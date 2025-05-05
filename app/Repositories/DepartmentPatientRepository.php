@@ -47,12 +47,29 @@ class DepartmentPatientRepository implements DepartmentPatientRepositoryInterfac
         return $this->department->findOrFail($id);
     }
     
-    public function getDepartmentPatients(int $departmentId)
+    public function getDepartmentPatients(int $departmentId, ?string $search , ?int $perPage , ?int $page, ?string $sortField, ?string $sortDirection )
     {
-        return $this->patient->with('user')
+        $query = $this->patient->with('user')
             ->whereHas('departments', function($query) use ($departmentId) {
                 $query->where('department_id', $departmentId);
-            })
-            ->get();
+            });
+        
+        if ($search) {
+            $query->whereHas('user', function($q) use ($search) {
+                $q->search($search);
+            });
+        }
+        
+        if ($sortField && $sortDirection) {
+            if (in_array($sortField, ['id', 'created_at', 'updated_at'])) {
+                $query->orderBy($sortField, $sortDirection);
+            } else {
+                $query->whereHas('user', function($q) use ($sortField, $sortDirection) {
+                    $q->orderBy($sortField, $sortDirection);
+                });
+            }
+        }
+        
+        return $query->paginate($perPage, ['*'], 'page', $page);
     }
 }

@@ -19,6 +19,7 @@ use App\Interfaces\PasswordReset\ResetPasswordRepositoryInterface;
 use App\Interfaces\PrescriptionRepositoryInterface;
 use App\Interfaces\PatientHospital\PatientHospitalRepositoryInterface;
 use App\Interfaces\DepartmentPatientRepositoryInterface;
+use App\Interfaces\PatientDepartmentRegistrationServiceInterface;
 use App\Interfaces\Exam\ExamServiceInterface;
 use App\Interfaces\Report\ReportServiceInterface;
 use App\Interfaces\Report\ReportRepositoryInterface;
@@ -59,7 +60,7 @@ use App\Repositories\Patient\PatientSearchRepository;
 use App\Repositories\Patient\PatientStatusRepository;
 use App\Repositories\Patient\PatientUpdateRepository;
 use App\Repositories\Patient\PatientProfileRepository;
-use App\Services\Patient\PatientService;
+use App\Services\PatientService;
 use App\Services\Patient\PatientSearchService;
 use App\Services\Patient\PatientStatusService;
 use App\Services\Patient\PatientUpdateService;
@@ -99,6 +100,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(PrescriptionRepositoryInterface::class, PrescriptionRepository::class);
         $this->app->bind(PatientHospitalRepositoryInterface::class, PatientHospitalRepository::class);
         $this->app->bind(DepartmentPatientRepositoryInterface::class, DepartmentPatientRepository::class);
+        $this->app->bind(PatientDepartmentRegistrationServiceInterface::class, PatientService::class);
         $this->app->bind(ExamServiceInterface::class, ExamService::class);
         $this->app->bind(ReportServiceInterface::class, ReportService::class);
         $this->app->bind(ReportRepositoryInterface::class, ReportRepository::class);
@@ -106,21 +108,23 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(TransferRecordRepositoryInterface::class, TransferRecordRepository::class);
         $this->app->bind(DoctorPatientRepositoryInterface::class, DoctorPatientRepository::class);
         $this->app->bind(DoctorPatientServiceInterface::class, DoctorPatientService::class);
-        $this->app->bind(PatientSearchRepositoryInterface::class, PatientSearchRepository::class);
+        
         $this->app->bind(PatientStatusRepositoryInterface::class, PatientStatusRepository::class);
+        $this->app->bind(PatientSearchRepositoryInterface::class, PatientSearchRepository::class);
         $this->app->bind(PatientUpdateRepositoryInterface::class, PatientUpdateRepository::class);
         $this->app->bind(PatientProfileRepositoryInterface::class, PatientProfileRepository::class);
-        $this->app->bind(PatientService::class, PatientRepositoryInterface::class);
-        $this->app->bind(PatientSearchService::class, PatientSearchRepositoryInterface::class);
-        $this->app->bind(PatientStatusService::class, PatientStatusRepositoryInterface::class); 
-        $this->app->bind(PatientUpdateService::class, PatientUpdateRepositoryInterface::class);
-        $this->app->bind(PatientProfileService::class, PatientProfileRepositoryInterface::class);
+        
+        $this->app->bind(PatientSearchService::class, function ($app) {return new PatientSearchService($app->make(PatientSearchRepositoryInterface::class));});
+        $this->app->bind(PatientStatusService::class, function ($app) {return new PatientStatusService($app->make(PatientStatusRepositoryInterface::class));});
+        $this->app->bind(PatientUpdateService::class, function ($app) {return new PatientUpdateService($app->make(PatientUpdateRepositoryInterface::class));});
+        $this->app->bind(PatientProfileService::class, function ($app) {return new PatientProfileService($app->make(PatientProfileRepositoryInterface::class));});
+        
         $this->app->bind(RegisterPatientToDepartmentService::class, RegisterPatientToDepartmentService::class);
         $this->app->bind(RegisterPatientToHospitalService::class, RegisterPatientToHospitalService::class);
         $this->app->bind(AppointmentRepositoryInterface::class, AppointmentRepository::class);
         $this->app->bind(AppointmentServiceInterface::class, AppointmentService::class);
-        $this->app->bind(DocumentRepositoryInterface::class,DocumentRepository::class);
-        $this->app->bind(DocumentServiceInterface::class,DocumentService::class);
-        $this->app->bind(MedicalRecordAccessInterface::class,MedicalRecordAccessRepository::class);
+        $this->app->bind(DocumentRepositoryInterface::class, DocumentRepository::class);
+        $this->app->bind(DocumentServiceInterface::class, DocumentService::class);
+        $this->app->bind(MedicalRecordAccessInterface::class, MedicalRecordAccessRepository::class);
     }
 }

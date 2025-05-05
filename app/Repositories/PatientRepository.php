@@ -7,12 +7,16 @@ use App\Models\Patient;
 use App\Models\MedicalRecord;
 use Illuminate\Pagination\LengthAwarePaginator;
 use App\Models\User;
+use App\Models\DepartmentPatient;
 use Illuminate\Support\Facades\DB;
 
 class PatientRepository implements PatientRepositoryInterface {
     
-    public function __construct(private Patient $patient, private User $user)
-    {}
+    public function __construct(
+        private Patient $patient, 
+        private User $user,
+        private DepartmentPatient $departmentPatient
+    ) {}
     
     public function getUserMedicalRecordAndAllergies(string $id): Patient
     {
@@ -40,15 +44,15 @@ class PatientRepository implements PatientRepositoryInterface {
             $user->password = makePasswordHash($password); 
             $user->setDateOfBirth($data['date_of_birth']);
             $user->setPhoneNumber($data['phone_number']);
-            $user->role = config('constants.roles.assistant');
+            $user->role = $data['role'] ?? config('constants.roles.patient');
             $user->save();
             
             $patient = new $this->patient;
-                $patient->setUserId($user->id);
-                $patient->setGender($data['gender']);
-                $patient->setBloodGroup($data['blood_group']);
-                $patient->emergency_contact_name = $data['emergency_contact_name'];
-                $patient->emergency_contact_phone = $data['emergency_contact_phone'];
+            $patient->setUserId($user->id);
+            $patient->setGender($data['gender']);
+            $patient->setBloodGroup($data['blood_group']);
+            $patient->emergency_contact_name = $data['emergency_contact_name'];
+            $patient->emergency_contact_phone = $data['emergency_contact_phone'];
             $patient->save();
             
             $patient->generateAccessKey();
@@ -57,18 +61,19 @@ class PatientRepository implements PatientRepositoryInterface {
         });
     }
     
-    public function createMedicalRecord(int $patientId, int $hospitalId, ?int $doctorId, string $description = 'Initial registration')
+    public function createMedicalRecord(int $patientId, int $hospitalId, ?int $assistantId, string $description = 'Initial registration'): MedicalRecord
     {
         $medicalRecord = new MedicalRecord();
         $medicalRecord->patient_id = $patientId;
         $medicalRecord->hospital_id = $hospitalId;
+        $medicalRecord->created_by= $assistantId;
         $medicalRecord->description_summarization = $description;
         $medicalRecord->save();
         
         return $medicalRecord;
     }
     
-    public function updatePatientMedicalRecordId(int $patientId, int $medicalRecordId)
+    public function updatePatientMedicalRecordId(int $patientId, int $medicalRecordId): Patient
     {
         $patient = $this->findById($patientId);
         $patient->medical_record_id = $medicalRecordId;
@@ -77,12 +82,12 @@ class PatientRepository implements PatientRepositoryInterface {
         return $patient;
     }
     
-    public function findById(int $id)
+    public function findById(int $id): Patient
     {
         return $this->patient->with('user')->findOrFail($id);
     }
     
-    public function findByAccessKey(string $accessKey)
+    public function findByAccessKey(string $accessKey): ?Patient
     {
         return $this->patient->byAccessKey($accessKey)->with('user')->first();
     }
@@ -100,7 +105,6 @@ class PatientRepository implements PatientRepositoryInterface {
         return true;
     }
 
-
     public function getHospitalRegistrationsById(int $patientId)
     {
         $patient = $this->patient->where('id', $patientId)
@@ -116,14 +120,27 @@ class PatientRepository implements PatientRepositoryInterface {
     {
         $patient = $this->findById($patientId);
         if(!$patient){
-            return false;
+            throw new \Exception(trans('messages.patient.not_found'));
         }
         return $patient->generateAccessKey();
     }
 
-    public function validateAccessKey(string $accessKey): bool
+    public function validateAccessKey(string $accessKey, ?int $patientId = null): bool
     {
-        $patient = $this->findByAccessKey($accessKey);
-        return $patient !== null;
+        $query = $this->patient->where('access_key', $accessKey);
+        
+        if ($patientId !== null) {
+            $query->where('id', $patientId);
+        }
+        
+        return $query->exists();
+    }
+    
+    public function isPatientInDepartment(int $patientId, int $departmentId): bool
+    {
+        return $this->departmentPatient
+            ->where('patient_id', $patientId)
+            ->where('department_id', $departmentId)
+            ->exists();
     }
 }

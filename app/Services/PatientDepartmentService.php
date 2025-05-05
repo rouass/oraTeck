@@ -7,8 +7,7 @@ use App\Interfaces\PatientRepositoryInterface;
 use App\Repositories\Admin\DepartmentRepository;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
-class PatientDepartmentService
-{
+class PatientDepartmentService {
     public function __construct(
         private readonly DepartmentPatientRepositoryInterface $departmentPatientRepository,
         private readonly PatientRepositoryInterface $patientRepository,
@@ -61,14 +60,14 @@ class PatientDepartmentService
             throw $e;
         }
     }
-
+    
     public function getDepartmentDetails(int $departmentId)
     {
         return $this->departmentPatientRepository->getDepartmentById($departmentId);
     }
     
-    public function getDepartmentPatients(int $departmentId)
+    public function getDepartmentPatients(int $departmentId, ?string $search = null, ?int $perPage = null, ?int $page = null, ?string $sortField = null, ?string $sortDirection = null)
     {
-        return $this->departmentPatientRepository->getDepartmentPatients($departmentId);
+        return $this->departmentPatientRepository->getDepartmentPatients($departmentId,  $search,  $perPage,  $page,  $sortField,  $sortDirection  );
     }
 }

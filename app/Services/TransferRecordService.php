@@ -18,7 +18,7 @@ class TransferRecordService
         $this->patientRepository = $patientRepository;
     }
 
-    public function transferPatientRecords(int $patientId, int $hospitalId, string $accessKey,?int $departmentI): bool
+    public function transferPatientRecords(int $patientId, int $hospitalId, string $accessKey,?int $departmentId): bool
     {
         try {
             DB::beginTransaction();

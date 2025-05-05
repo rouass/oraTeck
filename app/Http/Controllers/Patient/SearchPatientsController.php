@@ -9,11 +9,10 @@ use App\Services\Patient\PatientSearchService;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
-class SearchPatientsController extends Controller
-{
+class SearchPatientsController extends Controller {
     public function __construct(private readonly PatientSearchService $patientSearchService)
     {}
-
+    
     public function __invoke(SearchPatientsRequest $request): JsonResponse
     {
         try {
@@ -40,4 +39,3 @@ class SearchPatientsController extends Controller
         ];
     }
 }
-

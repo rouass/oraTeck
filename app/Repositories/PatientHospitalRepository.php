@@ -5,6 +5,7 @@ namespace App\Repositories;
 use App\Interfaces\PatientHospital\PatientHospitalRepositoryInterface;
 use App\Interfaces\PatientRepositoryInterface;
 use App\Interfaces\Admin\HospitalRepositoryInterface;
+use Carbon\Carbon;
 
 class PatientHospitalRepository implements PatientHospitalRepositoryInterface {
     private PatientRepositoryInterface $patientRepository;
@@ -24,6 +25,7 @@ class PatientHospitalRepository implements PatientHospitalRepositoryInterface {
         return [
             'patient_id' => $patientId,
             'hospital_id' => $hospitalId,
+            
         ];
     }
 }
