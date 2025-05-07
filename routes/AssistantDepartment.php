@@ -11,6 +11,5 @@ Route::prefix('/assistant')->middleware([AssistantMiddleware::class])->group(fun
 });
 
 Route::prefix('/departments')->middleware([AssistantMiddleware::class])->group(function () { 
-    /*works*/
     Route::get('/assistant/patients', GetDepartmentPatientsController::class);
 });

@@ -13,6 +13,7 @@ class CreateMedicalRecordsTable extends Migration
             $table->text('description_summarization');
             $table->unsignedBigInteger('patient_id');
             $table->foreign('patient_id')->references('id')->on('patients')->onDelete('cascade');
+            $table->foreign('hospital_id')->references('id')->on('hospitals')->onDelete('cascade');
             $table->unsignedBigInteger('created_by')->nullable();
             $table->foreign('created_by')->references('id')->on('doctors')->onDelete('set null');
             $table->unsignedBigInteger('last_updated_by')->nullable();
@@ -20,7 +21,6 @@ class CreateMedicalRecordsTable extends Migration
             $table->unsignedBigInteger('created_at')->nullable();
             $table->unsignedBigInteger('updated_at')->nullable();
             $table->unsignedBigInteger('deleted_at')->nullable();
-            //lazimni nziid lenna hospital_id
         });
     }
 

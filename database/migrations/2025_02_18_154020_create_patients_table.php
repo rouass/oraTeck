@@ -10,7 +10,7 @@ class CreatePatientsTable extends Migration {
         Schema::create('patients', function (Blueprint $table) {
             $table->id();
             $table->string('gender');
-            $table->string('blood_group');
+            $table->string('blood_group')->nullable;
             $table->unsignedBigInteger('user_id');
             $table->string('emergency_contact_name');
             $table->integer('emergency_contact_phone');

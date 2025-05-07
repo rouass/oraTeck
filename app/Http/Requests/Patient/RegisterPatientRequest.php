@@ -19,7 +19,7 @@ class RegisterPatientRequest extends BaseRequest
             'last_name' => 'required|string',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string',
-            'date_of_birth' => 'required|date',
+            'date_of_birth' => 'required|integer',
             'phone_number' => 'required',
             'gender' => 'nullable|string',
             'blood_group' => 'nullable|string',

@@ -80,7 +80,6 @@ class DoctorPatientRepository implements DoctorPatientRepositoryInterface {
                 ]);
             
             if ($count === 0) {
-                Log::warning("No doctor-patient relationship found to update for patient ID: {$patientId} and doctor ID: {$doctorId}");
                 return false;
             }
             
@@ -97,7 +96,7 @@ class DoctorPatientRepository implements DoctorPatientRepositoryInterface {
     
     public function listDoctorPatients(int $doctorId, ?string $search, int $perPage, int $page, ?string $sortField, ?string $sortDirection)
     {
-        $query = Patient::whereHas('doctors', function ($query) use ($doctorId) {
+        $query = Patient::with('user')->whereHas('doctors', function ($query) use ($doctorId) {
             $query->where('doctor_id', $doctorId);
         });
         
@@ -112,11 +111,19 @@ class DoctorPatientRepository implements DoctorPatientRepositoryInterface {
         $sortField = $sortField ?? 'created_at';
         $sortDirection = $sortDirection ?? 'desc';
         
-        if ($sortField === 'name') {
-            $query->join('users', 'patients.user_id', '=', 'users.id')
-                  ->orderBy('users.first_name', $sortDirection)
-                  ->orderBy('users.last_name', $sortDirection)
-                  ->select('patients.*');
+        $userFields = ['full_name', 'email', 'date_of_birth', 'first_name', 'last_name'];
+        
+        if (in_array($sortField, $userFields)) {
+            if ($sortField === 'full_name') {
+                $query->join('users', 'patients.user_id', '=', 'users.id')
+                      ->orderBy('users.first_name', $sortDirection)
+                      ->orderBy('users.last_name', $sortDirection)
+                      ->select('patients.*');
+            } else {
+                $query->join('users', 'patients.user_id', '=', 'users.id')
+                      ->orderBy('users.' . $sortField, $sortDirection)
+                      ->select('patients.*');
+            }
         } else {
             $query->orderBy($sortField, $sortDirection);
         }

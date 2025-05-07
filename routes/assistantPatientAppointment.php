@@ -8,6 +8,7 @@ use App\Http\Controllers\Appointment\CancelAppointmentController;
 use App\Http\Middleware\AssistantMiddleware;
 use App\Http\Middleware\DepartmentRestrictionMiddleware;
 use App\Http\Controllers\Appointment\GetDoctorAvailableSlotsController;
+
 Route::middleware(AssistantMiddleware::class)->prefix('appointments')->group(function () {
     Route::get('/departments/{id}', GetDepartmentAppointmentsController::class)->name('appointments.department');
     Route::post('/', CreateAppointmentController::class)->middleware(DepartmentRestrictionMiddleware::class)->name('appointments.store');

@@ -53,9 +53,8 @@ return [
     ],
     'department_sort_fields' => ['created_at','name'],
     'doctor_sort_fields' => ['created_at','speciality','user.first_name','user.last_name'],
-    'patient_sort_fields' => ['created_at','gender','blood_group','user.first_name','user.last_name'],
     'per_page_min' => 1,
-    'patient_sort_fields' => ['id', 'created_at', 'updated_at', 'gender', 'blood_group'],
+    'patient_sort_fields' => ['created_at', 'gender', 'blood_group', 'emergency_contact_name', 'emergency_contact_phone','full_name','email','date_of_birth','first_name','last_name'],
     'roles' => [
         'admin' => 1,
         'chief_doctor' => 2,

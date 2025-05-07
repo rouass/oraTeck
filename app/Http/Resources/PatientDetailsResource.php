@@ -11,13 +11,18 @@ class PatientDetailsResource extends JsonResource
         return [
             'id' => $this->id,
             'user' => [
+                'id' => $this->user->id,
                 'first_name' => $this->user->first_name,
                 'last_name' => $this->user->last_name,
                 'email' => $this->user->email,
-                'phone' => $this->user->phone,
+                'phone_number' => $this->user->phone_number,
+                'date_of_birth' => $this->user->date_of_birth,
+                'full_name' => $this->user->getFullName(),
             ],
             'gender' => $this->gender,
             'blood_group' => $this->blood_group,
+            'medical_record_id' => $this->medical_record_id,
+            'access_key' => $this->access_key,
             'emergency_contact' => [
                 'name' => $this->emergency_contact_name,
                 'phone' => $this->emergency_contact_phone,
@@ -41,6 +46,8 @@ class PatientDetailsResource extends JsonResource
                     'document_path' => $allergy->pivot->document_path,
                 ];
             }),
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
         ];
     }
 }

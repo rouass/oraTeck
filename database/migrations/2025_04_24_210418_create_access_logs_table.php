@@ -36,7 +36,6 @@ return new class extends Migration
             $table->foreign('department_id')->references('id')->on('departments')->onDelete('set null');
             $table->foreign('doctor_id')->references('id')->on('doctors')->onDelete('set null');
             $table->foreign('assistant_id')->references('id')->on('assistants')->onDelete('set null');
-            // $table->foreign('emergency_access_id')->references('id')->on('emergency_accesses')->onDelete('set null');
             $table->foreign('consent_request_id')->references('id')->on('consent_requests')->onDelete('set null');
         });
     }
