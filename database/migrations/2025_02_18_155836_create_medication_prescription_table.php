@@ -8,7 +8,7 @@ class CreateMedicationPrescriptionTable extends Migration
 {
     public function up()
     {
-        Schema::create('medication_prescription', function (Blueprint $table) {
+        Schema::create('medication_prescriptions', function (Blueprint $table) {
             $table->foreignId('medication_id')->constrained()->onDelete('cascade');
             $table->foreignId('prescription_id')->constrained()->onDelete('cascade');
             $table->string('dosage');
@@ -22,6 +22,6 @@ class CreateMedicationPrescriptionTable extends Migration
 
     public function down()
     {
-        Schema::dropIfExists('medication_prescription');
+        Schema::dropIfExists('medication_prescriptions');
     }
 }

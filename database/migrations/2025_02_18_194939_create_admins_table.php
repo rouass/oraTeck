@@ -14,7 +14,7 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id');
             $table->unsignedbigInteger('created_at')->unsigned();
             $table->unsignedbigInteger('updated_at')->unsigned();
-            $table->unsignedbigInteger('deleted_at')->unsigned();
+            $table->unsignedBigInteger('deleted_at')->nullable();
             $table->foreign('user_id')
                   ->references('id')
                   ->on('users')
