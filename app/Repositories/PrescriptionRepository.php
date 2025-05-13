@@ -12,6 +12,10 @@ class PrescriptionRepository implements PrescriptionRepositoryInterface
 {
     private MedicationRepositoryInterface $medicationRepository;
     
+    public function getById(string $id): ?Prescription
+    {
+        return Prescription::find($id);
+    }
     public function __construct(MedicationRepositoryInterface $medicationRepository)
     {
         $this->medicationRepository = $medicationRepository;

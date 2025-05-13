@@ -28,7 +28,7 @@ class AssistantCreateRequest extends BaseRequest
             'phone_number'      => 'required|string',
             'cin_document'      => 'required|file|mimes:pdf,doc,docx,jpg,jpeg,png',
             'contract_document' => 'required|file|mimes:pdf,doc,docx,jpg,jpeg,png',
-            'contract_type'     => 'required|integer|min:1|max:3',
+            'contract_type'     => 'required|integer',
         ];
     }
 }

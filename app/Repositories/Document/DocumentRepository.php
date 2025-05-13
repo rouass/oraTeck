@@ -22,7 +22,10 @@ class DocumentRepository implements DocumentRepositoryInterface
     {
         return $this->document->create($data);
     }
-    
+    public function getMedicalRecordById(int $medicalRecordId)
+    {
+        return $this->medicalRecord->findOrFail($medicalRecordId);
+    }
     public function getById(int $id)
     {
         return $this->document->with(['exam', 'report'])->findOrFail($id);

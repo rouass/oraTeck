@@ -53,9 +53,9 @@ class PatientRepository implements PatientRepositoryInterface {
             $patient->setBloodGroup($data['blood_group']);
             $patient->emergency_contact_name = $data['emergency_contact_name'];
             $patient->emergency_contact_phone = $data['emergency_contact_phone'];
+            $patient->generateAccessKey();
             $patient->save();
             
-            $patient->generateAccessKey();
             
             return $patient;
         });

@@ -28,6 +28,7 @@ class RegisterPatientController extends Controller
 
             return ApiResponseClass::sendResponse($patient,trans('messages.patient.registered'),Response::HTTP_CREATED,true);
         } catch (\Throwable $e) {
+            log::error($e);
             return ApiResponseClass::throwError($e,trans('messages.error_occurred'));
         }
     }

@@ -45,4 +45,5 @@ Route::prefix('patient')->middleware(PatientMiddleware::class)->group(function (
     Route::get('documents/{documentId}/stream', StreamOwnDocumentController::class)
         ->middleware([MedicalRecordAccessMiddleware::class . ':document'])
         ->name('patient.documents.stream');
+        
 });

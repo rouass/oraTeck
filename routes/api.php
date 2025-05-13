@@ -10,7 +10,12 @@ use App\Http\Controllers\PasswordReset\ShowResetFormController;
 use App\Http\Controllers\PasswordReset\ResetPasswordController;
 use App\Http\Controllers\Allergy\CheckAllergyController;
 use App\Http\Controllers\Medication\GetMedicationDosageController;
-use App\Http\Controllers\Prescription\CreatePrescriptionController;
+use App\Http\Controllers\Notification\GetNotificationSettingsController;
+use App\Http\Controllers\Notification\UpdateNotificationSettingsController;
+use App\Http\Controllers\Notification\SaveWebPushSubscriptionController;
+use App\Http\Controllers\Notification\GetActiveRemindersController;
+use App\Http\Controllers\Notification\ToggleReminderController;
+use App\Http\Controllers\Notification\SendTestNotificationController;
 
 Route::prefix('auth')->group(function ()
     {
@@ -26,3 +31,13 @@ Route::prefix('auth')->group(function ()
 
     Route::post('/allergy-check', CheckAllergyController::class);
     Route::get('/medications/{id}/dosage-options', GetMedicationDosageController::class);
+
+
+
+Route::get('/notification/settings', GetNotificationSettingsController::class);
+Route::put('/notification/settings', UpdateNotificationSettingsController::class);
+Route::post('/notification/web-push', SaveWebPushSubscriptionController::class);
+Route::get('/notification/reminders', GetActiveRemindersController::class);
+Route::patch('/notification/reminders/{reminderId}/toggle', ToggleReminderController::class);
+Route::post('/notification/test', SendTestNotificationController::class);
+

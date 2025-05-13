@@ -4,33 +4,31 @@ namespace App\Http\Requests\Document;
 
 use App\Http\Requests\BaseRequest;
 
-class UploadDocumentRequest extends BaseRequest
+class UploadDocumentRequest extends BaseRequest 
 {
-    public function authorize():bool
+    public function authorize(): bool 
     {
-        return true; 
+        return true;
     }
 
-    public function rules()
+    public function rules(): array 
     {
         return [
-            'title' => 'required|string',
+            'title' => 'required|string|max:255',
             'document_type' => 'required|string|in:report,exam',
-            'created_by' => 'required|exists:doctors,id',
-            'department_id' => 'nullable|exists:departments,id',
-            'document' => 'required|file|mimes:pdf,doc,docx,jpg,jpeg,png',
-            
+            'document' => 'required|file|mimes:pdf,doc,docx,jpg,jpeg,png|max:10240', // 10MB max file size
+
             'content' => 'required_if:document_type,report|nullable|string',
             'diagnostic' => 'required_if:document_type,report|nullable|string',
-            'report.period' => 'nullable|string',
-            'report.consultation_date' => 'nullable|date',
+            'report.period' => 'nullable|string|max:255',
             'report.patient_id' => 'nullable|exists:patients,id',
-            
-            'exam.type' => 'required_if:document_type,exam|nullable|string',
-            'exam.result' => 'required_if:document_type,exam|nullable|string',
+
+            'exam.type' => 'nullable,exam|nullable|string|max:255',
+            'exam.result' => 'nullable|nullable|string',
             'exam.notes' => 'nullable|string',
             'exam.performed_at' => 'nullable|date',
             'exam.patient_id' => 'nullable|exists:patients,id',
         ];
     }
+
 }

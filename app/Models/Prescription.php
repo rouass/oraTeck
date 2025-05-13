@@ -4,12 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use DateTimeInterface;
+use App\Services\PrescriptionNotificationService;
 
 class Prescription extends Model
 {
     protected $fillable = ['instructions', 'start_date', 'end_date', 'patient_id'];
 
-
+      
+    
     public function patient()
     {
         return $this->belongsTo(Patient::class);
@@ -17,7 +19,25 @@ class Prescription extends Model
 
     public function medications()
     {
-        return $this->belongsToMany(Medication::class, 'medication_prescriptions')->withPivot('dosage', 'frequency', 'duration');
+        return $this->belongsToMany(Medication::class, 'medication_prescriptions')
+            ->withPivot('dosage', 'frequency', 'duration');
+    }
+    
+    public function reminders()
+    {
+        return $this->hasMany(PrescriptionReminder::class);
+    }
+    
+    public function hasActiveReminders(): bool
+    {
+        return $this->reminders()->where('is_active', true)->exists();
+    }
+    
+    public function cancelReminders(): int
+    {
+        return $this->reminders()->where('is_active', true)
+            ->where('is_sent', false)
+            ->update(['is_active' => false]);
     }
 
     protected $dateFormat = 'U';
@@ -86,5 +106,16 @@ class Prescription extends Model
         $this->setAttribute('doctor_id', $doctorId);
         return $this;
     }
-
+    
+    protected static function booted()
+    {
+        static::created(function ($prescription) {
+            \Illuminate\Support\Facades\DB::afterCommit(function() use ($prescription) {
+                $prescription = $prescription->fresh(['medications']);
+                if ($prescription->patient && $prescription->medications->count() > 0) {
+                    app(PrescriptionNotificationService::class)->handleNewPrescription($prescription);
+                }
+            });
+        });
+    }
 }

@@ -25,7 +25,7 @@ class DocumentDetailResource extends JsonResource
                 'content' => $this->report->content,
                 'diagnostic' => $this->report->diagnostic,
                 'period' => $this->report->period,
-                'consultation_date' => $this->report->consultation_date,
+                'consultation_date' => $this->report->consultation_date->format('Y-m-d H:i:s'),
                 'doctor' => [
                     'id' => $this->report->doctor->id,
                     'name' => $this->report->doctor->user->first_name . ' ' . $this->report->doctor->user->last_name

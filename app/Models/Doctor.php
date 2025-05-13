@@ -19,7 +19,8 @@ class Doctor extends Model
     {
         return $this->belongsToMany(Department::class)
             ->using(DepartmentDoctor::class)
-            ->withPivot('is_active');
+            ->withPivot('is_active')
+            ->withTimestamps();
     }
     
     public function workingDays()

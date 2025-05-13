@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -50,6 +51,50 @@ class Patient extends Model {
     {
         return $this->belongsToMany(Doctor::class, 'doctor_patient')
             ->withPivot(['is_active']);
+    }
+    
+    public function notificationSettings()
+    {
+        return $this->hasOne(PatientNotificationSetting::class);
+    }
+    
+    public function prescriptionReminders()
+    {
+        return $this->hasMany(PrescriptionReminder::class);
+    }
+    
+    public function hasEnabledReminders(): bool
+    {
+        $settings = $this->notificationSettings;
+        return $settings ? $settings->receive_prescription_reminders : false;
+    }
+    
+    public function toggleReminders(bool $enabled = null): bool
+    {
+        $settings = $this->notificationSettings ?? $this->notificationSettings()->create([
+            'receive_prescription_notifications' => true,
+            'receive_prescription_reminders' => false
+        ]);
+        
+        $settings->receive_prescription_reminders = $enabled ?? !$settings->receive_prescription_reminders;
+        $settings->save();
+        
+        return $settings->receive_prescription_reminders;
+    }
+    
+    public function saveWebPushSubscription(array $subscription): bool
+    {
+        $settings = $this->notificationSettings ?? $this->notificationSettings()->create([
+            'receive_prescription_notifications' => true,
+            'receive_prescription_reminders' => false
+        ]);
+        
+        $settings->web_push_enabled = true;
+        $settings->web_push_endpoint = $subscription['endpoint'] ?? null;
+        $settings->web_push_p256dh = $subscription['keys']['p256dh'] ?? null;
+        $settings->web_push_auth = $subscription['keys']['auth'] ?? null;
+        
+        return $settings->save();
     }
 
     public function getFullNameAttribute()

@@ -15,7 +15,6 @@ class CreatePrescriptionRequest extends BaseRequest
     {
         return [
             'patient_id' => 'required|exists:patients,id',
-            'doctor_id' => 'required|exists:doctors,id',
             'instructions' => 'required|string',
             'start_date' => 'nullable|integer',
             'end_date' => 'nullable|integer|after_or_equal:start_date',
