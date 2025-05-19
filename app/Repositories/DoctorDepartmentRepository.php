@@ -274,7 +274,7 @@ class DoctorDepartmentRepository implements DoctorDepartmentRepositoryInterface
         }
     }
     
-    protected function findScheduleConflicts(string $doctorId, string $departmentId, array $workingDays): array
+    public function findScheduleConflicts(string $doctorId, string $departmentId, array $workingDays): array
     {
         $conflicts = [];
         $dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -324,6 +324,38 @@ class DoctorDepartmentRepository implements DoctorDepartmentRepositoryInterface
         }
         
         return $conflicts;
+    }
+    
+    public function getDoctorSchedule(string $doctorId): array
+    {
+        $dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        $schedules = [];
+        
+        $workingDays = DoctorDepartmentWorkingDay::where('doctor_id', $doctorId)
+            ->get();
+            
+        foreach ($workingDays as $schedule) {
+            $department = Department::find($schedule->department_id);
+            $dayName = $dayNames[$schedule->day] ?? "Day {$schedule->day}";
+            
+            $schedules[] = [
+                'day' => $schedule->day,
+                'day_name' => $dayName,
+                'department_id' => $schedule->department_id,
+                'department_name' => $department->name ?? '',
+                'start_time' => $schedule->start_time,
+                'end_time' => $schedule->end_time
+            ];
+        }
+        
+        usort($schedules, function($a, $b) {
+            if ($a['day'] == $b['day']) {
+                return $a['start_time'] <=> $b['start_time'];
+            }
+            return $a['day'] <=> $b['day'];
+        });
+        
+        return $schedules;
     }
 
     protected function isTimeOverlap(string $start1, string $end1, string $start2, string $end2): bool
