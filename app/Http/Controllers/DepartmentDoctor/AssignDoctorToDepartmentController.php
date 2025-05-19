@@ -9,8 +9,7 @@ use App\Classes\ApiResponseClass;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Log;
 
-class AssignDoctorToDepartmentController extends Controller
-{
+class AssignDoctorToDepartmentController extends Controller {
     public function __construct(private readonly DoctorDepartmentService $service)
     {}
     
@@ -19,22 +18,12 @@ class AssignDoctorToDepartmentController extends Controller
         try {
             $data = $this->extractRequestData($request);
             
-            $result = $this->service->assignDepartment(
-                $doctorId, 
-                $departmentId, 
-                $data['is_active'],
-                $data['working_days'] 
-            );
+            $result = $this->service->assignDepartment($doctorId, $departmentId, $data['is_active'],$data['working_days'] );
             
-            return ApiResponseClass::sendResponse(
-                $result,
-                trans('messages.doctor.department_assigned'),
-                Response::HTTP_CREATED,
-                true
-            );
-            
+            return ApiResponseClass::sendResponse($result,trans('messages.doctor.department_assigned'),Response::HTTP_CREATED,true);
+
         } catch (\Exception $e) {
-            log::error($e);
+            Log::error($e);
             return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }
     }

@@ -63,6 +63,7 @@ return [
     'doctor' => [
         'department_assigned' => 'Doctor successfully assigned to department',
         'departments_list' => 'Doctor departments retrieved successfully',
+        'invalid_account' => 'Invalid doctor account.',
         'doctors_list' => 'Department doctors retrieved successfully',
     ],       
         
@@ -81,6 +82,7 @@ return [
     'not_found' => 'Medication not found.',
     'found' => 'Medication found.',
     'name_required' => 'Name medication required.',
+    'reminder' => 'Time to take your :name (:dosage)',
 ],
 'mark_invitation_expired' =>'mark_invitation_expired'        ,
 'patient' => [
@@ -88,7 +90,8 @@ return [
         'hospital' => [
             'registered' => 'Patient successfully registered to hospital',
             'already_registered' => 'Patient is already registered to this hospital'
-        ]
+        ],
+    'not_found' => 'Patient account not found.',
     ],
 'access_key_valid' => 'The access key is valid.',
 'access_key_invalid' => 'The access key is invalid.',
@@ -115,7 +118,10 @@ return [
 'patient_details_retrieved' => 'Patient details retrieved successfully.',
 'medical_record_retrieved' => 'Medical record retrieved successfully.',
 'documents_retrieved' => 'Documents retrieved successfully.',
-'document_retrieved' => 'Document retrieved successfully.',    
+'document_retrieved' => 'Document retrieved successfully.',
+'admin_created' => 'User Admin created successfully',
+'missing_config' => 'Fill all the details please',
+'admin_creation_failed' => 'Creation of admin user failed',  
 'appointment' => [
         'list_success' => 'Appointments retrieved successfully',
         'create_success' => 'Appointment created successfully',
@@ -128,6 +134,10 @@ return [
         'doctor_not_in_department' => 'This doctor does not belong to your department',
         'patient_not_in_department' => 'This patient is not registered in your department',
         'invalid_department' => 'You can only access appointments from your own department',
-        'invalid_date_format' => 'Invalid date format'
-    ],
+        'invalid_date_format' => 'Invalid date format',
+        'list_success' => 'Appointments retrieved successfully',
+],    
+'prescription' => [
+    'new' => 'A new prescription has been added',
+],
 ];

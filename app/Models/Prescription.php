@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use DateTimeInterface;
-use App\Services\PrescriptionNotificationService;
 
 class Prescription extends Model
 {
@@ -107,15 +106,4 @@ class Prescription extends Model
         return $this;
     }
     
-    protected static function booted()
-    {
-        static::created(function ($prescription) {
-            \Illuminate\Support\Facades\DB::afterCommit(function() use ($prescription) {
-                $prescription = $prescription->fresh(['medications']);
-                if ($prescription->patient && $prescription->medications->count() > 0) {
-                    app(PrescriptionNotificationService::class)->handleNewPrescription($prescription);
-                }
-            });
-        });
-    }
 }
