@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Repositories\patient;
+namespace App\Repositories\Patient;
 
 use App\Interfaces\Patient\PatientSearchRepositoryInterface;
 use App\Models\Patient;
