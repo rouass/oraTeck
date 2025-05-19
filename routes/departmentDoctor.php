@@ -8,6 +8,7 @@ use App\Http\Controllers\DepartmentDoctor\{
     RemoveDoctorFromDepartmentController,
     RestoreDoctorToDepartmentController,
     GetDepartmentDoctorsController,
+    CheckDoctorScheduleConflictsController
 };
 use App\Http\Middleware\AssistantMiddleware;
 use App\Http\Middleware\AdminMiddleware;
@@ -25,3 +26,4 @@ Route::prefix('/departments/doctors')->middleware([AssistantMiddleware::class])
     ->group(function () {
         Route::get('', GetDepartmentDoctorsController::class);
     });
+Route::post('/doctor/{doctorId}/check-schedule-conflicts', CheckDoctorScheduleConflictsController::class)->middleware([AdminMiddleware::class]);

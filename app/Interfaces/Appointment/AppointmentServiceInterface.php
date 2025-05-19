@@ -13,4 +13,5 @@ interface AppointmentServiceInterface {
     public function cancelAppointment(int $id, int $departmentId, ?int $assistantId = null);
     public function getDoctorAppointments(int $doctorId,?string $dateStart,?string $dateEnd ,?string $status,int $perPage,int $page): LengthAwarePaginator;
     public function getDoctorAvailableSlots(int $doctorId, string $date, int $departmentId): Collection;
+    public function getPatientAppointments(int $patientId, ?string $dateStart = null, ?string $dateEnd = null, ?string $status = null, int $perPage = 10, int $page = 1): LengthAwarePaginator;
 }

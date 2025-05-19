@@ -11,6 +11,7 @@ use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Config;
 
 class AppointmentRepository implements AppointmentRepositoryInterface
 {
@@ -112,58 +113,114 @@ class AppointmentRepository implements AppointmentRepositoryInterface
             ->paginate($perPage, ['*'], 'page', $page);
     }
 
-    public function getDoctorAvailableSlots(int $doctorId, string $date, int $departmentId): Collection
-    {
-        $selectedDate = Carbon::parse($date);
-        $dayOfWeek = $selectedDate->dayOfWeek; 
-        
-        $workingDays = DoctorDepartmentWorkingDay::where('doctor_id', $doctorId)
-            ->where('department_id', $departmentId)
-            ->where('day', $dayOfWeek)
-            ->get();
-            
-        if ($workingDays->isEmpty()) {
-            return collect([]);
-        }
-        
-        $availableSlots = collect();
-        
-        foreach ($workingDays as $workingDay) {
-            $startTime = Carbon::parse($workingDay->getStartTime());
-            $endTime = Carbon::parse($workingDay->getEndTime());
-            $slotDuration = 30; 
-            
-            $currentSlot = clone $startTime;
-            
-            while ($currentSlot < $endTime) {
-                $slotStart = $currentSlot->format('H:i');
-                $slotEnd = (clone $currentSlot)->addMinutes($slotDuration)->format('H:i');
-                
-                $slotDateTime = Carbon::parse($date . ' ' . $slotStart);
-                
-                if ($slotDateTime->isPast()) {
-                    $currentSlot->addMinutes($slotDuration);
-                    continue;
-                }
-                
-                $existingAppointment = Appointment::where('doctor_id', $doctorId)
-                    ->where('department_id', $departmentId)
-                    ->where('date_hour', $slotDateTime)
-                    ->whereIn('status', ['scheduled', 'confirmed'])
-                    ->exists();
-                
-                if (!$existingAppointment) {
-                    $availableSlots->push([
-                        'start_time' => $slotStart,
-                        'end_time' => $slotEnd,
-                        'date_hour' => $slotDateTime->format('Y-m-d H:i:s')
-                    ]);
-                }
-                
-                $currentSlot->addMinutes($slotDuration);
-            }
-        }
-        
-        return $availableSlots->sortBy('start_time')->values();
+public function getDoctorAvailableSlots(int $doctorId, string $date, int $departmentId): Collection
+{
+    $selectedDate = Carbon::parse($date);
+    $dayOfWeek = $selectedDate->dayOfWeek; 
+    
+    if (!$this->checkDoctorBelongsToDepartment($doctorId, $departmentId)) {
+        return collect([]);
     }
+    
+    $workingDays = DoctorDepartmentWorkingDay::where('doctor_id', $doctorId)
+        ->where('department_id', $departmentId)
+        ->where('day', $dayOfWeek)
+        ->get();
+        
+    if ($workingDays->isEmpty()) {
+        return collect([]);
+    }
+    
+    $startOfDay = $selectedDate->copy()->startOfDay()->timestamp;
+    $endOfDay = $selectedDate->copy()->endOfDay()->timestamp;
+    
+    $existingAppointments = $this->model
+        ->where('doctor_id', $doctorId)
+        ->where('department_id', $departmentId)
+        ->whereIn('status', [
+            Config::get('constants.appointments.statuses.scheduled', 'scheduled'), 
+            Config::get('constants.appointments.statuses.confirmed', 'confirmed')
+        ])
+        ->where(function($query) use ($startOfDay, $endOfDay) {
+            $query->where(function($q) use ($startOfDay, $endOfDay) {
+                $q->whereRaw('CAST(date_hour as UNSIGNED) >= ?', [$startOfDay])
+                  ->whereRaw('CAST(date_hour as UNSIGNED) <= ?', [$endOfDay]);
+            });
+        })
+        ->get();
+        
+    $bookedTimes = [];
+    foreach ($existingAppointments as $appointment) {
+        $time = Carbon::createFromTimestamp($appointment->date_hour)->format('H:i');
+        $bookedTimes[] = $time;
+    }
+    
+    Log::debug('Booked slots for doctor ' . $doctorId . ' on ' . $date, $bookedTimes);
+    
+    $allSlots = collect();
+    $slotDuration = Config::get('constants.appointments.slot_duration');
+    
+    foreach ($workingDays as $workingDay) {
+        $startTime = Carbon::parse($workingDay->getStartTime());
+        $endTime = Carbon::parse($workingDay->getEndTime());
+        
+        Log::debug('Working hours for doctor ' . $doctorId . ': ' . 
+                  $startTime->format('H:i') . ' - ' . $endTime->format('H:i'));
+        
+        $currentSlot = clone $startTime;
+        
+        while ($currentSlot < $endTime) {
+            $slotStart = $currentSlot->format('H:i');
+            $slotEnd = (clone $currentSlot)->addMinutes($slotDuration)->format('H:i');
+            
+            $slotDateTime = Carbon::parse($date . ' ' . $slotStart);
+            $slotDateTimeString = $slotDateTime->format('Y-m-d H:i:s');
+            $slotTimestamp = $slotDateTime->timestamp;
+            
+            if ($slotDateTime->isPast()) {
+                $currentSlot->addMinutes($slotDuration);
+                continue;
+            }
+            
+            $isAvailable = !in_array($slotStart, $bookedTimes);
+            
+            if ($isAvailable) {
+                $allSlots->push([
+                    'start_time' => $slotStart,
+                    'end_time' => $slotEnd,
+                    'date_hour' => $slotDateTimeString,
+                    'timestamp' => $slotTimestamp,
+                    'is_available' => true
+                ]);
+            }
+            
+            $currentSlot->addMinutes($slotDuration);
+        }
+    }
+    
+    return $allSlots->sortBy('start_time')->values();
+}
+
+public function getPatientAppointments(int $patientId, ?string $dateStart = null, ?string $dateEnd = null, ?string $status = null, int $perPage = 10, int $page = 1): LengthAwarePaginator
+{
+    $query = $this->model->where('patient_id', $patientId);
+
+    if ($dateStart) {
+        $query->where('date_hour', '>=', Carbon::parse($dateStart)->startOfDay()->timestamp);
+    }
+    
+    if ($dateEnd) {
+        $query->where('date_hour', '<=', Carbon::parse($dateEnd)->endOfDay()->timestamp);
+    }
+    
+    if ($status) {
+        $query->where('status', $status);
+    }
+
+    return $query
+        ->with(['doctor.user', 'department'])
+        ->orderBy('date_hour', 'asc')
+        ->paginate($perPage, ['*'], 'page', $page);
+}
+
 }

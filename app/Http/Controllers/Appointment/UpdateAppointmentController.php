@@ -8,7 +8,6 @@ use App\Interfaces\Appointment\AppointmentServiceInterface;
 use App\Http\Requests\Appointment\UpdateAppointmentRequest;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Log;
-
 class UpdateAppointmentController extends Controller
 {
     public function __construct(private readonly AppointmentServiceInterface $appointmentService)
@@ -33,6 +32,7 @@ class UpdateAppointmentController extends Controller
             return ApiResponseClass::sendResponse($appointment,trans('messages.appointment.update_success'),Response::HTTP_OK,true);
 
         } catch (\Exception $e) {
+            log::error($e);
             return ApiResponseClass::sendResponse(null,$e->getMessage(),$e->getCode() ?: Response::HTTP_BAD_REQUEST,false);
         }
     }

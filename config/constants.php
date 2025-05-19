@@ -79,6 +79,17 @@ return [
         7 => 'Sunday',
     ],
 
+    'appointments' => [
+        'slot_duration' => 15, 
+        'statuses' => [
+            'scheduled' => 'scheduled',
+            'confirmed' => 'confirmed',
+            'completed' => 'completed',
+            'cancelled' => 'cancelled',
+            'no_show' => 'no_show',
+        ]
+    ],
+
     'openfda' => [
         'api_url' => 'https://api.fda.gov/drug/label.json',
         'search_params' => '_exists_:adverse_reactions+AND+_exists_:drug_interactions',
@@ -119,5 +130,27 @@ return [
         'default_severity' => 'Unknown',
     ],
 
+
+
+
+    'appointments' => [
+        'statuses' => [
+            'scheduled' => 'scheduled',
+            'confirmed' => 'confirmed',
+            'completed' => 'completed',
+            'cancelled' => 'cancelled',
+            'no_show' => 'no_show',
+        ],
+        'slot_duration' => 30, // in minutes
+    ],
+    
+    'appointment_change_requests' => [
+        'statuses' => [
+            'pending' => 'pending',
+            'approved' => 'approved',
+            'denied' => 'denied',
+        ],
+    ],
+    
 
 ];

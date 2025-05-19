@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Carbon\Carbon;
+use App\Models\Block;
 
 class DepartmentRepository implements DepartmentRepositoryInterface
 {
@@ -67,12 +68,25 @@ class DepartmentRepository implements DepartmentRepositoryInterface
         return $department;
     }
     public function getDepartmentsByBlockId(int $blockId, ?string $search, int $perPage, int $page, string $sortField, string $sortDirection): LengthAwarePaginator
-    {
-        return $this->model->query()
-            ->where('block_id', $blockId)
-            ->search($search)
-            ->sort($sortField, $sortDirection)
-            ->paginate($perPage, ['*'], 'page', $page);
+    {   
+        $blockExists = Block::where('id', $blockId)->exists();
+            
+            if (!$blockExists) {
+                throw new ModelNotFoundException(trans('messages.admin.block_not_found'));
+            }
+            
+            $query = $this->model->query()->where('block_id', $blockId);
+            
+            if (!empty($search)) {
+                $query->search($search);
+            }
+            
+            $query->sort($sortField, $sortDirection);
+            $countBeforePagination = $query->count();
+            $result = $query->paginate($perPage, ['*'], 'page', $page);
+            
+            return $result;
+
     }
 
 }

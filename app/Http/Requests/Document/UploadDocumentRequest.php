@@ -16,7 +16,7 @@ class UploadDocumentRequest extends BaseRequest
         return [
             'title' => 'required|string|max:255',
             'document_type' => 'required|string|in:report,exam',
-            'document' => 'required|file|mimes:pdf,doc,docx,jpg,jpeg,png|max:10240', // 10MB max file size
+            'document' => 'required|file|mimes:pdf,doc,docx,jpg,jpeg,png|max:10240',
 
             'content' => 'required_if:document_type,report|nullable|string',
             'diagnostic' => 'required_if:document_type,report|nullable|string',

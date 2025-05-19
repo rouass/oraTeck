@@ -1,4 +1,4 @@
-<?php
+<?php 
 namespace App\Http\Controllers\Appointment;
 
 use App\Http\Controllers\Controller;
@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Carbon\Carbon;
 
-class GetDoctorAvailableSlotsController extends Controller
+class GetDoctorAvailableSlotsController extends Controller 
 {
     public function __construct(private readonly AppointmentServiceInterface $appointmentService)
     {}

@@ -17,4 +17,6 @@ interface AppointmentRepositoryInterface
     public function checkAppointmentBelongsToDepartment(int $appointmentId, int $departmentId): bool;
     public function getDoctorAppointments(int $doctorId,?string $dateStart = null,?string $dateEnd  = null,?string $status    = null,int $perPage  ,int $page  ): LengthAwarePaginator;
     public function getDoctorAvailableSlots(int $doctorId, string $date, int $departmentId): Collection;
+    public function getPatientAppointments(int $patientId, ?string $dateStart = null, ?string $dateEnd = null, ?string $status = null, int $perPage = 10, int $page = 1): LengthAwarePaginator;
+
 }

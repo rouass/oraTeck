@@ -18,6 +18,8 @@ class DoctorDepartmentRepository implements DoctorDepartmentRepositoryInterface
     {
         [$doctor, $department] = $this->findDoctorAndDepartment($doctorId, $departmentId);
 
+        $this->validateWorkingDays($doctorId, $departmentId, $workingDays);
+
         DB::beginTransaction();
         try {
             $result = $doctor->departments()->syncWithoutDetaching([
@@ -40,7 +42,7 @@ class DoctorDepartmentRepository implements DoctorDepartmentRepositoryInterface
             
             DB::commit();
             
-            log::info('Doctor assigned to department', [
+            Log::info('Doctor assigned to department', [
                 'doctor_id' => $doctorId,
                 'department_id' => $departmentId,
                 'is_active' => $isActive,
@@ -211,6 +213,8 @@ class DoctorDepartmentRepository implements DoctorDepartmentRepositoryInterface
 
     public function updateDoctorWorkingDays(string $doctorId, string $departmentId, array $workingDays): bool
     {
+        $this->validateWorkingDays($doctorId, $departmentId, $workingDays);
+
         DB::beginTransaction();
         try {
             $departmentDoctor = DepartmentDoctor::where('doctor_id', $doctorId)
@@ -259,5 +263,75 @@ class DoctorDepartmentRepository implements DoctorDepartmentRepositoryInterface
             );
         }
         return [$doctor, $department];
+    }
+
+    protected function validateWorkingDays(string $doctorId, string $departmentId, array $workingDays): void
+    {
+        $conflicts = $this->findScheduleConflicts($doctorId, $departmentId, $workingDays);
+        
+        if (!empty($conflicts)) {
+            throw new \Exception(json_encode($conflicts));
+        }
+    }
+    
+    protected function findScheduleConflicts(string $doctorId, string $departmentId, array $workingDays): array
+    {
+        $conflicts = [];
+        $dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        
+        $doctor = Doctor::with('user')->find($doctorId);
+        $doctorName = $doctor->user->name ?? "Doctor #$doctorId";
+        
+        foreach ($workingDays as $dayInfo) {
+            $day = $dayInfo['day'];
+            $startTime = $dayInfo['start_time'];
+            $endTime = $dayInfo['end_time'];
+            $dayName = $dayNames[$day] ?? "Day $day";
+            
+            $existingSchedules = DoctorDepartmentWorkingDay::where('doctor_id', $doctorId)
+                ->where('department_id', '!=', $departmentId)
+                ->where('day', $day)
+                ->with('department')
+                ->get();
+            
+            foreach ($existingSchedules as $schedule) {
+                if ($this->isTimeOverlap($startTime, $endTime, $schedule->start_time, $schedule->end_time)) {
+                    $conflictDept = Department::find($schedule->department_id);
+                    
+                    $conflicts[] = [
+                        'day' => $day,
+                        'day_name' => $dayName,
+                        'proposed_schedule' => [
+                            'department_id' => $departmentId,
+                            'department_name' => Department::find($departmentId)->name ?? '',
+                            'start_time' => $startTime,
+                            'end_time' => $endTime
+                        ],
+                        'conflicting_schedule' => [
+                            'department_id' => $schedule->department_id,
+                            'department_name' => $conflictDept->name ?? '',
+                            'start_time' => $schedule->start_time,
+                            'end_time' => $schedule->end_time
+                        ],
+                        'doctor' => [
+                            'id' => $doctorId,
+                            'name' => $doctorName
+                        ],
+                        'message' => "Schedule conflict on $dayName: Doctor is already scheduled in {$conflictDept->name} from {$schedule->start_time} to {$schedule->end_time}"
+                    ];
+                }
+            }
+        }
+        
+        return $conflicts;
+    }
+
+    protected function isTimeOverlap(string $start1, string $end1, string $start2, string $end2): bool
+    {
+        return (
+            ($start1 >= $start2 && $start1 < $end2) || 
+            ($end1 > $start2 && $end1 <= $end2) ||   
+            ($start1 <= $start2 && $end1 >= $end2)  
+        );
     }
 }

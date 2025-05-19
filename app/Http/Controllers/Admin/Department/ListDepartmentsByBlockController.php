@@ -17,10 +17,9 @@ class ListDepartmentsByBlockController
     public function __invoke(ListDepartmentsByBlockRequest $request): JsonResponse
     {
         try {
-            $blockId = $request->query('blockId');
             $filters = $this->getFilters($request);
             
-            $departments = $this->departmentRepositoryInterface->getDepartmentsByBlockId($blockId,$filters['search'],$filters['per_page'],$filters['page'],$filters['sort_field'],$filters['sort_direction']);
+            $departments = $this->departmentRepositoryInterface->getDepartmentsByBlockId($request->blockId,$filters['search'],$filters['per_page'],$filters['page'],$filters['sort_field'],$filters['sort_direction']);
             
             return ApiResponseClass::sendResponse($departments, trans('messages.admin.department_list'), Response::HTTP_OK, true);
         } catch (\Exception $e) {

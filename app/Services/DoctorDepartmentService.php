@@ -7,58 +7,38 @@ use App\Classes\ApiResponseClass;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Log;
+
 class DoctorDepartmentService {
     public function __construct(private readonly DoctorDepartmentRepositoryInterface $repository)
     {}
     
     public function assignDepartment(
         string $doctorId, 
-        string $departmentId, 
+        string $departmentId,
         bool $isActive = true,
         array $workingDays = []
     ): array
     {
-        DB::beginTransaction();
-        
-        try {
-            
-            $result = $this->repository->assignDepartment($doctorId, $departmentId, $isActive, $workingDays);
-            DB::commit();
-            
-            return $result;
-        } catch (\Exception $e) {
-            DB::rollBack();
-            throw new \Exception(trans('messages.error_occurred'));
-        }
+        return $this->repository->assignDepartment($doctorId, $departmentId, $isActive, $workingDays);
     }
     
     public function removeDoctorFromDepartment(string $doctorId, string $departmentId): bool
     {
-        DB::beginTransaction();
-        
-        try {
-            $result = $this->repository->removeDoctorFromDepartment($doctorId, $departmentId);
-            DB::commit();
-            
-            return $result;
-        } catch (\Exception $e) {
-            DB::rollBack();
-            throw $e;
-        }
+        return $this->repository->removeDoctorFromDepartment($doctorId, $departmentId);
     }
     
     public function restoreDoctorToDepartment(string $doctorId, string $departmentId): bool
     {
-        DB::beginTransaction();
-        
-        try {
-            $result = $this->repository->restoreDoctorToDepartment($doctorId, $departmentId);
-            DB::commit();
-            
-            return $result;
-        } catch (\Exception $e) {
-            DB::rollBack();
-            throw $e;
-        }
+        return $this->repository->restoreDoctorToDepartment($doctorId, $departmentId);
+    }
+    
+    public function updateDepartmentStatus(string $doctorId, string $departmentId, bool $isActive): bool
+    {
+        return $this->repository->updateDepartmentStatus($doctorId, $departmentId, $isActive);
+    }
+    
+    public function updateDoctorWorkingDays(string $doctorId, string $departmentId, array $workingDays): bool
+    {
+        return $this->repository->updateDoctorWorkingDays($doctorId, $departmentId, $workingDays);
     }
 }

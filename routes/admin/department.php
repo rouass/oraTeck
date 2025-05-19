@@ -7,7 +7,8 @@ use App\Http\Controllers\Admin\Department\{
    ShowDepartmentController,
    UpdateDepartmentController,
    DestroyDepartmentController,
-   GetDepartmentDetailedController
+   GetDepartmentDetailedController,
+   ListDepartmentsByBlockController
 };
 use \App\Http\Middleware\AdminMiddleware;
 
@@ -18,4 +19,6 @@ Route::prefix('/department')->middleware(AdminMiddleware::class)->group(function
     Route::put('/{id}', UpdateDepartmentController::class);
     Route::delete('/{id}', DestroyDepartmentController::class);
     Route::get('/{id}/details', GetDepartmentDetailedController::class);
+    Route::post('/block', ListDepartmentsByBlockController::class);
+
 });

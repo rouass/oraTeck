@@ -76,3 +76,4 @@ class DepartmentDoctor extends Pivot
         return $date->getTimestamp();
     }
 }
+
