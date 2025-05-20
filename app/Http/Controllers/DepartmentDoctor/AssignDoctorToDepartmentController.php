@@ -23,6 +23,22 @@ class AssignDoctorToDepartmentController extends Controller {
             return ApiResponseClass::sendResponse($result,trans('messages.doctor.department_assigned'),Response::HTTP_CREATED,true);
 
         } catch (\Exception $e) {
+            $errorMessage = $e->getMessage();
+            $decodedMessage = json_decode($errorMessage, true);
+
+            if (is_array($decodedMessage)) {
+                return ApiResponseClass::sendResponse(
+                    [
+                        'conflicts' => $decodedMessage,
+                        'doctor_id' => $doctorId,
+                        'department_id' => $departmentId
+                    ],
+                    trans('messages.doctor.schedule_conflicts_found'),
+                    Response::HTTP_CONFLICT,
+                    false
+                );
+            }
+            
             Log::error($e);
             return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }

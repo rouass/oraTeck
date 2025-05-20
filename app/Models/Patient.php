@@ -91,21 +91,6 @@ class Patient extends Model {
         return $settings->receive_prescription_reminders;
     }
     
-    public function saveWebPushSubscription(array $subscription): bool
-    {
-        $settings = $this->notificationSettings ?? $this->notificationSettings()->create([
-            'receive_prescription_notifications' => true,
-            'receive_prescription_reminders' => false
-        ]);
-        
-        $settings->web_push_enabled = true;
-        $settings->web_push_endpoint = $subscription['endpoint'] ?? null;
-        $settings->web_push_p256dh = $subscription['keys']['p256dh'] ?? null;
-        $settings->web_push_auth = $subscription['keys']['auth'] ?? null;
-        
-        return $settings->save();
-    }
-
     public function getFullNameAttribute()
     {
         return $this->user->first_name . ' ' . $this->user->last_name;

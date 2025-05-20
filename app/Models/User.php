@@ -11,6 +11,7 @@ use DateTimeInterface;
 use App\Notifications\ResetPassword;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Hash;
 
 
 class User extends Authenticatable {
@@ -106,7 +107,7 @@ class User extends Authenticatable {
     }
     public function setPassword(string $password): self
     {
-        $this->attributes['password'] = $password;
+        $this->attributes['password'] = Hash::make($password);
         return $this;
     }
     
