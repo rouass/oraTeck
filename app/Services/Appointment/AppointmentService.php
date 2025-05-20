@@ -12,14 +12,18 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Config;
+use App\Services\AccessLogService;
 
 class AppointmentService implements AppointmentServiceInterface 
 {
     protected $repository;
-    
-    public function __construct(AppointmentRepositoryInterface $repository)
-    {
+    protected $accessLogService;
+    public function __construct(
+        AppointmentRepositoryInterface $repository,
+        AccessLogService $accessLogService
+    ) {
         $this->repository = $repository;
+        $this->accessLogService = $accessLogService;
     }
     
     public function getDepartmentAppointments(int $departmentId, array $filters = [])
@@ -36,56 +40,59 @@ class AppointmentService implements AppointmentServiceInterface
         return $this->repository->getAppointmentById($id);
     }
     
+    
     public function createAppointment(int $patientId, int $doctorId, string $dateHour, string $reason, ?string $notes = null, ?string $status = 'scheduled', ?int $departmentId = null, ?int $assistantId = null)
     {
         if (!$assistantId) {
             throw new \Exception(trans('messages.appointment.assistant_not_found'),Response::HTTP_BAD_REQUEST);
         }
-        
+
         $assistant = Assistant::find($assistantId);
-        
+
         if (!$assistant) {
             throw new \Exception(trans('messages.appointment.assistant_not_found'),Response::HTTP_BAD_REQUEST);
         }
-        
+
         if (!$assistant->department_id) {
             throw new \Exception(trans('messages.appointment.assistant_no_department'),Response::HTTP_BAD_REQUEST);
         }
-        
+
         if (!$departmentId || $departmentId <= 0) {
             $departmentId = $assistant->department_id;
         }
-        
+
         if ($departmentId <= 0) {
             throw new \Exception(trans('messages.appointment.invalid_department'),Response::HTTP_BAD_REQUEST);
         }
-        
+
         if ($assistant->department_id != $departmentId) {
             throw new \Exception(trans('messages.appointment.not_your_department'),Response::HTTP_FORBIDDEN);
         }
-        
+
         if (!$this->repository->checkDoctorBelongsToDepartment($doctorId, $departmentId)) {
             throw new \Exception(trans('messages.appointment.doctor_not_in_department'),Response::HTTP_FORBIDDEN);
         }
-        
+
         if (!$this->repository->checkPatientBelongsToDepartment($patientId, $departmentId)) {
             throw new \Exception(trans('messages.appointment.patient_not_in_department'),Response::HTTP_FORBIDDEN);
         }
 
-
-        
         $appointmentData = [
             'patient_id' => $patientId,
             'doctor_id' => $doctorId,
             'date_hour' => $dateHour,
             'reason' => $reason,
             'notes' => $notes,
-            'status' => $status ?: Config::get('constants.appointments.statuses.scheduled', 'scheduled'),
+            'status' => $status ?: Config::get('constants.appointments.statuses.scheduled'),
             'department_id' => $departmentId,
             'created_by' => $assistantId
         ];
+
+        $appointment = $this->repository->createAppointment($appointmentData);
         
-        return $this->repository->createAppointment($appointmentData);
+        $this->accessLogService->log('create', 'appointment', $appointment->id, ['patient_id' => $patientId,    'doctor_id' => $doctorId,'department_id' => $departmentId,'assistant_id' => $assistantId]);
+        
+        return $appointment;
     }
     
     public function updateAppointment(int $id, int $departmentId, ?int $doctorId = null, ?string $dateHour = null, ?string $reason = null, ?string $notes = null, ?string $status = null, ?int $assistantId = null)

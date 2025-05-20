@@ -24,7 +24,7 @@ class PatientService
         $this->departmentPatientRepository = $departmentPatientRepository;
     }
 
-    public function createPatient(string $first_name, string $last_name, string $email, ?string $password, string $date_of_birth, string $phone_number, ?string $gender, ?string $blood_group, ?string $emergency_contact_name, ?string $emergency_contact_phone, int $hospital_id, int $department_id, ?int $assistant_id): Patient {
+    public function createPatient(string $first_name, string $last_name, string $email, string $date_of_birth, string $phone_number, ?string $gender, ?string $blood_group, ?string $emergency_contact_name, ?string $emergency_contact_phone, int $hospital_id, int $department_id, ?int $assistant_id, ?string $cin = null): Patient {
         try {
             DB::beginTransaction();
             
@@ -32,13 +32,13 @@ class PatientService
                 'first_name' => $first_name,
                 'last_name' => $last_name,
                 'email' => $email,
-                'password' => $password,
                 'date_of_birth' => $date_of_birth,
                 'phone_number' => $phone_number,
                 'gender' => $gender,
                 'blood_group' => $blood_group,
                 'emergency_contact_name' => $emergency_contact_name,
                 'emergency_contact_phone' => $emergency_contact_phone,
+                'cin' => $cin,
             ]);
             
             $this->patientRepository->registerToHospital($patient->id, $hospital_id);
@@ -61,6 +61,16 @@ class PatientService
             DB::rollBack();
             throw $e;
         }
+    }
+    
+    public function updatePassword(int $patientId, string $newPassword): bool
+    {
+        return $this->patientRepository->updatePassword($patientId, $newPassword);
+    }
+    
+    public function needsPasswordChange(int $patientId): bool
+    {
+        return $this->patientRepository->needsPasswordChange($patientId);
     }
     
     public function getPatientDetails(int $patientId): Patient

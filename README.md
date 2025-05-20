@@ -25,7 +25,7 @@ If Passport is not yet installed:
 php artisan passport:install
 
 If it's already installed, you just need to run:
-hphp artisan passport:client --password
+php artisan passport:client --password
 
 Once you get the PASSPORT_PASSWORD_GRANT_CLIENT_SECRET & PASSPORT_PASSWORD_SECRET, copy them to your .env file.
 

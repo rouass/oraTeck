@@ -7,6 +7,7 @@ use App\Classes\ApiResponseClass;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Facades\Log;
 
 class PatientAppointmentsController
 {
@@ -17,7 +18,7 @@ class PatientAppointmentsController
     public function __invoke(Request $request): JsonResponse
     {
         try {
-            $patient = getAuthenticatedUser('api')->user()->patient;
+            $patient = getAuthenticatedUser('api')->patient;
 
             if (! $patient) {
                 return ApiResponseClass::sendResponse(null,trans('messages.patient.not_found'),Response::HTTP_NOT_FOUND,false);
@@ -29,6 +30,7 @@ class PatientAppointmentsController
 
             return ApiResponseClass::sendResponse($appointments,trans('messages.appointment.list_success'),Response::HTTP_OK,true);
         } catch (\Exception $e) {
+            log::error($e);
             return ApiResponseClass::throwError($e,trans('messages.error_occurred'));
         }
     }

@@ -8,7 +8,16 @@ use DateTimeInterface;
 use Illuminate\Support\Str;
 
 class Patient extends Model {
-    protected $fillable = ['user_id','gender', 'blood_group','medical_record_id','access_key','emergency_contact_name','emergency_contact_phone'
+    protected $fillable = [
+        'user_id',
+        'gender', 
+        'blood_group',
+        'medical_record_id',
+        'access_key',
+        'emergency_contact_name',
+        'emergency_contact_phone',
+        'cin',
+        'password_changed'
     ];
 
     public function user()
@@ -123,6 +132,17 @@ class Patient extends Model {
         $this->save();
     }
 
+    public function needsPasswordChange(): bool
+    {
+        return !$this->password_changed;
+    }
+
+    public function markPasswordChanged()
+    {
+        $this->password_changed = true;
+        $this->save();
+    }
+
     public function scopeSearch(Builder $query, ?string $search): Builder
     {
         if (!empty($search)) {
@@ -130,7 +150,8 @@ class Patient extends Model {
                 $q->orWhere('gender', 'LIKE', "%{$search}%")
                   ->orWhere('blood_group', 'LIKE', "%{$search}%")
                   ->orWhere('emergency_contact_name', 'LIKE', "%{$search}%")
-                  ->orWhere('emergency_contact_phone', 'LIKE', "%{$search}%");
+                  ->orWhere('emergency_contact_phone', 'LIKE', "%{$search}%")
+                  ->orWhere('cin', 'LIKE', "%{$search}%");
                 $q->orWhereHas('user', function ($userQuery) use ($search) {
                     $userQuery->where('first_name', 'LIKE', "%{$search}%")
                         ->orWhere('last_name', 'LIKE', "%{$search}%")
@@ -212,6 +233,16 @@ class Patient extends Model {
     public function setAccessKey($value)
     {
         $this->attributes['access_key'] = $value;
+    }
+    
+    public function getCin()
+    {
+        return $this->attributes['cin'] ?? null;
+    }
+    
+    public function setCin($value)
+    {
+        $this->attributes['cin'] = $value;
     }
 
     public function isRegisteredAtHospital($hospitalId)

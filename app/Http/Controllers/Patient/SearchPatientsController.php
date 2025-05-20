@@ -12,23 +12,23 @@ use Symfony\Component\HttpFoundation\Response;
 class SearchPatientsController extends Controller {
     public function __construct(private readonly PatientSearchService $patientSearchService)
     {}
-    
+     
     public function __invoke(SearchPatientsRequest $request): JsonResponse
     {
         try {
             $search = $request->input('search');
             $filters = $this->getFilters($request);
-            
+             
             $departmentId = getAuthenticatedUser('api')->assistant->department_id;
-            
+             
             $patients = $this->patientSearchService->searchPatients($search,$departmentId,$filters['per_page'],$filters['page'],$filters['sort_field'],$filters['sort_direction']);
-            
+             
             return ApiResponseClass::sendResponse($patients,trans('messages.patient.search_results'),Response::HTTP_OK,true);
         } catch (\Exception $e) {
             return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }
     }
-    
+     
     protected function getFilters(SearchPatientsRequest $request): array
     {
         return [

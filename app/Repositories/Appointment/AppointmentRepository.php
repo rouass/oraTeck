@@ -155,7 +155,6 @@ public function getDoctorAvailableSlots(int $doctorId, string $date, int $depart
         $bookedTimes[] = $time;
     }
     
-    Log::debug('Booked slots for doctor ' . $doctorId . ' on ' . $date, $bookedTimes);
     
     $allSlots = collect();
     $slotDuration = Config::get('constants.appointments.slot_duration');

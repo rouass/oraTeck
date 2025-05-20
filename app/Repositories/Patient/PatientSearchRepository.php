@@ -44,6 +44,10 @@ class PatientSearchRepository implements PatientSearchRepositoryInterface {
         $patient = $this->patient->byAccessKey($identifier)->first();
         
         if (!$patient) {
+            $patient = $this->patient->where('cin', $identifier)->first();
+        }
+        
+        if (!$patient) {
             $patient = $this->patient->whereHas('user', function($q) use ($identifier) {
                 $q->where('phone_number', $identifier);
             })->first();
@@ -72,7 +76,7 @@ class PatientSearchRepository implements PatientSearchRepositoryInterface {
     
     public function getLimitedPatientInfo($patientId): array
     {
-        $patient = $this->patient->select(['id', 'user_id'])
+        $patient = $this->patient->select(['id', 'user_id', 'cin'])
             ->with(['user:id,first_name,last_name,phone_number,date_of_birth'])
             ->find($patientId);
         
@@ -105,11 +109,20 @@ class PatientSearchRepository implements PatientSearchRepositoryInterface {
             ->hospitals()
             ->exists();
         
+        $age = null;
+        if ($patient->user->date_of_birth) {
+            $dobDateTime = date_create($patient->user->date_of_birth);
+            if ($dobDateTime !== false) {
+                $age = date_diff($dobDateTime, date_create('now'))->y;
+            }
+        }
+        
         return [
             'id' => $patient->id,
             'name' => $patient->user->first_name . ' ' . $patient->user->last_name,
             'phone_number' => $patient->user->phone_number,
-            'age' => $patient->user->date_of_birth ? date_diff(date_create($patient->user->date_of_birth), date_create('now'))->y : null,
+            'cin' => $patient->cin, 
+            'age' => $age,
             'registered_in_hospital' => $isInCurrentHospital,
             'registered_in_department' => false,
             'registered_in_system' => $isInAnyHospital,

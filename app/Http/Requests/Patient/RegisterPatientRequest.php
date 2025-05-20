@@ -18,13 +18,13 @@ class RegisterPatientRequest extends BaseRequest
             'first_name' => 'required|string',
             'last_name' => 'required|string',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|string',
             'date_of_birth' => 'required|integer',
             'phone_number' => 'required',
             'gender' => 'nullable|string',
             'blood_group' => 'nullable|string',
             'emergency_contact_name' => 'nullable|string',
             'emergency_contact_phone' => 'nullable|string',
+            'cin' => 'required|string|unique:patients,cin',
         ];
     }
 }

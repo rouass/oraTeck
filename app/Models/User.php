@@ -104,6 +104,11 @@ class User extends Authenticatable {
         $this->attributes['email'] = $email;
         return $this;
     }
+    public function setPassword(string $password): self
+    {
+        $this->attributes['password'] = $password;
+        return $this;
+    }
     
     public function getDateOfBirth(): string
     {
