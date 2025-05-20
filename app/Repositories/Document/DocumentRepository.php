@@ -5,30 +5,46 @@ namespace App\Repositories\Document;
 use App\Interfaces\Document\DocumentRepositoryInterface;
 use App\Models\Document;
 use App\Models\MedicalRecord;
+use App\Models\Doctor;
+use App\Models\Patient;
+use App\Models\User;
+use App\Services\AccessLogService;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Auth;
 
-class DocumentRepository implements DocumentRepositoryInterface 
+class DocumentRepository implements DocumentRepositoryInterface
 {
     protected $document;
     protected $medicalRecord;
+    protected $accessLogService;
     
-    public function __construct(Document $document, MedicalRecord $medicalRecord)
-    {
+    public function __construct(
+        Document $document, 
+        MedicalRecord $medicalRecord,
+        AccessLogService $accessLogService
+    ) {
         $this->document = $document;
         $this->medicalRecord = $medicalRecord;
+        $this->accessLogService = $accessLogService;
     }
     
     public function store(array $data)
     {
         return $this->document->create($data);
     }
+
     public function getMedicalRecordById(int $medicalRecordId)
     {
         return $this->medicalRecord->findOrFail($medicalRecordId);
     }
+
     public function getById(int $id)
     {
-        return $this->document->with(['exam', 'report'])->findOrFail($id);
+        $document = $this->document->with(['exam', 'report'])->findOrFail($id);
+        
+        $this->logDocumentAccess($document->id);
+        
+        return $document;
     }
     
     public function getByMedicalRecordId(int $medicalRecordId, ?string $documentType = null, int $perPage = 15)
@@ -39,40 +55,93 @@ class DocumentRepository implements DocumentRepositoryInterface
             $query->where('type', $documentType);
         }
         
-        return $query->paginate($perPage);
+        $documents = $query->paginate($perPage);
+        
+        if ($documents->count() > 0) {
+            $this->logMedicalRecordAccess($medicalRecordId);
+        }
+        
+        return $documents;
     }
     
     public function getMedicalRecordByPatientId(int $patientId)
     {
         return $this->medicalRecord->where('patient_id', $patientId)->firstOrFail();
     }
-    
-    public function logAccess(int $documentId, int $userId): void
+
+    public function logDocumentAccess(int $documentId, ?int $userId = null, ?string $userType = null): void
     {
-        $document = $this->document->findOrFail($documentId);
-        $user = app()->make(\App\Models\User::class)->where('id', function($query) use ($userId) {
-            $query->select('user_id')
-                ->from('doctors')
-                ->where('id', $userId)
-                ->union(function($query) use ($userId) {
-                    $query->select('user_id')
-                        ->from('patients')
-                        ->where('id', $userId);
-                });
-        })->first();
-        
-        if (!$user) {
-            log:error($user);
-            return; 
+        try {
+            $document = $this->document->findOrFail($documentId);
+            $medicalRecord = $this->medicalRecord->findOrFail($document->medical_record_id);
+            $patientId = $medicalRecord->patient_id;
+            
+            if (!$userId) {
+                $user = getAuthenticatedUser('api');
+                if (!$user) {
+                    return;
+                }
+                $userId = $user->id;
+            }
+            
+            $doctorId = null;
+            $departmentId = null;
+            $hospitalId = null;
+            
+            if ($userType === 'doctor' || !$userType) {
+                $doctor = Doctor::where('user_id', $userId)->first();
+                if ($doctor) {
+                    $doctorId = $doctor->id;
+                    $departmentId = $doctor->department_id;
+                    $hospitalId = $doctor->hospital_id;
+                    $userType = 'doctor';
+                }
+            }
+            
+            $this->accessLogService->log('view','document', $documentId, [
+                'patient_id' => $patientId,
+                'doctor_id' => $doctorId,
+                'department_id' => $departmentId,
+                'hospital_id' => $hospitalId,
+            ]);
+            
+        } catch (\Exception $e) {
+            Log::error( $e);
         }
-        
-        $document->accessLogs()->create([
-            'user_id' => $user->id,
-            'action' => 'view',
-            'ip_address' => request()->ip(),
-            'user_agent' => request()->userAgent(),
-            'resource_id' => $documentId,
-            'resource_type' => get_class($document)
-        ]);
+    }
+
+    public function logMedicalRecordAccess(int $medicalRecordId): void
+    {
+        try {
+            $medicalRecord = $this->medicalRecord->findOrFail($medicalRecordId);
+            $patientId = $medicalRecord->patient_id;
+            
+            $user = getAuthenticatedUser('api');
+
+            if (!$user) {
+                return;
+            }
+            
+            $doctor = Doctor::where('user_id', $user->id)->first();
+            $doctorId = $doctor ? $doctor->id : null;
+            $departmentId = $doctor ? $doctor->department_id : null;
+            $hospitalId = $doctor ? $doctor->hospital_id : null;
+            $userType = $doctor ? 'doctor' : null;
+            
+            $this->accessLogService->log('view', 'medicalRecrd', $medicalRecordId, [
+                'patient_id' => $patientId,
+                'doctor_id' => $doctorId,
+                'department_id' => $departmentId,
+                'hospital_id' => $hospitalId,
+            ]);
+            
+        } catch (\Exception $e) {
+            Log::error( $e);
+        }
+    }
+    
+    public function logAccess(int $documentId, int $userId, string $userType = null): void
+    {
+        $this->logDocumentAccess($documentId, $userId, $userType);
     }
 }
