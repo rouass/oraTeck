@@ -30,9 +30,7 @@ class Department extends Model
     public function doctors()
     {
         return $this->belongsToMany(Doctor::class, 'department_doctor')
-            ->using(DepartmentDoctor::class)
-            ->withPivot('is_active')
-            ->wherePivot('deleted_at', null);
+            ->withPivot('is_active');
     }
     
     public function workingDays()

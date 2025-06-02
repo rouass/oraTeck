@@ -13,6 +13,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Config;
 use App\Services\AccessLogService;
+use App\Interfaces\Notification\AppointmentNotificationServiceInterface;
 
 class AppointmentService implements AppointmentServiceInterface 
 {
@@ -20,10 +21,12 @@ class AppointmentService implements AppointmentServiceInterface
     protected $accessLogService;
     public function __construct(
         AppointmentRepositoryInterface $repository,
-        AccessLogService $accessLogService
+        AccessLogService $accessLogService,
+        AppointmentNotificationServiceInterface $appointmentNotificationService
     ) {
         $this->repository = $repository;
         $this->accessLogService = $accessLogService;
+        $this->appointmentNotificationService = $appointmentNotificationService;
     }
     
     public function getDepartmentAppointments(int $departmentId, array $filters = [])
@@ -85,7 +88,9 @@ class AppointmentService implements AppointmentServiceInterface
             'notes' => $notes,
             'status' => $status ?: Config::get('constants.appointments.statuses.scheduled'),
             'department_id' => $departmentId,
-            'created_by' => $assistantId
+            'created_by' => $assistantId,
+            'notifications_enabled' => true 
+
         ];
 
         $appointment = $this->repository->createAppointment($appointmentData);
@@ -163,9 +168,9 @@ class AppointmentService implements AppointmentServiceInterface
         return $this->repository->deleteAppointment($id);
     }
 
-    public function getDoctorAppointments(int $doctorId, ?string $dateStart, ?string $dateEnd, ?string $status, int $perPage, int $page): LengthAwarePaginator
+    public function getDoctorAppointments(int $doctorId, ?string $dateStart = null, ?string $dateEnd = null, ?string $status = null, ?string $search = null, int $perPage = 10, int $page = 1): LengthAwarePaginator
     {
-        return $this->repository->getDoctorAppointments($doctorId, $dateStart, $dateEnd, $status, $perPage, $page);
+        return $this->repository->getDoctorAppointments($doctorId, $dateStart, $dateEnd, $status, $search, $perPage, $page);
     }
 
     public function getDoctorAvailableSlots(int $doctorId, string $date, int $departmentId): Collection
@@ -186,28 +191,29 @@ class AppointmentService implements AppointmentServiceInterface
         
         return $this->repository->getDoctorAvailableSlots($doctorId, $parsedDate, $departmentId);
     }
+    
     public function getPatientAppointments(int $patientId, ?string $dateStart = null, ?string $dateEnd = null, ?string $status = null, int $perPage = 10, int $page = 1): LengthAwarePaginator
-{
-    if ($dateStart) {
-        try {
-            Carbon::parse($dateStart);
-        } catch (\Exception $e) {
-            throw new \Exception(trans('messages.appointment.invalid_date_format'), Response::HTTP_BAD_REQUEST);
+    {
+        if ($dateStart) {
+            try {
+                Carbon::parse($dateStart);
+            } catch (\Exception $e) {
+                throw new \Exception(trans('messages.appointment.invalid_date_format'), Response::HTTP_BAD_REQUEST);
+            }
         }
-    }
-    
-    if ($dateEnd) {
-        try {
-            Carbon::parse($dateEnd);
-        } catch (\Exception $e) {
-            throw new \Exception(trans('messages.appointment.invalid_date_format'), Response::HTTP_BAD_REQUEST);
+        
+        if ($dateEnd) {
+            try {
+                Carbon::parse($dateEnd);
+            } catch (\Exception $e) {
+                throw new \Exception(trans('messages.appointment.invalid_date_format'), Response::HTTP_BAD_REQUEST);
+            }
         }
+        
+        if ($status && !in_array($status, Config::get('constants.appointments.statuses', ['scheduled', 'confirmed', 'cancelled', 'completed']))) {
+            throw new \Exception(trans('messages.appointment.invalid_status'), Response::HTTP_BAD_REQUEST);
+        }
+        
+        return $this->repository->getPatientAppointments($patientId, $dateStart, $dateEnd, $status, $perPage, $page);
     }
-    
-    if ($status && !in_array($status, Config::get('constants.appointments.statuses', ['scheduled', 'confirmed', 'cancelled', 'completed']))) {
-        throw new \Exception(trans('messages.appointment.invalid_status'), Response::HTTP_BAD_REQUEST);
-    }
-    
-    return $this->repository->getPatientAppointments($patientId, $dateStart, $dateEnd, $status, $perPage, $page);
-}
 }

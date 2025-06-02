@@ -10,7 +10,8 @@ class DepartmentDoctor extends Pivot
     protected $fillable = ['doctor_id', 'department_id', 'is_active'];
     
     use SoftDeletes;
-    
+    protected $foreignKey = 'doctor_id';
+    protected $relatedKey = 'department_id';
     public function doctor()
     {
         return $this->belongsTo(Doctor::class);

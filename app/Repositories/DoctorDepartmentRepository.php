@@ -26,29 +26,21 @@ class DoctorDepartmentRepository implements DoctorDepartmentRepositoryInterface
                 $department->getId() => ['is_active' => $isActive] 
             ]);
             
-            DoctorDepartmentWorkingDay::where('doctor_id', $doctorId)
-                ->where('department_id', $departmentId)
-                ->delete();
-            
             foreach ($workingDays as $dayInfo) {
-                DoctorDepartmentWorkingDay::create([
-                    'doctor_id' => $doctorId,
-                    'department_id' => $departmentId,
-                    'day' => $dayInfo['day'],
-                    'start_time' => $dayInfo['start_time'],
-                    'end_time' => $dayInfo['end_time']
-                ]);
+                DoctorDepartmentWorkingDay::updateOrCreate(
+                    [
+                        'doctor_id' => $doctorId,
+                        'department_id' => $departmentId,
+                        'day' => $dayInfo['day']
+                    ],
+                    [
+                        'start_time' => $dayInfo['start_time'],
+                        'end_time' => $dayInfo['end_time']
+                    ]
+                );
             }
             
             DB::commit();
-            
-            Log::info('Doctor assigned to department', [
-                'doctor_id' => $doctorId,
-                'department_id' => $departmentId,
-                'is_active' => $isActive,
-                'working_days' => $workingDays,
-                'result' => $result
-            ]);
             
             return $result;
         } catch (\Exception $e) {
@@ -150,6 +142,7 @@ class DoctorDepartmentRepository implements DoctorDepartmentRepositoryInterface
     {
         DB::beginTransaction();
         try {
+            $this->findDoctorAndDepartment($doctorId, $departmentId);
             $departmentDoctor = DepartmentDoctor::where('doctor_id', $doctorId)
                 ->where('department_id', $departmentId)
                 ->first();
@@ -157,13 +150,11 @@ class DoctorDepartmentRepository implements DoctorDepartmentRepositoryInterface
             if (!$departmentDoctor) {
                 throw new ModelNotFoundException(trans('messages.department.doctor_not_found'));
             }
-
+            $departmentDoctor->softDeleteDepartment();
             DoctorDepartmentWorkingDay::where('doctor_id', $doctorId)
                 ->where('department_id', $departmentId)
                 ->delete();
-                
-            $departmentDoctor->softDeleteDepartment();
-            
+
             DB::commit();
             return true;
         } catch (\Exception $e) {
@@ -176,7 +167,8 @@ class DoctorDepartmentRepository implements DoctorDepartmentRepositoryInterface
     {
         DB::beginTransaction();
         try {
-            $departmentDoctor = DepartmentDoctor::withTrashed()
+            $this->findDoctorAndDepartment($doctorId, $departmentId);
+            $departmentDoctor = DepartmentDoctor::onlyTrashed()
                 ->where('doctor_id', $doctorId)
                 ->where('department_id', $departmentId)
                 ->first();
@@ -189,6 +181,7 @@ class DoctorDepartmentRepository implements DoctorDepartmentRepositoryInterface
 
             DB::commit();
             return true;
+            
         } catch (\Exception $e) {
             DB::rollBack();
             throw $e;
@@ -197,21 +190,117 @@ class DoctorDepartmentRepository implements DoctorDepartmentRepositoryInterface
 
     public function updateDepartmentStatus(string $doctorId, string $departmentId, bool $isActive): bool
     {
-        $doctor = Doctor::findOrFail($doctorId);
-        $department = Department::findOrFail($departmentId);
+            $doctor = Doctor::findOrFail($doctorId);
+            $department = Department::findOrFail($departmentId);
 
-        $pivot = $doctor->departments()
-            ->wherePivot('department_id', $department->getId())
-            ->first();
+            $pivot = $doctor->departments()
+                ->wherePivot('department_id', $department->getId())
+                ->first();
 
-        if (!$pivot) {
+            if (!$pivot) {
             throw new \Exception(trans('messages.department.doctor_not_found'));
-        }
+            }
 
-        return $pivot->pivot->setIsActive($isActive)->save();
+            $result = $pivot->pivot->setIsActive($isActive)->save();
+            return $result;
     }
 
     public function updateDoctorWorkingDays(string $doctorId, string $departmentId, array $workingDays): bool
+    {
+        $this->validateWorkingDays($doctorId, $departmentId, $workingDays);
+
+        DB::beginTransaction();
+        try {
+            $departmentDoctor = DepartmentDoctor::where('doctor_id', $doctorId)
+                ->where('department_id', $departmentId)
+                ->first();
+
+            if (!$departmentDoctor) {
+                throw new ModelNotFoundException(trans('messages.department.doctor_not_found'));
+            }
+
+            foreach ($workingDays as $dayInfo) {
+                DoctorDepartmentWorkingDay::updateOrCreate(
+                    [
+                        'doctor_id' => $doctorId,
+                        'department_id' => $departmentId,
+                        'day' => $dayInfo['day']
+                    ],
+                    [
+                        'start_time' => $dayInfo['start_time'],
+                        'end_time' => $dayInfo['end_time']
+                    ]
+                );
+            }
+            
+            DB::commit();
+            return true;
+            
+        } catch (\Exception $e) {
+            DB::rollBack();
+            throw $e;
+        }
+    }
+
+    public function addDoctorWorkingDays(string $doctorId, string $departmentId, array $workingDays): bool
+    {
+        $this->validateWorkingDays($doctorId, $departmentId, $workingDays);
+
+        DB::beginTransaction();
+        try {
+            $departmentDoctor = DepartmentDoctor::where('doctor_id', $doctorId)
+                ->where('department_id', $departmentId)
+                ->first();
+
+            if (!$departmentDoctor) {
+                throw new ModelNotFoundException(trans('messages.department.doctor_not_found'));
+            }
+
+            foreach ($workingDays as $dayInfo) {
+                $existingDay = DoctorDepartmentWorkingDay::where('doctor_id', $doctorId)
+                    ->where('department_id', $departmentId)
+                    ->where('day', $dayInfo['day'])
+                    ->first();
+
+                if (!$existingDay) {
+                    DoctorDepartmentWorkingDay::create([
+                        'doctor_id' => $doctorId,
+                        'department_id' => $departmentId,
+                        'day' => $dayInfo['day'],
+                        'start_time' => $dayInfo['start_time'],
+                        'end_time' => $dayInfo['end_time']
+                    ]);
+                }
+            }
+            
+            DB::commit();
+            return true;
+            
+        } catch (\Exception $e) {
+            DB::rollBack();
+            throw $e;
+        }
+    }
+
+    public function removeDoctorWorkingDays(string $doctorId, string $departmentId, array $days): bool
+    {
+        DB::beginTransaction();
+        try {
+            DoctorDepartmentWorkingDay::where('doctor_id', $doctorId)
+                ->where('department_id', $departmentId)
+                ->whereIn('day', $days)
+                ->delete();
+            
+            DB::commit();
+            return true;
+            
+        } catch (\Exception $e) {
+            DB::rollBack();
+            throw $e;
+        }
+    }
+
+    public function replaceDoctorWorkingDays(string $doctorId, string $departmentId, array $workingDays): bool
     {
         $this->validateWorkingDays($doctorId, $departmentId, $workingDays);
 
@@ -241,6 +330,7 @@ class DoctorDepartmentRepository implements DoctorDepartmentRepositoryInterface
             
             DB::commit();
             return true;
+            
         } catch (\Exception $e) {
             DB::rollBack();
             throw $e;

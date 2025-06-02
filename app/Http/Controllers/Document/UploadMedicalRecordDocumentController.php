@@ -14,7 +14,6 @@ class UploadMedicalRecordDocumentController
     public function __construct(private readonly DocumentService $documentService)
     {}
 
-    
 public function __invoke(UploadDocumentRequest $request, int $medicalRecordId): JsonResponse 
 {
     try {
@@ -32,8 +31,9 @@ public function __invoke(UploadDocumentRequest $request, int $medicalRecordId): 
     }
 }
 
-protected function getInputData(UploadDocumentRequest $request, int $createdBy, int $patientId): array
-{
+
+
+protected function getInputData(UploadDocumentRequest $request, int $createdBy, int $patientId): array {
     return [
         'title'                => $request->input('title'),
         'document_type'        => $request->input('document_type'),
@@ -41,13 +41,13 @@ protected function getInputData(UploadDocumentRequest $request, int $createdBy, 
         'department_id'        => null,
         'content'              => $request->input('content'),
         'diagnostic'           => $request->input('diagnostic'),
-        'report_period'        => $request->input('report.period'),
-        'consultation_date'    => null, 
+        'report_period'        => $request->input('report_period'),
+        'consultation_date'    => $request->input('consultation_date'),
         'report_patient_id'    => $patientId,
-        'exam_type'            => $request->input('exam.type'),
-        'exam_result'          => $request->input('exam.result'),
-        'exam_notes'           => $request->input('exam.notes'),
-        'exam_performed_at'    => $request->input('exam.performed_at'),
+        'exam_type'            => $request->input('exam_type'),
+        'exam_result'          => $request->input('exam_result'), 
+        'exam_notes'           => $request->input('exam_notes'),
+        'exam_performed_at'    => $request->input('exam_performed_at'), 
         'exam_patient_id'      => $patientId,
         'document_file'        => $request->file('document'),
     ];

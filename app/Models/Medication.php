@@ -66,64 +66,64 @@ class Medication extends Model
 
     public function getDescription(): ?string
     {
-        return $this->attributes['description'];
+        return $this->attributes['description']?? '';
     }
 
     public function getBrandName(): string 
     { 
-        return $this->attributes['brand_name'];
+        return $this->attributes['brand_name']?? '';
     }
-    public function getGenericName(): string 
-    { 
-        return $this->attributes['generic_name'];
+    public function getGenericName(): string
+    {
+        return $this->generic_name ?? '';
     }
     public function getManufacturer(): string 
     { 
-        return $this->attributes['manufacturer'];
+        return $this->attributes['manufacturer']?? '';
     }
     public function getDrugClass(): string 
     { 
-        return $this->attributes['drug_class'];
+        return $this->attributes['drug_class']?? '';
     }
     public function getIndications(): string 
     { 
-        return $this->attributes['indications'];
+        return $this->attributes['indications']?? '';
     }
     public function getContraindications(): string 
     { 
-        return $this->attributes['contraindications'];
+        return $this->attributes['contraindications']?? '';
     }
     public function getDosageForm(): string 
     { 
-        return $this->attributes['dosage_form'];
+        return $this->attributes['dosage_form']?? '';
     }
     public function getDosageStrength(): string 
     { 
-        return $this->attributes['dosage_strength'];
+        return $this->attributes['dosage_strength']?? '';
     }
     public function getDosageInstructions(): string 
     { 
-        return $this->attributes['dosage_instructions'];
+        return $this->attributes['dosage_instructions']?? '';
     }
     public function getRoute(): string 
     { 
-        return $this->attributes['route'];
+        return $this->attributes['route']?? '';
     }
     public function getSideEffects(): string 
     { 
-        return $this->attributes['side_effects'];
+        return $this->attributes['side_effects']?? '';
     }
     public function getWarnings(): string 
     { 
-        return $this->attributes['warnings'];
+        return $this->attributes['warnings']?? '';
     }
     public function getDrugInteractions(): string 
     { 
-        return $this->attributes['drug_interactions'];
+        return $this->attributes['drug_interactions']?? '';
     }
     public function getStorageInstructions(): string 
     { 
-        return $this->attributes['storage_instructions'];
+        return $this->attributes['storage_instructions']?? '';
     }
     public function isPrescriptionRequired(): bool { return $this->attributes['prescription_required']; }
 

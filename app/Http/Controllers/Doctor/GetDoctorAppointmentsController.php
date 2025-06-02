@@ -25,7 +25,7 @@ class GetDoctorAppointmentsController extends Controller
 
             $filters = $this->getFilters($request);
 
-            $appointments = $this->appointmentService->getDoctorAppointments($doctorId,$filters['date_start'],$filters['date_end'],$filters['status'],$filters['per_page'],$filters['page']);
+            $appointments = $this->appointmentService->getDoctorAppointments($doctorId,$filters['date_start'],$filters['date_end'],$filters['status'],$filters['search'],$filters['per_page'],$filters['page']);
 
             return ApiResponseClass::sendResponse($appointments,trans('messages.appointment.list_success'),Response::HTTP_OK,true);
         } catch (\Exception $e) {
@@ -39,8 +39,9 @@ class GetDoctorAppointmentsController extends Controller
             'date_start' => $request->input('date_start'),
             'date_end'   => $request->input('date_end'),
             'status'     => $request->input('status'),
+            'search'     => $request->input('search'), 
             'per_page'   => $request->input('per_page', config('constants.per_page_default')),
-            'page'       => $request->input('page',     config('constants.page_default')),
+            'page'       => $request->input('page', config('constants.page_default')),
         ];
     }
 }
