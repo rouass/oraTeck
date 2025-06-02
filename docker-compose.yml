@@ -15,6 +15,7 @@ services:
             - './vendor/laravel/sail/database/mysql/create-testing-database.sh:/docker-entrypoint-initdb.d/10-create-testing-database.sh'
         networks:
             - sail
+
     phpmyadmin:
         image: phpmyadmin/phpmyadmin:latest
         container_name: phpmyadmin
@@ -31,11 +32,12 @@ services:
         networks:
             - sail
         restart: always
+
     nginx:
         build:
             context: "./docker/nginx"
         depends_on:
-            -   php-fpm
+            - php-fpm
         volumes:
             - ${NGINX_SSL_PATH}:/etc/nginx/ssl
             - ${APP_CODE_PATH_HOST}:${APP_CODE_PATH_CONTAINER}${APP_CODE_CONTAINER_FLAG}
@@ -47,16 +49,17 @@ services:
         networks:
             - sail
 
-
     php-fpm:
         build:
             context: "./docker/php-fpm"
         volumes:
-            -   ${APP_CODE_PATH_HOST}:${APP_CODE_PATH_CONTAINER}${APP_CODE_CONTAINER_FLAG}
+            - ${APP_CODE_PATH_HOST}:${APP_CODE_PATH_CONTAINER}${APP_CODE_CONTAINER_FLAG}
         networks:
             - sail
         expose:
             - "9000"
+        depends_on:
+            - nlp-service
 
     laravel-horizon:
         build:
@@ -69,7 +72,21 @@ services:
         extra_hosts:
             - "dockerhost:${DOCKER_HOST_IP}"
         networks:
-            - sail        
+            - sail
+
+    nlp-service:
+        build:
+        
+            context: /home/rouass/ora-teck-api/medicalSummarization
+        ports:
+            - "5000:5000"
+        environment:
+            - TRANSFORMERS_CACHE=/app/models
+        volumes:
+            - /home/rouass/ora-teck-api/medicalSummarization/models:/app/models
+        networks:
+            - sail
+        restart: unless-stopped
 
 networks:
     sail:

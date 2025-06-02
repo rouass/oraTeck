@@ -38,5 +38,10 @@ return [
         'login_endpoint'  => env('PASSPORT_LOGIN_ENDPOINT', 'http://localhost:8000/oauth/token'),
         'token_endpoint'  => env('PASSPORT_TOKEN_ENDPOINT', 'http://localhost:8000/oauth/token'),
     ],
+     'nlp' => [
+        'endpoint' => env('NLP_SERVICE_ENDPOINT'),
+        'timeout' => env('NLP_SERVICE_ENDPOINT'),
+        'enabled' => env('NLP_SERVICE_ENDPOINT'),
+    ],
 
 ];

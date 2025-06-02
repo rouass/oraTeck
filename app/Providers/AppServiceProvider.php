@@ -79,7 +79,9 @@ use App\Services\OCR\OCRService;
 use App\Services\Document\DocumentOCRService;
 use App\Interfaces\Notification\NotificationServiceInterface;
 use App\Services\Notification\NotificationService;
-
+use App\Interfaces\NLPServiceInterface;
+use App\Services\NLPService;
+use App\Models\Document;
 class AppServiceProvider extends ServiceProvider
 {
     public function boot(): void
@@ -136,8 +138,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(OCRService::class, function ($app) {return new OCRService();});
         $this->app->bind(DocumentServiceInterface::class, DocumentService::class);
         $this->app->bind(NotificationServiceInterface::class, NotificationService::class);
-    
-    
+        $this->app->bind(NLPServiceInterface::class, NLPService::class);
     }
 
 }

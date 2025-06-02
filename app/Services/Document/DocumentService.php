@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Carbon\Carbon;
 use App\Models\MedicalRecord;
 
@@ -23,7 +24,7 @@ class DocumentService implements DocumentServiceInterface
     private $documentRepository;
     private $medicalRecordAccess;
 
-    public function __construct(DocumentRepositoryInterface $documentRepository,MedicalRecordAccessInterface $medicalRecordAccess)
+    public function __construct(DocumentRepositoryInterface $documentRepository, MedicalRecordAccessInterface $medicalRecordAccess)
     {
         $this->documentRepository = $documentRepository;
         $this->medicalRecordAccess = $medicalRecordAccess;
@@ -34,6 +35,7 @@ class DocumentService implements DocumentServiceInterface
         $medicalRecord = $this->documentRepository->getMedicalRecordById($medicalRecordId);
         return $medicalRecord->patient_id;
     }
+
     public function getDocuments(int $patientId, int $userId, string $userType, ?string $documentType = null, int $perPage = 15): array 
     {
         $hasAccess = $this->medicalRecordAccess->canAccessPatient($patientId, $userId, $userType);
@@ -100,49 +102,76 @@ class DocumentService implements DocumentServiceInterface
         ]);
     }
 
-      public function uploadDocument(int $medicalRecordId,string $title,string $documentType,int $createdBy,?int $departmentId = null,?string $content = null,?string $diagnostic = null,?string $reportPeriod = null,?string $consultationDate = null,?int $reportPatientId = null,?string $examType = null,?string $examResult = null,?string $examNotes = null,?string $examPerformedAt = null,?int $examPatientId = null,$file = null): Document
-       {
+    public function uploadDocument(int $medicalRecordId,string $title,string $documentType,int $createdBy,?int $departmentId = null,?string $content = null,?string $diagnostic = null,?string $reportPeriod = null,?string $consultationDate = null,?int $reportPatientId = null,?string $examType = null,?string $examResult = null,?string $examNotes = null,?string $examPerformedAt = null,?int $examPatientId = null,$file = null): Document
+    {
         return DB::transaction(function () use (
-            $medicalRecordId, $title, $documentType, $createdBy, 
-            $departmentId, $content, $diagnostic, $reportPeriod, 
-            $consultationDate, $reportPatientId, $examType, $examResult, 
-            $examNotes, $examPerformedAt, $examPatientId, $file
+            $medicalRecordId, $title, $documentType, $createdBy, $departmentId, 
+            $content, $diagnostic, $reportPeriod, $consultationDate, $reportPatientId, 
+            $examType, $examResult, $examNotes, $examPerformedAt, $examPatientId, $file
         ) {
-            $medicalRecord = MedicalRecord::findOrFail($medicalRecordId);
-            $patientId = $medicalRecord->patient_id;
+            try {
+                $medicalRecord = MedicalRecord::findOrFail($medicalRecordId);
+                $patientId = $medicalRecord->patient_id;
 
-            $filePath = $file->store('documents/' . $medicalRecordId, 'local') ;
+                $filePath = null;
+                $originalName = null;
+                $mimeType = null;
 
-            $documentData = ['title' => $title,'medical_record_id' => $medicalRecordId,'document_type' => $documentType,'created_by' => $createdBy,'department_id' => $departmentId,'file_path' => $filePath,'original_name' => $file ? $file->getClientOriginalName() : null,'mime_type' => $file ? $file->getMimeType() : null];
+                if ($file) {
+                    $filePath = $file->store('private/documents/' . $medicalRecordId, 'local');
+                    $originalName = $file->getClientOriginalName();
+                    $mimeType = $file->getMimeType();
+                }
 
-            $document = $this->documentRepository->store($documentData);
-
-            if ($documentType === 'report') {
-                $reportData = [
-                'document_id' => $document->id,
-                'content' => $content,
-                'diagnostic' => $diagnostic,
-                'period' => $reportPeriod,
-                'consultation_date' => $consultationDate ?? Carbon::now()->timestamp,
-                'patient_id' => $reportPatientId ?? $patientId, 
-                'doctor_id' => $createdBy,
-                'department_id' => $departmentId
+                $documentData = [
+                    'title' => $title,
+                    'medical_record_id' => $medicalRecordId,
+                    'document_type' => $documentType,
+                    'created_by' => $createdBy,
+                    'department_id' => $departmentId,
+                    'file_path' => $filePath,
+                    'original_name' => $originalName,
+                    'mime_type' => $mimeType,
+                    'processing_status' => 'pending', 
                 ];
-                                Report::create(array_filter($reportData));
-                            } elseif ($documentType === 'exam') {
-                                $examData = [
-                'document_id' => $document->id,
-                'type' => $examType,
-                'result' => $examResult,
-                'notes' => $examNotes,
-                'performed_at' => $examPerformedAt,
-                'doctor_id' => $createdBy,
-                'patient_id' => $examPatientId ?? $patientId
-                ];
-                Exam::create(array_filter($examData));
+
+
+                $document = $this->documentRepository->store($documentData);
+
+
+                if ($documentType === 'report') {
+                    $reportData = [
+                        'document_id' => $document->id,
+                        'content' => $content,
+                        'diagnostic' => $diagnostic,
+                        'period' => $reportPeriod,
+                        'consultation_date' => $consultationDate ?? Carbon::now()->timestamp,
+                        'patient_id' => $reportPatientId ?? $patientId,
+                        'doctor_id' => $createdBy,
+                        'department_id' => $departmentId
+                    ];
+                    
+                    $report = Report::create(array_filter($reportData));
+                    
+                } elseif ($documentType === 'exam') {
+                    $examData = [
+                        'document_id' => $document->id,
+                        'type' => $examType,
+                        'result' => $examResult,
+                        'notes' => $examNotes,
+                        'performed_at' => $examPerformedAt,
+                        'doctor_id' => $createdBy,
+                        'patient_id' => $examPatientId ?? $patientId
+                    ];
+                    
+                    $exam = Exam::create(array_filter($examData));
+                }
+
+                return $document;
+
+            } catch (\Exception $e) {
+                throw $e;
             }
-
-            return $document;
         });
     }
 }

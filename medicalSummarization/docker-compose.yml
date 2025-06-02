@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  nlp-service:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - TRANSFORMERS_CACHE=/app/models
+    volumes:
+      - ./models:/app/models
+    restart: unless-stopped

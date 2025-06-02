@@ -11,7 +11,9 @@ use App\Http\Controllers\PasswordReset\ResetPasswordController;
 use App\Http\Controllers\Allergy\CheckAllergyController;
 use App\Http\Controllers\Medication\GetMedicationDosageController;
 use App\Http\Controllers\Notification\GetActiveRemindersController;
-
+use App\Http\Controllers\NLPController;
+use App\Http\Controllers\Document\UploadMedicalRecordDocumentController;
+use App\Http\Middleware\DoctorMiddleware;
 Route::prefix('auth')->group(function ()
     {
         Route::post('/login', LoginController::class)->name('login');;
@@ -28,4 +30,4 @@ Route::prefix('auth')->group(function ()
     Route::get('/medications/{id}/dosage-options', GetMedicationDosageController::class);
 
 Route::get('/notification/reminders', GetActiveRemindersController::class);
-
+Route::post('/medical-records/{medicalRecordId}/documents', UploadMedicalRecordDocumentController::class)->middleware([DoctorMiddleware::class]);
