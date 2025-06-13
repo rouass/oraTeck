@@ -20,7 +20,14 @@ class UserInvitationMail extends Mailable
 
     public function build()
     {
-        return $this->subject("You're invited to join as a ".ucfirst($this->role))
+        $subjectKey = match($this->role) {
+            'doctor' => 'emails.invitation.doctor_subject',
+            'assistant' => 'emails.invitation.assistant_subject', 
+            'patient' => 'emails.invitation.patient_subject',
+            default => 'emails.invitation.default_subject'
+        };
+
+        return $this->subject(__($subjectKey))
                    ->markdown('emails.user_invitation', [
                         'url' => config('app.frontend_url') . "/accept-invitation?token=" . $this->token . "&email=" . $this->user->email . "&role=" . $this->role,
                         'user' => $this->user,

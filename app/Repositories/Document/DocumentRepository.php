@@ -61,11 +61,7 @@ class DocumentRepository implements DocumentRepositoryInterface
         }
         
         $documents = $query->paginate($perPage);
-        
-        if ($documents->count() > 0) {
-            $this->logMedicalRecordAccess($medicalRecordId);
-        }
-        
+
         return $documents;
     }
     
@@ -97,8 +93,6 @@ class DocumentRepository implements DocumentRepositoryInterface
                 $doctor = Doctor::where('user_id', $userId)->first();
                 if ($doctor) {
                     $doctorId = $doctor->id;
-                    $departmentId = $doctor->department_id;
-                    $hospitalId = $doctor->hospital_id;
                     $userType = 'doctor';
                 }
             }
@@ -106,8 +100,6 @@ class DocumentRepository implements DocumentRepositoryInterface
             $this->accessLogService->log('view','document', $documentId, [
                 'patient_id' => $patientId,
                 'doctor_id' => $doctorId,
-                'department_id' => $departmentId,
-                'hospital_id' => $hospitalId,
             ]);
             
         } catch (\Exception $e) {
@@ -130,14 +122,11 @@ class DocumentRepository implements DocumentRepositoryInterface
             $doctor = Doctor::where('user_id', $user->id)->first();
             $doctorId = $doctor ? $doctor->id : null;
             $departmentId = $doctor ? $doctor->department_id : null;
-            $hospitalId = $doctor ? $doctor->hospital_id : null;
             $userType = $doctor ? 'doctor' : null;
             
             $this->accessLogService->log('view', 'medicalRecrd', $medicalRecordId, [
                 'patient_id' => $patientId,
                 'doctor_id' => $doctorId,
-                'department_id' => $departmentId,
-                'hospital_id' => $hospitalId,
             ]);
             
         } catch (\Exception $e) {

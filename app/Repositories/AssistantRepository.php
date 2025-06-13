@@ -40,6 +40,7 @@ class AssistantRepository implements AssistantRepositoryInterface
         });
     }
 
+
     private function updateUserData($user, array $userData, array $files): void
     {
         if (!empty($files)) {

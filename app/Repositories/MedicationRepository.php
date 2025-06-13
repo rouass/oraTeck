@@ -57,8 +57,8 @@ class MedicationRepository implements MedicationRepositoryInterface
     {
         $medication = new Medication();
         $medication->setName($medicationData['name']);
-        $medication->setDescription($medicationData['description'] ?? null);
-        $medication->setSideEffects($medicationData['side_effects'] ?? null);
+        $medication->setDescription($medicationData['description'] ?? "");
+        $medication->setSideEffects($medicationData['side_effects'] ?? "");
         // $medication->setManufacturer($medicationData['manufacturer'] ?? null);
         $medication->save();
         return $medication;

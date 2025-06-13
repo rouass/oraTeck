@@ -5,7 +5,7 @@ namespace App\Http\Requests\Admin\Assistant;
 use App\Http\Requests\BaseRequest;
 use Carbon\Carbon;
 
-class CreateAssistantRequest extends BaseRequest
+class AssistantCreateRequest extends BaseRequest
 {
     public function authorize(): bool
     {

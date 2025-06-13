@@ -58,7 +58,7 @@ class Medication extends Model
         return $this;
     }
 
-    public function setDescription(string $description): static
+    public function setDescription(string $description = null): static
     {
         $this->setAttribute('description', $description);
         return $this;

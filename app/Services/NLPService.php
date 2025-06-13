@@ -22,57 +22,21 @@ class NLPService implements NLPServiceInterface
         $this->nlpEndpoint = config('services.nlp.endpoint');
         $this->timeout = config('services.nlp.timeout');
         $this->enabled = config('services.nlp.enabled');
-        
-        Log::info("NLP Service initialized", [
-            'endpoint' => $this->nlpEndpoint,
-            'timeout' => $this->timeout,
-            'enabled' => $this->enabled
-        ]);
     }
 
     public function isServiceAvailable(): bool
     {
-        if (!$this->enabled) {
-            Log::warning("NLP Service is disabled in configuration");
-            return false;
-        }
-
         try {
-            Log::info("Checking NLP service health at: {$this->nlpEndpoint}/health");
-            
             $response = Http::timeout(10)->get($this->nlpEndpoint . '/health');
-            
-            $isAvailable = $response->successful();
-            Log::info("NLP service health check result", [
-                'available' => $isAvailable,
-                'status' => $response->status(),
-                'response' => $response->json()
-            ]);
-            
-            return $isAvailable;
+            return $response->successful();
         } catch (\Exception $e) {
-            Log::error("NLP service health check failed: " . $e->getMessage());
             return false;
         }
     }
 
     public function processDocument(Document $document): JsonResponse
     {
-        if (!$this->isServiceAvailable()) {
-            throw new \Exception('NLP Service is not available');
-        }
-
-        if (!Storage::exists($document->file_path)) {
-            throw new \Exception('Document file not found in storage: ' . $document->file_path);
-        }
-
         try {
-            Log::info("Processing document {$document->id} with NLP service", [
-                'file_path' => $document->file_path,
-                'original_name' => $document->original_name,
-                'document_type' => $document->document_type
-            ]);
-
             $fileContents = Storage::get($document->file_path);
             $fileName = $document->original_name ?: basename($document->file_path);
 
@@ -83,12 +47,6 @@ class NLPService implements NLPServiceInterface
                     'document_type' => $document->document_type,
                     'max_summary_length' => 150
                 ]);
-
-            Log::info("NLP service response for document {$document->id}", [
-                'status' => $response->status(),
-                'successful' => $response->successful(),
-                'response_preview' => substr($response->body(), 0, 200)
-            ]);
 
             if ($response->successful()) {
                 $result = $response->json();
@@ -144,11 +102,6 @@ class NLPService implements NLPServiceInterface
         }
 
         try {
-            Log::info("Generating summary via NLP service", [
-                'text_length' => strlen($text),
-                'max_length' => $maxLength
-            ]);
-
             $response = Http::timeout($this->timeout)
                 ->withHeaders([
                     'Content-Type' => 'application/json',
@@ -158,11 +111,6 @@ class NLPService implements NLPServiceInterface
                     'text' => trim($text),
                     'max_length' => $maxLength
                 ]);
-
-            Log::info("NLP summarization response", [
-                'status' => $response->status(),
-                'successful' => $response->successful()
-            ]);
 
             if ($response->successful()) {
                 $result = $response->json();
@@ -187,18 +135,17 @@ class NLPService implements NLPServiceInterface
         }
     }
 
-    public function generateMedicalRecordSummary(string $combinedText, int $medicalRecordId, int $maxLength = 300): JsonResponse
+    public function generateMedicalRecordSummary(int $medicalRecordId, string $combinedText): JsonResponse
     {
-        if (empty(trim($combinedText))) {
-            return ApiResponseClass::sendResponse(null, trans('messages.cannot_generate_medical_record_summary_empty_text'), Response::HTTP_BAD_REQUEST, false);
-        }
-
         try {
-            Log::info("Generating medical record summary via NLP service", [
-                'medical_record_id' => $medicalRecordId,
-                'text_length' => strlen($combinedText),
-                'max_length' => $maxLength
-            ]);
+            if (empty(trim($combinedText))) {
+                return ApiResponseClass::sendResponse([
+                    'success' => false,
+                    'comprehensive_summary' => '',
+                    'medical_entities' => [],
+                    'metadata' => []
+                ], 'No text available for summarization', Response::HTTP_OK, false);
+            }
 
             $response = Http::timeout($this->timeout)
                 ->withHeaders([
@@ -206,16 +153,10 @@ class NLPService implements NLPServiceInterface
                     'Accept' => 'application/json'
                 ])
                 ->post($this->nlpEndpoint . '/summarize-medical-record', [
-                    'combined_text' => trim($combinedText),
                     'medical_record_id' => $medicalRecordId,
-                    'max_length' => $maxLength
+                    'combined_text' => $combinedText,
+                    'max_length' => 300
                 ]);
-
-            Log::info("NLP medical record summary response", [
-                'medical_record_id' => $medicalRecordId,
-                'status' => $response->status(),
-                'successful' => $response->successful()
-            ]);
 
             if ($response->successful()) {
                 $result = $response->json();
@@ -228,7 +169,8 @@ class NLPService implements NLPServiceInterface
                         'original_length' => $result['original_length'] ?? 0,
                         'summary_length' => $result['summary_length'] ?? 0,
                         'model_used' => $result['model_used'] ?? 'unknown',
-                        'processing_method' => $result['processing_method'] ?? 'unknown'
+                        'processing_method' => $result['processing_method'] ?? 'unknown',
+                        'documents_processed' => $result['documents_processed'] ?? 0
                     ]
                 ];
 
@@ -268,4 +210,3 @@ class NLPService implements NLPServiceInterface
         }
     }
 }
-            

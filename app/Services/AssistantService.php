@@ -20,25 +20,57 @@ class AssistantService
         private readonly AssistantRepositoryInterface $assistantRepository
     ) {}
 
-    public function createAssistant(array $data): Assistant
-    {
-        return DB::transaction(function () use ($data) {
+    public function createAssistant(
+        string $firstName,
+        string $lastName,
+        string $email,
+        string $dateOfBirth,
+        string $phoneNumber,
+        int $departmentId, 
+        UploadedFile $cinDocument, 
+        UploadedFile $contractDocument, 
+        int $contractType
+    ): Assistant {
+        DB::beginTransaction();
+        try {
             $assistant = $this->assistantRepository->createAssistant(
-                $data['first_name'],
-                $data['last_name'],
-                $data['email'],
-                $data['date_of_birth'],
-                $data['phone_number'],
-                $data['department_id'],
-                $data['cin_document'],
-                $data['contract_document'],
-                $data['contract_type']
+                $firstName,
+                $lastName,
+                $email,
+                $dateOfBirth,
+                $phoneNumber,
+                $departmentId,
+                $cinDocument,
+                $contractDocument,
+                $contractType
             );
 
-            $this->sendInvitationEmail($assistant);
-            
+            $token = generateRandom(config('constants.token_length'));
+
+            $this->assistantRepository->createInvitation(
+                $assistant->user->email, 
+                $token, 
+                config('constants.expiration_invitation')
+            );
+            Mail::to($assistant->user->email)
+                ->send(new UserInvitationMail(
+                    user: $assistant->user,
+                    token: $token,
+                    role: config('constants.roles.assistant'),
+                    acceptRouteName: 'assistant.invite.accept'
+                ));
+
+            DB::commit();
             return $assistant;
-        });
+        } catch (\Exception $e) {
+            DB::rollBack();
+            throw $e;
+        }
+    }
+
+    public function createInvitation(string $email, string $token, int $expirationHours): void
+    {
+        $this->assistantRepository->createInvitation($email, $token, $expirationHours);
     }
 
     public function updateAssistant(int $id, array $data): Assistant
