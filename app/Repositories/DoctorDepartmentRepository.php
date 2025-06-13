@@ -77,6 +77,8 @@ class DoctorDepartmentRepository implements DoctorDepartmentRepositoryInterface
             $query->wherePivot('is_active', $isActive);
         }
         
+        $query->with(['block.hospital']);
+        
         $query->search($search)
             ->sort($sortField, $sortDirection);
             

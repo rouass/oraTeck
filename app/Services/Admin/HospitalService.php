@@ -24,12 +24,32 @@ class HospitalService
         return $hospital;
     }
 
-    
-    public function create(string $name, string $address, string $email)
-    {
+    public function create(
+        string $name, 
+        string $address, 
+        string $city,
+        string $state,
+        string $postalCode,
+        string $country,
+        string $email,
+        ?string $phoneNumber = null,
+        ?string $website = null,
+        int $bedCapacity = 0
+    ) {
         DB::beginTransaction();
         try {
-            $hospital = $this->repository->create($name, $address, $email);
+            $hospital = $this->repository->create(
+                $name, 
+                $address, 
+                $city,
+                $state,
+                $postalCode,
+                $country,
+                $email,
+                $phoneNumber,
+                $website,
+                $bedCapacity
+            );
             DB::commit();
             return $hospital;
         } catch (\Exception $e) {
@@ -38,11 +58,34 @@ class HospitalService
         }
     }
 
-    public function update(int $id, ?string $name, ?string $address, ?string $email)
-    {
+    public function update(
+        int $id,
+        string $name, 
+        string $address, 
+        string $city,
+        string $state,
+        string $postalCode,
+        string $country,
+        string $email,
+        ?string $phoneNumber = null,
+        ?string $website = null,
+        int $bedCapacity = 0
+    ) {
         DB::beginTransaction();
         try {
-            $hospital = $this->repository->update($id, $name, $address, $email);
+            $hospital = $this->repository->update(
+                $id,
+                $name, 
+                $address, 
+                $city,
+                $state,
+                $postalCode,
+                $country,
+                $email,
+                $phoneNumber,
+                $website,
+                $bedCapacity
+            );
             DB::commit();
             return $hospital;
         } catch (\Exception $e) {
@@ -53,12 +96,17 @@ class HospitalService
 
     public function delete($id)
     {
-        $this->findById($id); 
+        $this->findById($id);
         return $this->repository->delete($id);
     }
-    
-    public function getAllPaginated(array $filters, int $perPage , $page, ?string $sortField, ?string $sortDirection )
-    {
-        return $this->repository->getAllPaginated($filters, $perPage, $sortField, $sortDirection);
+
+    public function getAllPaginated(
+        string $search, 
+        int $perPage, 
+        int $page, 
+        ?string $sortField, 
+        ?string $sortDirection
+    ) {
+        return $this->repository->getAllPaginated($search, $perPage, $page, $sortField, $sortDirection);
     }
 }

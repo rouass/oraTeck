@@ -1,0 +1,1 @@
+2025/06/12 14:40:39 [error] 16#16: *260 upstream timed out (110: Operation timed out) while reading response header from upstream, client: 172.19.0.1, server: localhost, request: "OPTIONS /api/notifications/unread-count HTTP/1.1", upstream: "fastcgi://172.19.0.4:9000", host: "localhost:8000", referrer: "http://localhost:5173/"

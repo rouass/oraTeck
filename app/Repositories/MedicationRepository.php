@@ -39,6 +39,7 @@ class MedicationRepository implements MedicationRepositoryInterface
             ->orderBy('name')
             ->get();
     }
+    
     public function getDosageOptions(int $id): array
     {
         $medication = $this->findById($id);
@@ -56,9 +57,9 @@ class MedicationRepository implements MedicationRepositoryInterface
     {
         $medication = new Medication();
         $medication->setName($medicationData['name']);
-        $medication->setDescription($medicationData['description']||null);
-        $medication->setSideEffects($medicationData['side_effects']||null);
-        // $medication->setManufacturer($medicationData['manufacturer']||null);
+        $medication->setDescription($medicationData['description'] ?? null);
+        $medication->setSideEffects($medicationData['side_effects'] ?? null);
+        // $medication->setManufacturer($medicationData['manufacturer'] ?? null);
         $medication->save();
         return $medication;
     }
@@ -126,10 +127,40 @@ class MedicationRepository implements MedicationRepositoryInterface
             ];
         }
         
+        $standardOptions = [];
         $options = array_merge($options, $standardOptions);
         $options = $this->removeDuplicateDosages($options);
         
         return $options;
     }
     
+    private function determineRoute(string $dosageForm): string
+    {
+        $routes = [
+            'tablet' => 'oral',
+            'capsule' => 'oral',
+            'syrup' => 'oral',
+            'injection' => 'intravenous',
+            'cream' => 'topical',
+            'ointment' => 'topical'
+        ];
+        
+        return $routes[strtolower($dosageForm)] ?? 'oral';
+    }
+    
+    private function removeDuplicateDosages(array $options): array
+    {
+        $unique = [];
+        $seen = [];
+        
+        foreach ($options as $option) {
+            $key = $option['strength'] . '|' . $option['form'] . '|' . $option['frequency'];
+            if (!in_array($key, $seen)) {
+                $seen[] = $key;
+                $unique[] = $option;
+            }
+        }
+        
+        return $unique;
+    }
 }

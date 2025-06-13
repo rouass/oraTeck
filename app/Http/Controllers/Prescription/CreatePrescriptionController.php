@@ -20,7 +20,7 @@ class CreatePrescriptionController extends Controller
             $doctorId = getAuthenticatedUser('api')->doctor->id;
             $data = $this->getPrescriptionData($request);
             
-            $prescription = $this->prescriptionRepository->create($data['patient_id'],$doctorId,$data['instructions'],$data['start_date'],$data['end_date'],$data['medications']);
+            $prescription = $this->prescriptionRepository->create($data['patient_id'],$doctorId,$data['instructions'],$data['start_date'],$data['medications']);
             
             return ApiResponseClass::sendResponse($prescription,trans('messages.admin.prescription_created'),Response::HTTP_CREATED,true);
         } catch (\Exception $e) {
@@ -34,7 +34,6 @@ class CreatePrescriptionController extends Controller
             'patient_id' => $request->input('patient_id'),
             'instructions' => $request->input('instructions'),
             'start_date' => $request->input('start_date'),
-            'end_date' => $request->input('end_date'),
             'medications' => $request->input('medications'),
         ];
     }

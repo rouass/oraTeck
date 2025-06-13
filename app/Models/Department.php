@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Department extends Model
 {
-    protected $fillable = ['name', 'block_id'];
+    protected $fillable = ['name', 'block_id', 'number_of_beds', 'number_of_rooms'];
     use SoftDeletes;
     
     public function block()
@@ -65,6 +65,16 @@ class Department extends Model
         return (string) $this->getAttribute('block_id');
     }
     
+    public function getNumberOfBeds(): int
+    {
+        return (int) $this->getAttribute('number_of_beds');
+    }
+    
+    public function getNumberOfRooms(): int
+    {
+        return (int) $this->getAttribute('number_of_rooms');
+    }
+    
     public function setName(string $name): self
     {
         $this->setAttribute('name', $name);
@@ -75,6 +85,23 @@ class Department extends Model
     {
         $this->setAttribute('block_id', $blockId);
         return $this;
+    }
+    
+    public function setNumberOfBeds(int $numberOfBeds): self
+    {
+        $this->setAttribute('number_of_beds', $numberOfBeds);
+        return $this;
+    }
+    
+    public function setNumberOfRooms(int $numberOfRooms): self
+    {
+        $this->setAttribute('number_of_rooms', $numberOfRooms);
+        return $this;
+    }
+
+    public function getHospitalAttribute()
+    {
+        return $this->block?->hospital;
     }
     
     public function scopeSearch(Builder $query, ?string $search): Builder

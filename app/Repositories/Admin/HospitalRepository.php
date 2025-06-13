@@ -7,7 +7,6 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use App\Interfaces\Admin\HospitalRepositoryInterface;
-use Carbon\Carbon;
 
 class HospitalRepository implements HospitalRepositoryInterface
 {
@@ -22,33 +21,72 @@ class HospitalRepository implements HospitalRepositoryInterface
     {
         return $this->model->findOrFail($id);
     }
-    
-    public function getAllPaginated(?string $search,int $perPage,?int $page,?string $sortField,?string $sortDirection): LengthAwarePaginator
+
+    public function getAllPaginated(?string $search, int $perPage, ?int $page, ?string $sortField, ?string $sortDirection): LengthAwarePaginator
     {
         return $this->model->query()
-        ->search($search)
-        ->sort($sortField, $sortDirection)
-        ->paginate($perPage, ['*'], 'page', $page);
+            ->search($search)
+            ->sort($sortField, $sortDirection)
+            ->paginate($perPage, ['*'], 'page', $page);
     }
 
-    public function create(string $name, string $address, string $email)
-    {
+    public function create(
+        string $name, 
+        string $address, 
+        string $city,
+        string $state,
+        string $postalCode,
+        string $country,
+        string $email,
+        ?string $phoneNumber = null,
+        ?string $website = null,
+        int $bedCapacity = 0
+    ) {
         $hospital = new Hospital();
-        return $hospital
+
+        $hospital
             ->setName($name)
             ->setAddress($address)
+            ->setCity($city)
+            ->setState($state)
+            ->setPostalCode($postalCode)
+            ->setCountry($country)
             ->setEmail($email)
-            ->save();
+            ->setPhoneNumber($phoneNumber)
+            ->setWebsite($website)
+            ->setBedCapacity($bedCapacity);
+
+        $hospital->save();
+        return $hospital;
     }
 
-    public function update(int $id, ?string $name, ?string $address, ?string $email)
-    {
+    public function update(
+        int $id,
+        string $name, 
+        string $address, 
+        string $city,
+        string $state,
+        string $postalCode,
+        string $country,
+        string $email,
+        ?string $phoneNumber = null,
+        ?string $website = null,
+        int $bedCapacity = 0
+    ) {
         $hospital = $this->findById($id);
-        
-        if ($name) $hospital->setName($name);
-        if ($address) $hospital->setAddress($address);
-        if ($email) $hospital->setEmail($email);
-        
+
+        $hospital
+            ->setName($name)
+            ->setAddress($address)
+            ->setCity($city)
+            ->setState($state)
+            ->setPostalCode($postalCode)
+            ->setCountry($country)
+            ->setEmail($email)
+            ->setPhoneNumber($phoneNumber)
+            ->setWebsite($website)
+            ->setBedCapacity($bedCapacity);
+
         $hospital->save();
         return $hospital;
     }
@@ -56,22 +94,22 @@ class HospitalRepository implements HospitalRepositoryInterface
     public function delete($id): bool
     {
         $record = $this->model->find($id);
-        
+
         if (!$record) {
             throw new ModelNotFoundException(trans('messages.admin.hospital_not_found'));
         }
-        
+
         return $record->delete();
     }
 
     public function isPatientRegistered(int $hospitalId, int $patientId): bool
     {
         $hospital = $this->findById($hospitalId);
-        
+
         if (!$hospital) {
             return false;
         }
-        
+
         return $hospital->isPatientRegistered($patientId);
     }
 }

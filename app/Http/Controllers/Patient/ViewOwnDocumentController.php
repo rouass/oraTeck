@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 class ViewOwnDocumentController extends Controller
 {
     
-    public function __construct(private readonly ocumentServiceInterface $documentService)
+    public function __construct(private readonly DocumentServiceInterface $documentService)
     {}
     
     public function __invoke(Request $request, int $documentId): JsonResponse

@@ -18,7 +18,12 @@ class CreateDepartmentController
     {
         try {
             $data = $this->getDepartmentData($request);
-            $department = $this->departmentRepositoryInterface->createDepartment($data['name'], $data['block_id']);
+            $department = $this->departmentRepositoryInterface->createDepartment(
+                $data['name'], 
+                $data['block_id'],
+                $data['number_of_beds'],
+                $data['number_of_rooms']
+            );
 
             return ApiResponseClass::sendResponse($department, trans('messages.admin.department_created'), Response::HTTP_CREATED, true);
         } catch (\Exception $e) {
@@ -29,8 +34,10 @@ class CreateDepartmentController
     protected function getDepartmentData(CreateDepartmentRequest $request): array
     {
         return [
-            'name'     => $request->input('name'),
+            'name' => $request->input('name'),
             'block_id' => $request->input('block_id'),
+            'number_of_beds' => $request->input('number_of_beds'),
+            'number_of_rooms' => $request->input('number_of_rooms'),
         ];
     }
 }

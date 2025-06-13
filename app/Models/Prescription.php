@@ -4,16 +4,20 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use DateTimeInterface;
+use App\Services\ReminderService;
 
 class Prescription extends Model
 {
-    protected $fillable = ['instructions', 'start_date', 'end_date', 'patient_id'];
+    protected $fillable = ['instructions', 'start_date',  'patient_id','doctor_id'];
 
-      
-    
     public function patient()
     {
         return $this->belongsTo(Patient::class);
+    }
+
+    public function medicationPrescriptions()
+    {
+        return $this->hasMany(MedicationPrescription::class);
     }
 
     public function medications()
@@ -21,7 +25,7 @@ class Prescription extends Model
         return $this->belongsToMany(Medication::class, 'medication_prescriptions')
             ->withPivot('dosage', 'frequency', 'duration');
     }
-    
+
     public function reminders()
     {
         return $this->hasMany(PrescriptionReminder::class);
@@ -37,6 +41,15 @@ class Prescription extends Model
         return $this->reminders()->where('is_active', true)
             ->where('is_sent', false)
             ->update(['is_active' => false]);
+    }
+
+    protected static function boot()
+    {
+        parent::boot();
+        static::created(function ($prescription) {
+                $reminderService = app(\App\Services\ReminderService::class);
+                $reminderService->createMedicationReminders($prescription);
+        });
     }
 
     protected $dateFormat = 'U';
@@ -61,11 +74,6 @@ class Prescription extends Model
         return $this->getAttribute('start_date');
     }
     
-    public function getEndDate(): ?string
-    {
-        return $this->getAttribute('end_date');
-    }
-    
     public function getPatientId(): string
     {
         return (string) $this->getAttribute('patient_id');
@@ -87,13 +95,7 @@ class Prescription extends Model
         $this->setAttribute('start_date', $startDate);
         return $this;
     }
-    
-    public function setEndDate(?string $endDate): self
-    {
-        $this->setAttribute('end_date', $endDate);
-        return $this;
-    }
-    
+   
     public function setPatientId(string $patientId): self
     {
         $this->setAttribute('patient_id', $patientId);
@@ -105,5 +107,4 @@ class Prescription extends Model
         $this->setAttribute('doctor_id', $doctorId);
         return $this;
     }
-    
 }

@@ -6,8 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use DateTimeInterface;
 use Illuminate\Support\Str;
+use Illuminate\Notifications\Notifiable;
 
-class Patient extends Model {
+class Patient extends Model 
+{
+    use Notifiable;
+    
     protected $fillable = [
         'user_id',
         'gender', 
@@ -62,35 +66,59 @@ class Patient extends Model {
             ->withPivot(['is_active']);
     }
     
-    public function notificationSettings()
+    public function reminders()
     {
-        return $this->hasOne(PatientNotificationSetting::class);
+        return $this->hasMany(Reminder::class);
     }
-    
-    public function prescriptionReminders()
+
+    public function toggleReminders(bool $enabled): bool
     {
-        return $this->hasMany(PrescriptionReminder::class);
+        $this->update(['reminders_enabled' => $enabled]);
+        return $enabled;
     }
-    
+
     public function hasEnabledReminders(): bool
     {
-        $settings = $this->notificationSettings;
-        return $settings ? $settings->receive_prescription_reminders : false;
+        return $this->reminders_enabled ?? true;
     }
-    
-    public function toggleReminders(bool $enabled = null): bool
+
+    public function getNotificationSettingsAttribute(): array
     {
-        $settings = $this->notificationSettings ?? $this->notificationSettings()->create([
-            'receive_prescription_notifications' => true,
-            'receive_prescription_reminders' => false
-        ]);
-        
-        $settings->receive_prescription_reminders = $enabled ?? !$settings->receive_prescription_reminders;
-        $settings->save();
-        
-        return $settings->receive_prescription_reminders;
+        return [
+            'web_notifications' => true,
+            'sms_notifications' => !empty($this->user->phone_number ?? ''),
+            'appointment_reminders' => true,
+            'medication_reminders' => true,
+        ];
     }
-    
+
+    public function routeNotificationForTwilio()
+    {
+        if (!$this->relationLoaded('user')) {
+            $this->load('user');
+        }
+        
+        if (!$this->user || !$this->user->phone_number) {
+            return null;
+        }
+        
+        $phoneNumber = $this->user->phone_number;
+        return $this->formatPhoneNumber($phoneNumber);
+    }
+
+
+    private function formatPhoneNumber(string $phone): string
+    {
+        $phone = preg_replace('/[^0-9]/', '', $phone);
+        
+        if (!str_starts_with($phone, '216')) {
+            $phone = ltrim($phone, '0');
+            $phone = '216' . $phone;
+        }
+        
+        return '+' . $phone;
+    }
+
     public function getFullNameAttribute()
     {
         return $this->user->first_name . ' ' . $this->user->last_name;

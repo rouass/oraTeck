@@ -6,6 +6,7 @@ use App\Repositories\Admin\BlockRepository;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
 use App\Exceptions\InvalidCredentialsException;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Symfony\Component\HttpFoundation\Response;
 
 class BlockService
@@ -28,21 +29,32 @@ class BlockService
 
     public function createBlock(array $data): Model
     {
-        return $this->blockRepository->create($data);
+        return $this->blockRepository->createBlock(
+            $data['name'],
+            $data['hospital_id'],
+            $data['floor_number'] ?? null,
+            $data['capacity'] ?? null
+        );
     }
 
-    public function updateBlock(int $id, string $name, int $hospitalId): Model
+    public function updateBlock(int $id, array $data): Model
     {
-        $this->getBlockById($id); 
-        return $this->blockRepository->update($id, $name, $hospitalId);
+        $this->getBlockById($id);
+
+        return $this->blockRepository->updateBlock(
+            $id,
+            $data['name'],
+            $data['floor_number'] ?? null,
+            $data['capacity'] ?? null
+        );
     }
 
     public function deleteBlock(int $id): bool
     {
-        return $this->blockRepository->delete($id);
+        return $this->blockRepository->deleteBlock($id);
     }
 
-    public function getAllPaginatedBlocks(array $filters, int $perPage , $page, ?string $sortField, ?string $sortDirection): LengthAwarePaginator
+    public function getAllPaginatedBlocks(array $filters, int $perPage, $page, ?string $sortField, ?string $sortDirection): LengthAwarePaginator
     {
         return $this->blockRepository->getAllPaginatedBlocks($filters, $perPage, $sortField, $sortDirection);
     }

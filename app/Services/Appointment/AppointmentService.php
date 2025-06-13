@@ -13,7 +13,6 @@ use Illuminate\Support\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Config;
 use App\Services\AccessLogService;
-use App\Interfaces\Notification\AppointmentNotificationServiceInterface;
 
 class AppointmentService implements AppointmentServiceInterface 
 {
@@ -22,11 +21,9 @@ class AppointmentService implements AppointmentServiceInterface
     public function __construct(
         AppointmentRepositoryInterface $repository,
         AccessLogService $accessLogService,
-        AppointmentNotificationServiceInterface $appointmentNotificationService
     ) {
         $this->repository = $repository;
         $this->accessLogService = $accessLogService;
-        $this->appointmentNotificationService = $appointmentNotificationService;
     }
     
     public function getDepartmentAppointments(int $departmentId, array $filters = [])

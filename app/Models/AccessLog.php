@@ -58,9 +58,9 @@ class AccessLog extends Model
         return $this->belongsTo(ConsentRequest::class);
     }
 
-    public function scopeByDateRange($query, $startDate, $endDate)
+    public function scopeByDateRange($query, $startDate)
     {
-        return $query->whereBetween('created_at', [$startDate, $endDate]);
+        return $query->whereBetween('created_at', [$startDate]);
     }
 
     public function scopeByAction($query, $action)

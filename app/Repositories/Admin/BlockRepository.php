@@ -20,13 +20,22 @@ class BlockRepository implements BlockRepositoryInterface
         $this->model = $block;
     }
 
-    public function createBlock(string $name, int $hospital_id)
-    {   
+    public function createBlock(string $name, int $hospital_id, ?int $floor_number = null, ?int $capacity = null): Model
+    {
         $block = new Block();
-        return $block
-            ->setName($name)
-            ->sethospitalId($hospital_id)
-            ->save();
+        $block->setName($name)
+              ->setHospitalId($hospital_id);
+        
+        if ($floor_number !== null) {
+            $block->setFloorNumber($floor_number);
+        }
+        
+        if ($capacity !== null) {
+            $block->setCapacity($capacity);
+        }
+        
+        $block->save();
+        return $block;
     }
 
     public function deleteBlock($id): bool
@@ -38,13 +47,12 @@ class BlockRepository implements BlockRepositoryInterface
         return $record->delete();
     }
 
-    public function getAllPaginatedBlocks(?string $search,int $per_page,int $page ,string $sort_field,string $sort_direction): LengthAwarePaginator
+    public function getAllPaginatedBlocks(?string $search, int $per_page, int $page, string $sort_field, string $sort_direction): LengthAwarePaginator
     {
         return $this->model->query()
-        ->search($search)
-        ->sort($sort_field, $sort_direction)
-        ->paginate($per_page, ['*'], 'page', $page);
-
+            ->search($search)
+            ->sort($sort_field, $sort_direction)
+            ->paginate($per_page, ['*'], 'page', $page);
     }
 
     public function getBlockById($id): Model
@@ -52,35 +60,42 @@ class BlockRepository implements BlockRepositoryInterface
         return $this->model->findOrFail($id);
     }
 
-    public function updateBlock(int $id, ?string $name, ?int $hospital_id): Model
+    public function updateBlock(int $id, string $name, ?int $floor_number = null, ?int $capacity = null): Model
     {
         $block = $this->model->findOrFail($id);
-
-        if ($name) $block->setName($name);
+        
+        $block->setName($name);
+        
+        if ($floor_number !== null) {
+            $block->setFloorNumber($floor_number);
+        }
+        
+        if ($capacity !== null) {
+            $block->setCapacity($capacity);
+        }
         
         $block->save();
         return $block;
-        }
+    }
 
-        public function getBlocksByHospitalId(int $hospitalId,?string $search, int $per_page, int $page, string $sort_field, string $sort_direction): LengthAwarePaginator 
-        {
-            $hospitalExists = Hospital::where('id', $hospitalId)->exists();
-            
-            if (!$hospitalExists) {
-                throw new ModelNotFoundException(trans('messages.admin.hospital_not_found'));
-            }
-            
-            $query = $this->model->query()->where('hospital_id', $hospitalId);
-            
-            if (!empty($search)) {
-                $query->search($search);
-            }
-            
-            $query->sort($sort_field, $sort_direction);
-            $countBeforePagination = $query->count();
-            $result = $query->paginate($per_page, ['*'], 'page', $page);
-            
-            return $result;
+    public function getBlocksByHospitalId(int $hospitalId, ?string $search, int $per_page, int $page, string $sort_field, string $sort_direction): LengthAwarePaginator
+    {
+        $hospitalExists = Hospital::where('id', $hospitalId)->exists();
+        
+        if (!$hospitalExists) {
+            throw new ModelNotFoundException(trans('messages.admin.hospital_not_found'));
         }
         
+        $query = $this->model->query()->where('hospital_id', $hospitalId);
+        
+        if (!empty($search)) {
+            $query->search($search);
+        }
+        
+        $query->sort($sort_field, $sort_direction);
+        $countBeforePagination = $query->count();
+        $result = $query->paginate($per_page, ['*'], 'page', $page);
+        
+        return $result;
+    }
 }

@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
 use App\Exceptions\InvalidCredentialsException;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class DepartmentService
 {
@@ -17,25 +19,25 @@ class DepartmentService
         $this->departmentRepository = $departmentRepository;
     }
 
-    public function getAllDepartments(string $search,int $per_page,int $page ,string $sort_field,string $sort_direction): LengthAwarePaginator 
+    public function getAllDepartments(string $search, int $perPage, int $page, string $sortField, string $sortDirection): LengthAwarePaginator
     {
-        return $this->departmentRepository->getAllDepartments($filters, $perPage, $sortField, $sortDirection);
+        return $this->departmentRepository->getAllDepartments($search, $perPage, $page, $sortField, $sortDirection);
     }
 
     public function getDepartmentById(int $id): Model
     {
-        $department = $this->departmentRepository->findById($id);
+        $department = $this->departmentRepository->getDepartmentById($id);
         if (!$department) {
             throw new ModelNotFoundException(trans('messages.admin.department_not_found'));
         }
         return $department;
     }
 
-    public function createDepartment(string $name, int $block_Id)
+    public function createDepartment(string $name, int $blockId, int $numberOfBeds = 0, int $numberOfRooms = 0)
     {
         DB::beginTransaction();
         try {
-            $department = $this->departmentRepository->createDepartment($name, $block_id);
+            $department = $this->departmentRepository->createDepartment($name, $blockId, $numberOfBeds, $numberOfRooms);
             DB::commit();
             return $department;
         } catch (\Exception $e) {
@@ -44,11 +46,11 @@ class DepartmentService
         }
     }
 
-    public function updateDepartment(int $id, string $name, int $block_id): Model
+    public function updateDepartment(int $id, string $name, int $blockId, int $numberOfBeds = 0, int $numberOfRooms = 0): Model
     {
         DB::beginTransaction();
         try {
-            $department = $this->departmentRepository->updateDepartment($id, $name, $block_id);
+            $department = $this->departmentRepository->updateDepartment($id, $name, $blockId, $numberOfBeds, $numberOfRooms);
             DB::commit();
             return $department;
         } catch (\Exception $e) {

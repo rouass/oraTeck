@@ -1,84 +1,112 @@
 services:
-    mysql:
-        image: 'mysql/mysql-server:8.0'
-        ports:
-            - '${FORWARD_DB_PORT:-3306}:3306'
-        environment:
-            MYSQL_ROOT_PASSWORD: '${DB_PASSWORD}'
-            MYSQL_ROOT_HOST: "%"
-            MYSQL_DATABASE: '${DB_DATABASE}'
-            MYSQL_USER: '${DB_USERNAME}'
-            MYSQL_PASSWORD: '${DB_PASSWORD}'
-            MYSQL_ALLOW_EMPTY_PASSWORD: 1
-        volumes:
-            - '${DATA_PATH_HOST}/mysql:/var/lib/mysql'
-            - './vendor/laravel/sail/database/mysql/create-testing-database.sh:/docker-entrypoint-initdb.d/10-create-testing-database.sh'
-        networks:
-            - sail
-    phpmyadmin:
-        image: phpmyadmin/phpmyadmin:latest
-        container_name: phpmyadmin
-        depends_on:
-            - mysql
-        environment:
-            PMA_ARBITRARY: 1
-            PMA_HOST: mysql
-            MYSQL_USERNAME: sail
-            MYSQL_ROOT_PASSWORD: rouass
-            PMA_PORT: 3306
-        ports:
-            - "8080:80"
-        networks:
-            - sail
-        restart: always
-    nginx:
-        build:
-            context: "./docker/nginx"
-        depends_on:
-            -   php-fpm
-        volumes:
-            - ${NGINX_SSL_PATH}:/etc/nginx/ssl
-            - ${APP_CODE_PATH_HOST}:${APP_CODE_PATH_CONTAINER}${APP_CODE_CONTAINER_FLAG}
-            - ${NGINX_HOST_LOG_PATH}:/var/log/nginx
-            - ${NGINX_SITES_PATH}:/etc/nginx/sites-available
-        ports:
-            - "${NGINX_HOST_HTTPS_PORT}:443"
-            - "${NGINX_HOST_HTTP_PORT}:80"
-        networks:
-            - sail
+  mysql:
+    image: 'mysql/mysql-server:8.0'
+    ports:
+      - '${FORWARD_DB_PORT:-3306}:3306'
+    environment:
+      MYSQL_ROOT_PASSWORD: '${DB_PASSWORD}'
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_DATABASE: '${DB_DATABASE}'
+      MYSQL_USER: '${DB_USERNAME}'
+      MYSQL_PASSWORD: '${DB_PASSWORD}'
+      MYSQL_ALLOW_EMPTY_PASSWORD: 1
+    volumes:
+      - '${DATA_PATH_HOST}/mysql:/var/lib/mysql'
+      - './vendor/laravel/sail/database/mysql/create-testing-database.sh:/docker-entrypoint-initdb.d/10-create-testing-database.sh'
+    networks:
+      - sail
 
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: phpmyadmin
+    depends_on:
+      - mysql
+    environment:
+      PMA_ARBITRARY: 1
+      PMA_HOST: mysql
+      MYSQL_USERNAME: sail
+      MYSQL_ROOT_PASSWORD: rouass
+      PMA_PORT: 3306
+    ports:
+      - "8080:80"
+    networks:
+      - sail
+    restart: always
 
-    php-fpm:
-        build:
-            context: "./docker/php-fpm"
-        volumes:
-            -   ${APP_CODE_PATH_HOST}:${APP_CODE_PATH_CONTAINER}${APP_CODE_CONTAINER_FLAG}
-        networks:
-            - sail
-        expose:
-            - "9000"
+  nginx:
+    build:
+      context: "./docker/nginx"
+    depends_on:
+      - php-fpm
+    volumes:
+      - ${NGINX_SSL_PATH}:/etc/nginx/ssl
+      - ${APP_CODE_PATH_HOST}:${APP_CODE_PATH_CONTAINER}${APP_CODE_CONTAINER_FLAG}
+      - ${NGINX_HOST_LOG_PATH}:/var/log/nginx
+      - ${NGINX_SITES_PATH}:/etc/nginx/sites-available
+    ports:
+      - "${NGINX_HOST_HTTPS_PORT}:443"
+      - "${NGINX_HOST_HTTP_PORT}:80"
+    networks:
+      - sail
 
-    laravel-horizon:
-        build:
-            context: ./docker/laravel-horizon
-        volumes:
-            - ${APP_CODE_PATH_HOST}:${APP_CODE_PATH_CONTAINER}
-            - ./docker/laravel-horizon/supervisord.d:/etc/supervisord.d
-        depends_on:
-            - php-fpm
-        extra_hosts:
-            - "dockerhost:${DOCKER_HOST_IP}"
-        networks:
-            - sail        
+  php-fpm:
+    build:
+      context: "./docker/php-fpm"
+    volumes:
+      - ${APP_CODE_PATH_HOST}:${APP_CODE_PATH_CONTAINER}${APP_CODE_CONTAINER_FLAG}
+    networks:
+      - sail
+    expose:
+      - "9000"
+    depends_on:
+      - nlp-service
+
+  laravel-horizon:
+    build:
+      context: ./docker/laravel-horizon
+    volumes:
+      - ${APP_CODE_PATH_HOST}:${APP_CODE_PATH_CONTAINER}
+      - ./docker/laravel-horizon/supervisord.d:/etc/supervisord.d
+      - ./storage:/var/www/html/storage
+    depends_on:
+      - php-fpm
+    extra_hosts:
+      - "dockerhost:${DOCKER_HOST_IP}"
+    networks:
+      - sail
+
+  # Fixed NLP service configuration
+  nlp-service:
+    build:
+      context: ./medicalSummarization  # Use relative path instead of absolute
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - TRANSFORMERS_CACHE=/app/models
+      - TOKENIZERS_PARALLELISM=false
+      - PYTHONUNBUFFERED=1
+      - NLTK_DATA=/root/nltk_data
+    volumes:
+      - ./medicalSummarization/models:/app/models  # Use relative path
+    networks:
+      - sail
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 180s
 
 networks:
-    sail:
-        driver: bridge
+  sail:
+    driver: bridge
 
 volumes:
-    sail-mysql:
-        driver: local
-    sail-redis:
-        driver: local
-    sail-meilisearch:
-        driver: local
+  sail-mysql:
+    driver: local
+  sail-redis:
+    driver: local
+  sail-meilisearch:
+    driver: local

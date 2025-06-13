@@ -16,6 +16,6 @@ class InvalidCredentialsException extends Exception
 
     public function render($request, Throwable $exception)
     {
-        return ApiResponseClass::sendResponse(null, $exception->getMessage(),Response::HTTP_Bad_REQUEST, false);
+        return ApiResponseClass::sendResponse(null, $exception->getMessage(),Response::HTTP_BAD_REQUEST, false);
     }
 }

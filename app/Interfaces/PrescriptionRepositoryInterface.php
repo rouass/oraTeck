@@ -7,11 +7,11 @@ use App\Models\MedicationPrescription;
 
 interface PrescriptionRepositoryInterface
 {
-    public function create(string $patientId, string $doctorId, string $instructions, ?string $startDate, ?string $endDate, array $medications): Prescription;
+    public function create(string $patientId, string $doctorId, string $instructions, ?string $startDate,  array $medications): Prescription;
     
     public function getById(string $id): ?Prescription;
     
-    public function update(string $id, string $patientId, string $doctorId, string $instructions, ?string $startDate, ?string $endDate, array $medications): ?Prescription;
+    public function update(string $id, string $patientId, string $doctorId, string $instructions, ?string $startDate, array $medications): ?Prescription;
     
     public function delete(string $id): bool;
     

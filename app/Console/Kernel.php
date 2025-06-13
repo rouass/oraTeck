@@ -11,12 +11,14 @@ class Kernel extends ConsoleKernel
     protected function commands()
     {
         $this->load(__DIR__ . '/Commands');
-
         require base_path('routes/console.php');
+         
     }
 
     protected function schedule(Schedule $schedule)
     {
         $schedule->command('invitations:expire')->daily();
+        $schedule->command('reminders:cleanup')->daily();
+        $schedule->command('reminders:process')->everyFiveMinutes();
     }
 }

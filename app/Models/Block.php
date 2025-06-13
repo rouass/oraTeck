@@ -8,7 +8,12 @@ use DateTimeInterface;
 
 class Block extends Model
 {
-    protected $fillable = ['name', 'hospital_id'];
+    protected $fillable = ['name', 'hospital_id', 'floor_number', 'capacity'];
+
+    protected $casts = [
+        'floor_number' => 'integer',
+        'capacity' => 'integer',
+    ];
 
     public function hospital()
     {
@@ -26,11 +31,25 @@ class Block extends Model
         return $this;
     }
 
+    public function setFloorNumber(?int $floor_number): self
+    {
+        $this->floor_number = $floor_number;
+        return $this;
+    }
+
+    public function setCapacity(?int $capacity): self
+    {
+        $this->capacity = $capacity;
+        return $this;
+    }
+
     public function scopeSearch(Builder $query, ?string $search): Builder
     {
         if (!empty($search)) {
             $query->where(function ($q) use ($search) {
-                $q->orWhere('name', 'LIKE', "%{$search}%");
+                $q->orWhere('name', 'LIKE', "%{$search}%")
+                  ->orWhere('floor_number', 'LIKE', "%{$search}%")
+                  ->orWhere('capacity', 'LIKE', "%{$search}%");
             });
         }
 
@@ -38,7 +57,7 @@ class Block extends Model
     }
 
     public function scopeSort(Builder $query, ?string $sortField, ?string $sortDirection): Builder 
-    {   
+    {
         return $query->orderBy($sortField, $sortDirection);
     }
 

@@ -20,4 +20,3 @@ Route::prefix('doctor')->middleware(DoctorMiddleware::class)->group(function () 
     Route::get('patients/{patientId}', PatientDetailsController::class);
 });
 
-Route::post('/medical-records/{record_id}/documents', UploadMedicalRecordDocumentController::class)->middleware([DoctorMiddleware::class]);

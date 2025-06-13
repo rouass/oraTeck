@@ -38,5 +38,31 @@ return [
         'login_endpoint'  => env('PASSPORT_LOGIN_ENDPOINT', 'http://localhost:8000/oauth/token'),
         'token_endpoint'  => env('PASSPORT_TOKEN_ENDPOINT', 'http://localhost:8000/oauth/token'),
     ],
+    'nlp' => [
+    'endpoint' => env('NLP_SERVICE_ENDPOINT', 'http://nlp-service:5000'),
+    'timeout' => env('NLP_SERVICE_TIMEOUT', 1200),
+    'enabled' => env('NLP_SERVICE_ENABLED', true),
+],
+ 'twilio' => [
+    'sid' => env('TWILIO_ACCOUNT_SID'),
+    'token' => env('TWILIO_AUTH_TOKEN'),
+    'from' => env('TWILIO_FROM_NUMBER'),
+    'enabled' => env('SMS_NOTIFICATIONS_ENABLED', false),
+],
+
+'pusher' => [
+    'driver' => 'pusher',
+    'key' => env('PUSHER_APP_KEY'),
+    'secret' => env('PUSHER_APP_SECRET'),
+    'app_id' => env('PUSHER_APP_ID'),
+    'options' => [
+        'cluster' => env('PUSHER_APP_CLUSTER'),
+        'useTLS' => true,
+    ],
+],
+'options' => [
+  'cluster' => 'eu',
+  'useTLS' => true
+],
 
 ];

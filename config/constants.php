@@ -141,7 +141,7 @@ return [
             'cancelled' => 'cancelled',
             'no_show' => 'no_show',
         ],
-        'slot_duration' => 30, // in minutes
+        'slot_duration' => 30,
     ],
     
     'appointment_change_requests' => [

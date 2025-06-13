@@ -15,7 +15,6 @@ class RegisterToHospitalRequest extends BaseRequest
     {
         return [
             'patient_id' => 'required|integer|exists:patients,id',
-            // 'hospital_id' => 'required|integer|exists:hospitals,id',
             'access_key' => 'required|string',
         ];
     }

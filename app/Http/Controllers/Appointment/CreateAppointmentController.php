@@ -19,11 +19,12 @@ class CreateAppointmentController extends Controller
         try {
             $data = $this->getAppointmentData($request);
             
-            $departmentId = (int)$request->attributes->get('department_id');
             
             $assistant = getAuthenticatedUser('api')->assistant;
+            log::error($assistant);
             $assistantId = $assistant ? $assistant->id : null;
-            
+            $departmentId  = getAuthenticatedUser('api')->assistant->department->id;
+
             if (!$assistantId) {
                 throw new \Exception(trans('messages.appointment.assistant_not_found'), Response::HTTP_BAD_REQUEST);
             }

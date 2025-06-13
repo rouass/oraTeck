@@ -122,5 +122,8 @@ return [
         'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
-
+'reminders' => [
+    'appointment_hours' => 24,
+    'medication_minutes' => 30,
+],
 ];

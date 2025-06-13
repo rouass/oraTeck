@@ -42,7 +42,7 @@ class PatientRepository implements PatientRepositoryInterface {
             $user->setFirstName($data['first_name']);
             $user->setLastName($data['last_name']);
             $user->setEmail($data['email']);
-            $user->setPassword( $data['cin'])->hash;
+            $user->setPassword( $data['phone_number'])->hash;
             $user->setDateOfBirth($data['date_of_birth']);
             $user->setPhoneNumber($data['phone_number']);
             $user->role = $data['role'] ?? config('constants.roles.patient');

@@ -19,6 +19,11 @@ class MedicationPrescription extends Model
         return $this->belongsTo(Prescription::class);
     }
 
+    public function reminders()
+    {
+        return $this->morphMany(Reminder::class, 'reminderable');
+    }
+
     protected $dateFormat = 'U';
     
     protected function serializeDate(DateTimeInterface $date): int|string

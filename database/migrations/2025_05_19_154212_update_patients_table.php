@@ -5,6 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 class UpdatePatientsTable extends Migration {
+    
     public function up()
     {
       Schema::table('patients', function (Blueprint $table) {
@@ -12,6 +13,7 @@ class UpdatePatientsTable extends Migration {
             $table->foreign('medical_record_id')->references('id')->on('medical_records')->onDelete('set null');
         });
     }    
+    
     public function down()
     {
         $table->dropForeign(['medical_record_id']);

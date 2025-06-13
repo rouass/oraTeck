@@ -16,16 +16,20 @@ class DocumentRepository implements DocumentRepositoryInterface
 {
     protected $document;
     protected $medicalRecord;
+    protected $patient;
     protected $accessLogService;
     
     public function __construct(
         Document $document, 
         MedicalRecord $medicalRecord,
+        Patient $patient,
         AccessLogService $accessLogService
     ) {
         $this->document = $document;
         $this->medicalRecord = $medicalRecord;
         $this->accessLogService = $accessLogService;
+        $this->patient = $patient;
+
     }
     
     public function store(array $data)
@@ -33,9 +37,10 @@ class DocumentRepository implements DocumentRepositoryInterface
         return $this->document->create($data);
     }
 
-    public function getMedicalRecordById(int $medicalRecordId)
+    public function getMedicalRecordById(int $patientId)
     {
-        return $this->medicalRecord->findOrFail($medicalRecordId);
+        return $this->patient->findOrFail($patientId)->getMedicalRecordId();
+        log::error( $this->patient->findOrFail($patientId)->getMedicalRecordId());
     }
 
     public function getById(int $id)

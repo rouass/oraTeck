@@ -15,8 +15,10 @@ class UpdateDepartmentRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'name'     => 'sometimes|required|string|max:' . config('constants.department_name_length'),
-            'block_id' => 'sometimes|required|exists:blocks,id',
+             'name' => 'required|string|max:255',
+            'block_id' => 'required|integer|exists:blocks,id',
+            'number_of_beds' => 'required|integer',
+            'number_of_rooms' => 'required|integer',
         ];
     }
 }

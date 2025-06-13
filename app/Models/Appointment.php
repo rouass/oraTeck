@@ -1,14 +1,27 @@
 <?php
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use DateTimeInterface;
-use \Carbon\Carbon;
-class Appointment extends Model {
+use Carbon\Carbon;
+use App\Services\ReminderService;
+
+class Appointment extends Model
+{
     use SoftDeletes;
     
-    protected $fillable = ['date_hour','status', 'doctor_id','patient_id','department_id','hospital_id','created_by','notes',];
+    protected $fillable = [
+        'date_hour',
+        'status', 
+        'doctor_id',
+        'patient_id',
+        'department_id',
+        'hospital_id',
+        'created_by',
+        'notes'
+    ];
 
     public function doctor()
     {
@@ -44,6 +57,34 @@ class Appointment extends Model {
     {
         return $this->morphMany(Document::class, 'documentable');
     }
+
+    public function reminders()
+    {
+        return $this->morphMany(Reminder::class, 'reminderable');
+    }
+
+    protected static function boot()
+{
+    parent::boot();
+    
+    static::created(function ($appointment) {
+        try {
+            $reminderService = app(\App\Services\ReminderService::class);
+            $reminderService->createAppointmentReminder($appointment);
+            
+            \Log::info('Appointment reminder creation triggered', [
+                'appointment_id' => $appointment->id
+            ]);
+            
+        } catch (\Exception $e) {
+            \Log::error('Failed to create appointment reminder in boot method', [
+                'appointment_id' => $appointment->id,
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+        }
+    });
+}
 
     public function scopeSearch($query, $search)
     {

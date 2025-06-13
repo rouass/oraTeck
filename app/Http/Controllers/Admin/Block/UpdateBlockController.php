@@ -18,22 +18,30 @@ class UpdateBlockController
     public function __invoke(UpdateBlockRequest $request, $id): JsonResponse
     {
         try {
-
             $data = $this->getBlockUpdateData($request);
-            $block = $this->blockRepositoryInterface->updateBlock($id, $data['name'], $data['hospital_id']);
+            $block = $this->blockRepositoryInterface->updateBlock(
+                $id, 
+                $data['name'], 
+                $data['hospital_id'],
+                $data['floor_number'],
+                $data['capacity']
+            );
 
             return ApiResponseClass::sendResponse($block, trans('messages.admin.block_updated'), Response::HTTP_OK, true);
-        }catch (ModelNotFoundException $e) {
+        } catch (ModelNotFoundException $e) {
             return ApiResponseClass::sendResponse(null, trans('messages.admin.block_not_found'), Response::HTTP_NOT_FOUND, false);
-        }catch (\Exception $e) {
+        } catch (\Exception $e) {
             return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }
     }
+
     protected function getBlockUpdateData(UpdateBlockRequest $request): array
     {
         return [
-            'name'        => $request->input('name'),
-            'hospital_id' => $request->input('hospital_id'), 
+            'name' => $request->input('name'),
+            'hospital_id' => $request->input('hospital_id'),
+            'floor_number' => $request->input('floor_number'),
+            'capacity' => $request->input('capacity'),
         ];
     }
 }

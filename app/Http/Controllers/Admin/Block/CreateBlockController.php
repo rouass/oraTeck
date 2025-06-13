@@ -17,9 +17,14 @@ class CreateBlockController
     {
         try {
             $data = $this->getBlockData($request);
-            $block = $this->blockRepositoryInterface->createBlock($data['name'], $data['hospital_id']);
+            $block = $this->blockRepositoryInterface->createBlock(
+                $data['name'], 
+                $data['hospital_id'],
+                $data['floor_number'],
+                $data['capacity']
+            );
 
-            return ApiResponseClass::sendResponse($block,trans('messages.admin.block_created'),Response::HTTP_CREATED,true);
+            return ApiResponseClass::sendResponse($block, trans('messages.admin.block_created'), Response::HTTP_CREATED, true);
         } catch (\Exception $e) {
             return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }
@@ -28,8 +33,10 @@ class CreateBlockController
     protected function getBlockData(CreateBlockRequest $request): array
     {
         return [
-            'name'        => $request->input('name'),
+            'name' => $request->input('name'),
             'hospital_id' => $request->input('hospital_id'),
+            'floor_number' => $request->input('floor_number'),
+            'capacity' => $request->input('capacity'),
         ];
     }
 }

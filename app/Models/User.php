@@ -12,7 +12,7 @@ use App\Notifications\ResetPassword;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Hash;
-
+use Illuminate\Support\Facades\Storage;
 
 class User extends Authenticatable {
 
@@ -25,7 +25,7 @@ class User extends Authenticatable {
     const ROLE_ASSISTANT = 4;
     const ROLE_PATIENT = 5;
 
-    protected $fillable = ['first_name','last_name','email','password','date_of_birth','phone_number','role','cin_document','contract_document','contract_type'];
+    protected $fillable = ['first_name','last_name','email','password','date_of_birth','phone_number','role','cin_document','contract_document','contract_type','cin_document_url','contract_document_url'];
     protected $casts = [
         'password' => 'hashed',
         'role' => 'integer',
@@ -37,10 +37,15 @@ class User extends Authenticatable {
         'remember_token',
     ];
 
+    protected $appends = [
+        'cin_document_url',
+        'contract_document_url',
+    ];
     public function doctor()
     {
         return $this->hasOne(Doctor::class);
     }
+    
     public function patient(): HasOne
     {
         return $this->hasOne(Patient::class);
@@ -64,7 +69,7 @@ class User extends Authenticatable {
     public function profile()
     {
         return match ((int)$this->role) {
-            self::ROLE_DOCTOR => $this->medecin,
+            self::ROLE_DOCTOR => $this->doctor,
             self::ROLE_PATIENT => $this->patient,
             self::ROLE_ASSISTANT => $this->assistant,
             self::ROLE_ADMIN => $this->admin,
@@ -105,6 +110,7 @@ class User extends Authenticatable {
         $this->attributes['email'] = $email;
         return $this;
     }
+    
     public function setPassword(string $password): self
     {
         $this->attributes['password'] = Hash::make($password);
@@ -149,6 +155,16 @@ class User extends Authenticatable {
         return $this->first_name . ' ' . $this->last_name;
     }
     
+    public function getCinDocumentUrlAttribute(): ?string
+    {
+        return $this->cin_document ? Storage::disk('private')->url($this->cin_document) : null;
+    }
+
+    public function getContractDocumentUrlAttribute(): ?string
+    {
+        return $this->contract_document ? Storage::disk('private')->url($this->contract_document) : null;
+    }
+    
     public function sendPasswordResetNotification($token)
     {
         $this->notify(new ResetPassword($token));
@@ -177,9 +193,29 @@ class User extends Authenticatable {
         return $query;
     }
 
+    public function scheduledNotifications(): HasMany
+    {
+        return $this->hasMany(ScheduledNotification::class);
+    }
+
+    public function notificationPreferences(): HasMany
+    {
+        return $this->hasMany(UserNotificationPreference::class);
+    }
+
+    public function getNotificationPreference(string $notificationType): ?UserNotificationPreference
+    {
+        return $this->notificationPreferences()
+            ->whereHas('notificationType', function ($query) use ($notificationType) {
+                $query->where('name', $notificationType);
+            })
+            ->first();
+    }
+
     public function scopeSort(Builder $query, ?string $sortField, ?string $sortDirection): Builder 
     {   
         return $query->orderBy($sortField, $sortDirection);
     }
+
 
 }

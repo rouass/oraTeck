@@ -93,7 +93,7 @@ class AppointmentRepository implements AppointmentRepositoryInterface
             ->exists();
     }
 
-    public function getDoctorAppointments(int $doctorId, ?string $dateStart, ?string $dateEnd, ?string $status, ?string $search, int $perPage, int $page): LengthAwarePaginator
+    public function getDoctorAppointments(int $doctorId,?string $dateStart = null,?string $dateEnd = null,?string $status = null,?string $search = null, int $perPage = 10,int $page = 1): LengthAwarePaginator
     {
         $query = $this->model->where('doctor_id', $doctorId);
 
@@ -166,9 +166,6 @@ class AppointmentRepository implements AppointmentRepositoryInterface
         foreach ($workingDays as $workingDay) {
             $startTime = Carbon::parse($workingDay->getStartTime());
             $endTime = Carbon::parse($workingDay->getEndTime());
-            
-            Log::debug('Working hours for doctor ' . $doctorId . ': ' . 
-                      $startTime->format('H:i') . ' - ' . $endTime->format('H:i'));
             
             $currentSlot = clone $startTime;
             
