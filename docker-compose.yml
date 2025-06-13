@@ -75,10 +75,9 @@ services:
     networks:
       - sail
 
-  # Fixed NLP service configuration
   nlp-service:
     build:
-      context: ./medicalSummarization  # Use relative path instead of absolute
+      context: ./medicalSummarization 
       dockerfile: Dockerfile
     ports:
       - "5000:5000"
@@ -88,7 +87,7 @@ services:
       - PYTHONUNBUFFERED=1
       - NLTK_DATA=/root/nltk_data
     volumes:
-      - ./medicalSummarization/models:/app/models  # Use relative path
+      - ./medicalSummarization/models:/app/models
     networks:
       - sail
     restart: unless-stopped
