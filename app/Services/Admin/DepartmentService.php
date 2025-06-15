@@ -19,7 +19,7 @@ class DepartmentService
         $this->departmentRepository = $departmentRepository;
     }
 
-    public function getAllDepartments(string $search, int $perPage, int $page, string $sortField, string $sortDirection): LengthAwarePaginator
+    public function getAllDepartments(?string $search, int $perPage, int $page, string $sortField, string $sortDirection): LengthAwarePaginator
     {
         return $this->departmentRepository->getAllDepartments($search, $perPage, $page, $sortField, $sortDirection);
     }
@@ -72,5 +72,10 @@ class DepartmentService
         } catch (ModelNotFoundException $e) {
             throw new ModelNotFoundException(trans('messages.admin.department_not_found'));
         }
+    }
+
+    public function getDepartmentsByBlockId(int $blockId, ?string $search, int $perPage, int $page, string $sortField, string $sortDirection): LengthAwarePaginator
+    {
+        return $this->departmentRepository->getDepartmentsByBlockId($blockId, $search, $perPage, $page, $sortField, $sortDirection);
     }
 }

@@ -19,9 +19,10 @@ class ListDepartmentsByBlockController
         try {
             $filters = $this->getFilters($request);
             
-            $departments = $this->departmentRepositoryInterface->getDepartmentsByBlockId($request->blockId,$filters['search'],$filters['per_page'],$filters['page'],$filters['sort_field'],$filters['sort_direction']);
+            $blockId = $request->route('blockId');
+            $departments = $this->departmentRepositoryInterface->getDepartmentsByBlockId((int) $blockId,$filters['search'],$filters['per_page'],$filters['page'],$filters['sort_field'],$filters['sort_direction']);
             
-            return ApiResponseClass::sendResponse($departments, trans('messages.admin.department_list'), Response::HTTP_OK, true);
+            return ApiResponseClass::sendResponse( $departments, trans('messages.admin.department_list'), Response::HTTP_OK, true );
         } catch (\Exception $e) {
             return ApiResponseClass::throwError($e, trans('messages.error_occurred'));
         }
