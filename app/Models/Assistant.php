@@ -10,8 +10,7 @@ class Assistant extends Model
 {
     protected $fillable = [
         'user_id',
-        'department_id',
-        'status'
+        'department_id'
     ];
 
     protected $casts = [
@@ -65,6 +64,8 @@ class Assistant extends Model
         return $query;
     }
 
+    protected $dateFormat = 'U';
+    
     protected function serializeDate(DateTimeInterface $date): int|string
     {
         return $date->getTimestamp();

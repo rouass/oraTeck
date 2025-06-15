@@ -23,7 +23,7 @@ class AssistantCreateRequest extends BaseRequest
         return [
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
-            'email' => 'required|email',
+            'email' => 'required|email|unique:users,email',
             'department_id' => 'required|exists:departments,id',
             'date_of_birth' => "required|integer|min:{$minBirthDate}|max:{$maxBirthDate}",
             'phone_number' => 'required|string|max:20',
