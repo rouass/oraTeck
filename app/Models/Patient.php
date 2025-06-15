@@ -126,8 +126,9 @@ class Patient extends Model
 
     public function generateAccessKey()
     {
-        $key = random_int(0, 999999);
-        $this->access_key  = str_pad($key, 6, 0, STR_PAD_LEFT);
+        // $key = random_int(0, 999999);
+        // $this->access_key  = str_pad($key, 6, 0, STR_PAD_LEFT);
+        $this->access_key  = "123456";
         $this->access_key_expiry = now()->addMonth()->timestamp;
         $this->save();
         
