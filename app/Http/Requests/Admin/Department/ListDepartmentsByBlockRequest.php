@@ -10,11 +10,10 @@ class ListDepartmentsByBlockRequest extends BaseRequest
     {
         return true;
     }
-    
+
     public function rules()
     {
         return [
-            'blockId' => 'required|integer|exists:blocks,id',
             'search' => 'nullable|string',
             'per_page' => 'nullable|integer',
             'page' => 'nullable|integer',
@@ -22,6 +21,4 @@ class ListDepartmentsByBlockRequest extends BaseRequest
             'sort_direction' => 'nullable|string',
         ];
     }
-    
-   
 }

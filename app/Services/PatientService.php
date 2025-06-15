@@ -49,7 +49,7 @@ class PatientService
                 $patient->id,
                 $hospital_id,
                 $assistant_id,
-                'Initial registration'
+                'Inscription initiale'
             );
             
             $patient = $this->patientRepository->updatePatientMedicalRecordId($patient->id, $medicalRecord->id);

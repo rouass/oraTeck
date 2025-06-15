@@ -82,7 +82,7 @@ class PatientRepository implements PatientRepositoryInterface {
         return true;
     }
     
-    public function createMedicalRecord(int $patientId, int $hospitalId, ?int $assistantId, string $description = 'Initial registration'): MedicalRecord
+    public function createMedicalRecord(int $patientId, int $hospitalId, ?int $assistantId, string $description = 'Inscription initiale'): MedicalRecord
     {
         $medicalRecord = new MedicalRecord();
         $medicalRecord->patient_id = $patientId;
