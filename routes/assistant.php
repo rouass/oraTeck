@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\Assistant\{
     ListAssistantsController,
     UpdateAssistantController,
     DeleteAssistantController,
+    AssistantDocumentDownloadController
 };
 
 Route::prefix('/assistant')->middleware(AdminMiddleware::class)->group(function () {
@@ -14,4 +15,5 @@ Route::prefix('/assistant')->middleware(AdminMiddleware::class)->group(function 
          Route::get('/list', ListAssistantsController::class)->name('assistant.list');
          Route::match(['PUT', 'POST'], '/{id}', UpdateAssistantController::class)->name('assistant.update');
          Route::delete('/{id}', DeleteAssistantController::class)->name('assistant.delete');
+         Route::get('/{id}/document/{type}', AssistantDocumentDownloadController::class)->name('assistant.document.download');
      });
