@@ -37,10 +37,7 @@ class User extends Authenticatable {
         'remember_token',
     ];
 
-    protected $appends = [
-        'cin_document_url',
-        'contract_document_url',
-    ];
+   
     public function doctor()
     {
         return $this->hasOne(Doctor::class);

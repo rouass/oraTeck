@@ -100,22 +100,7 @@ class MedicationImportService
                 $foundAllergies[] = ucfirst($allergy);
             }
         }
-        
-        $allergyPatterns = config('constants.allergies.allergy_patterns');
-
-        if (empty($foundAllergies)) {
-            foreach ($allergyPatterns as $pattern) {
-                if (preg_match_all($pattern, $text, $matches)) {
-                    foreach ($matches[0] as $match) {
-                        $trimmed = trim($match);
-                        if (strlen($trimmed) > 10 && strlen($trimmed) < 150) {
-                            $foundAllergies[] = $trimmed;
-                        }
-                    }
-                }
-            }
-        }
-        
+                   
         return array_unique($foundAllergies);
     }
 

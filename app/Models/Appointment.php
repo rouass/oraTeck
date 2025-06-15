@@ -48,43 +48,6 @@ class Appointment extends Model
         return $this->belongsTo(Assistant::class, 'created_by');
     }
 
-    public function reports()
-    {
-        return $this->hasMany(Report::class);
-    }
-
-    public function documents()
-    {
-        return $this->morphMany(Document::class, 'documentable');
-    }
-
-    public function reminders()
-    {
-        return $this->morphMany(Reminder::class, 'reminderable');
-    }
-
-    protected static function boot()
-{
-    parent::boot();
-    
-    static::created(function ($appointment) {
-        try {
-            $reminderService = app(\App\Services\ReminderService::class);
-            $reminderService->createAppointmentReminder($appointment);
-            
-            \Log::info('Appointment reminder creation triggered', [
-                'appointment_id' => $appointment->id
-            ]);
-            
-        } catch (\Exception $e) {
-            \Log::error('Failed to create appointment reminder in boot method', [
-                'appointment_id' => $appointment->id,
-                'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString()
-            ]);
-        }
-    });
-}
 
     public function scopeSearch($query, $search)
     {
@@ -94,31 +57,6 @@ class Appointment extends Model
                         ->orWhere('reason', 'LIKE', "%{$search}%");
         }
         
-        return $query;
-    }
-
-    public function scopeFilterByDate($query, $date)
-    {
-        if (!empty($date)) {
-            $parsedDate = Carbon::parse($date)->format('Y-m-d');
-            return $query->whereDate('date_hour', $parsedDate);
-        }
-        return $query;
-    }
-
-    public function scopeFilterByDoctor($query, $doctorId)
-    {
-        if (!empty($doctorId)) {
-            return $query->where('doctor_id', $doctorId);
-        }
-        return $query;
-    }
-
-    public function scopeFilterByStatus($query, $status)
-    {
-        if (!empty($status)) {
-            return $query->where('status', $status);
-        }
         return $query;
     }
 

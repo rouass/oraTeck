@@ -24,7 +24,6 @@ class AssignDoctorToPatientController {
             $result = $this->doctorPatientService->assignDoctorToPatient($patientId, $doctorId, $data['is_active']);
             
             if (!isset($result['data']) || !isset($result['message'])) {
-                Log::warning('Doctor patient service returned invalid result structure', ['result' => $result]);
                 return ApiResponseClass::sendResponse(
                     null, 
                     trans('messages.doctor_assignment_failed'),

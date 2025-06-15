@@ -7,13 +7,11 @@ use Illuminate\Support\Collection;
 
 interface AppointmentRepositoryInterface
 {
-    public function getDepartmentAppointments(int $departmentId, array $filters = []);
     
     public function getAppointmentById(int $id);
     
     public function createAppointment(array $appointmentData);
     
-    public function updateAppointment(int $id, array $appointmentData);
     
     public function deleteAppointment(int $id);
     

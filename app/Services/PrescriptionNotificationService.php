@@ -94,15 +94,5 @@ class PrescriptionNotificationService
             'created_at' => now(),
         ]);
     }
-
-    public function deactivateReminders(string $prescriptionId, ?string $medicationId = null): void
-    {
-        $query = PrescriptionReminder::where('prescription_id', $prescriptionId);
-        
-        if ($medicationId) {
-            $query->where('medication_id', $medicationId);
-        }
-        
-        $query->update(['is_active' => false]);
-    }
+  
 }

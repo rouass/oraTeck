@@ -18,10 +18,6 @@ class GetAppointmentDetailsController extends Controller {
         try {
             $departmentId = (int) $request->attributes->get('department_id');
             
-            if ($departmentId <= 0) {
-                throw new \Exception(trans('messages.appointment.department_required'),Response::HTTP_BAD_REQUEST);
-            }
-            
             $appointment = $this->appointmentService->getAppointmentById((int) $id, $departmentId);
             
             return ApiResponseClass::sendResponse($appointment,trans('messages.appointment.get_success'),Response::HTTP_OK,true);

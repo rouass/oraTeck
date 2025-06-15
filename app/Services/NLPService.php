@@ -120,7 +120,7 @@ class NLPService implements NLPServiceInterface
                     return ApiResponseClass::sendResponse(
                         null, 
                         trans('messages.nlp_service_returned_empty_summary'), 
-                        Response::HTTP_INTERNAL_SERVER_ERROR, 
+                        Response::HTTP_BAD_REQUEST, 
                         false
                     );
                 }

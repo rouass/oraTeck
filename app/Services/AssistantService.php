@@ -26,9 +26,9 @@ class AssistantService
         string $email,
         string $dateOfBirth,
         string $phoneNumber,
-        int $departmentId, 
-        UploadedFile $cinDocument, 
-        UploadedFile $contractDocument, 
+        int $departmentId,
+        UploadedFile $cinDocument,
+        UploadedFile $contractDocument,
         int $contractType
     ): Assistant {
         DB::beginTransaction();
@@ -48,10 +48,11 @@ class AssistantService
             $token = generateRandom(config('constants.token_length'));
 
             $this->assistantRepository->createInvitation(
-                $assistant->user->email, 
-                $token, 
+                $assistant->user->email,
+                $token,
                 config('constants.expiration_invitation')
             );
+            
             Mail::to($assistant->user->email)
                 ->send(new UserInvitationMail(
                     user: $assistant->user,
@@ -88,7 +89,7 @@ class AssistantService
 
     public function getPaginatedAssistants(array $filters): LengthAwarePaginator
     {
-        $perPage = max(1, min(100, (int)($filters['per_page'] ?? config('constants.per_page_default'))));
+        $perPage = $filters['per_page'] ?? config('constants.per_page_default');
         
         return $this->assistantRepository->getPaginated(
             $perPage,
@@ -115,33 +116,6 @@ class AssistantService
         return $this->assistantRepository->delete($id);
     }
 
-    public function getAssistantDocuments(int $id): array
-    {
-        $assistant = $this->findAssistantById($id);
-        
-        if (!$assistant) {
-            throw new ModelNotFoundException('Assistant not found');
-        }
-
-        return [
-            'assistant_id' => $assistant->id,
-            'user_name' => $assistant->user->getFullName(),
-            'documents' => [
-                'cin_document' => [
-                    'original_name' => $assistant->user->cin_document,
-                    'url' => $assistant->user->cin_document_url,
-                    'exists' => !empty($assistant->user->cin_document)
-                ],
-                'contract_document' => [
-                    'original_name' => $assistant->user->contract_document,
-                    'url' => $assistant->user->contract_document_url,
-                    'contract_type' => $assistant->user->contract_type,
-                    'exists' => !empty($assistant->user->contract_document)
-                ]
-            ]
-        ];
-    }
-
     public function generateDocumentDownload(int $assistantId, string $documentType): array
     {
         $this->validateDocumentType($documentType);
@@ -155,10 +129,14 @@ class AssistantService
         return $this->getDocumentDownloadData($assistant, $documentType);
     }
 
+
     public function formatAssistantForResponse(Assistant $assistant): array
     {
         return [
             'id' => $assistant->id,
+            'user_id' => $assistant->user_id,
+            'department_id' => $assistant->department_id,
+            'status' => $assistant->status,
             'user' => [
                 'id' => $assistant->user->id,
                 'first_name' => $assistant->user->first_name,
@@ -179,19 +157,19 @@ class AssistantService
                 'id' => $assistant->department->id,
                 'name' => $assistant->department->name,
             ],
-            'status' => $assistant->status,
             'created_at' => $assistant->created_at,
             'updated_at' => $assistant->updated_at,
         ];
     }
+
 
     private function sendInvitationEmail(Assistant $assistant): void
     {
         $token = generateRandom(config('constants.token_length'));
         
         $this->assistantRepository->createInvitation(
-            $assistant->user->email, 
-            $token, 
+            $assistant->user->email,
+            $token,
             config('constants.expiration_invitation')
         );
 
@@ -214,8 +192,8 @@ class AssistantService
 
     private function getDocumentDownloadData(Assistant $assistant, string $documentType): array
     {
-        $storedPath = $documentType === 'cin' 
-            ? $assistant->user->cin_document 
+        $storedPath = $documentType === 'cin'
+            ? $assistant->user->cin_document
             : $assistant->user->contract_document;
 
         if (!$storedPath || !Storage::disk('public')->exists($storedPath)) {
@@ -223,23 +201,10 @@ class AssistantService
         }
 
         $publicUrl = Storage::disk('public')->url($storedPath);
-        $downloadName = $this->extractOriginalFilename(basename($storedPath));
 
         return [
             'url' => $publicUrl,
-            'filename' => $downloadName,
             'document_type' => $documentType
         ];
-    }
-
-    private function extractOriginalFilename(string $filename): string
-    {
-        if (Str::contains($filename, '_')) {
-            $parts = explode('_', $filename, 3);
-            if (count($parts) === 3) {
-                return $parts[2];
-            }
-        }
-        return $filename;
     }
 }

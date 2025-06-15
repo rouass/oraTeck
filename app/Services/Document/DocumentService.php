@@ -43,7 +43,7 @@ class DocumentService implements DocumentServiceInterface
             throw new AuthorizationException(trans('messages.not_authorized_to_view_documents'));
         }
 
-        $patient = app()->make(Patient::class)->find($patientId);
+        $patient = Patient::find($patientId);
 
         if (!$patient) {
             throw new ModelNotFoundException(trans('messages.patient_not_found'));

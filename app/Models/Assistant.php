@@ -3,11 +3,21 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 use DateTimeInterface;
 
 class Assistant extends Model
 {
-    protected $fillable = ['user_id', 'department_id'];
+    protected $fillable = [
+        'user_id',
+        'department_id',
+        'status'
+    ];
+
+    protected $casts = [
+        'user_id' => 'integer',
+        'department_id' => 'integer',
+    ];
 
     public function user()
     {
@@ -19,22 +29,44 @@ class Assistant extends Model
         return $this->belongsTo(Department::class);
     }
 
-    protected $dateFormat = 'U';
-
-    protected function serializeDate(DateTimeInterface $date): int|string
+    public function setUserId(int $userId): self
     {
-        return $date->getTimestamp();
+        $this->user_id = $userId;
+        return $this;
     }
 
     public function setDepartmentId(int $departmentId): self
     {
-        $this->attributes['department_id'] = $departmentId;
+        $this->department_id = $departmentId;
+        return $this;
+    }
+
+    public function setStatus(string $status): self
+    {
+        $this->status = $status;
         return $this;
     }
 
     public function getUserEmail(): ?string
     {
-        return $this->user->email;
+        return $this->user?->email;
     }
 
+    public function scopeSearch(Builder $query, ?string $search): Builder
+    {
+        if (!empty($search)) {
+            $query->whereHas('user', function ($q) use ($search) {
+                $q->where('first_name', 'LIKE', "%{$search}%")
+                  ->orWhere('last_name', 'LIKE', "%{$search}%")
+                  ->orWhere('email', 'LIKE', "%{$search}%");
+            });
+        }
+        
+        return $query;
+    }
+
+    protected function serializeDate(DateTimeInterface $date): int|string
+    {
+        return $date->getTimestamp();
+    }
 }

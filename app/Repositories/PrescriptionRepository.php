@@ -88,63 +88,6 @@ public function create(string $patientId, string $doctorId, string $instructions
         return Prescription::with(['medications', 'patient', 'patient.user'])->find($id);
     }
     
-    public function update(string $id, string $patientId, string $doctorId, string $instructions, ?string $startDate, array $medications): ?Prescription 
-    {
-        DB::beginTransaction();
-        try {
-            $prescription = Prescription::find($id);
-            
-            if (!$prescription) {
-                return null;
-            }
-            
-            $this->notificationService->deactivateReminders($id);
-            
-            $prescription->setPatientId($patientId)
-                ->setDoctorId($doctorId)
-                ->setInstructions($instructions)
-                ->setStartDate($startDate);
-            $prescription->save();
-            
-            MedicationPrescription::where('prescription_id', $id)->delete();
-            
-            foreach ($medications as $medicationData) {
-                $medicationPrescription = new MedicationPrescription();
-                $medicationPrescription->setPrescriptionId($prescription->getId())
-                    ->setMedicationId($medicationData['medication_id'])
-                    ->setDosage($medicationData['dosage'])
-                    ->setFrequency($medicationData['frequency'])
-                    ->setDuration($medicationData['duration']);
-                $medicationPrescription->save();
-            }
-            
-            $this->notificationService->createDoseReminders($prescription);
-            
-            DB::commit();
-            return $prescription->fresh(['medications']);
-        } catch (\Exception $e) {
-            DB::rollBack();
-            throw $e;
-        }
-    }
-    
-    public function delete(string $id): bool
-    {
-        DB::beginTransaction();
-        try {
-            $this->notificationService->deactivateReminders($id);
-            
-            MedicationPrescription::where('prescription_id', $id)->delete();
-            $deleted = Prescription::destroy($id);
-            
-            DB::commit();
-            return $deleted > 0;
-        } catch (\Exception $e) {
-            DB::rollBack();
-            throw $e;
-        }
-    }
-    
     public function addMedicationToPrescription(string $prescriptionId, string $medicationId, string $dosage, string $frequency, string $duration): MedicationPrescription
     {
         DB::beginTransaction();
@@ -170,21 +113,4 @@ public function create(string $patientId, string $doctorId, string $instructions
         }
     }
     
-    public function removeMedicationFromPrescription(string $prescriptionId, string $medicationId): bool
-    {
-        DB::beginTransaction();
-        try {
-            $this->notificationService->deactivateReminders($prescriptionId, $medicationId);
-            
-            $deleted = MedicationPrescription::where('prescription_id', $prescriptionId)
-                ->where('medication_id', $medicationId)
-                ->delete() > 0;
-            
-            DB::commit();
-            return $deleted;
-        } catch (\Exception $e) {
-            DB::rollBack();
-            throw $e;
-        }
-    }
 }

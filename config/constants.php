@@ -79,17 +79,6 @@ return [
         7 => 'Sunday',
     ],
 
-    'appointments' => [
-        'slot_duration' => 15, 
-        'statuses' => [
-            'scheduled' => 'scheduled',
-            'confirmed' => 'confirmed',
-            'completed' => 'completed',
-            'cancelled' => 'cancelled',
-            'no_show' => 'no_show',
-        ]
-    ],
-
     'openfda' => [
         'api_url' => 'https://api.fda.gov/drug/label.json',
         'search_params' => '_exists_:adverse_reactions+AND+_exists_:drug_interactions',
@@ -119,14 +108,6 @@ return [
             'vaccine allergy', 'antibiotic allergy', 'opioid allergy'
         ],
 
-        'allergy_patterns' => [
-            '/[^.!?]*(?:allerg|hypersensitivity)[^.!?]*[.!?]/',
-            '/[^.!?]*(?:contraindicated|contraindication)[^.!?]*[.!?]/',
-            '/[^.!?]*(?:should not be used)[^.!?]*[.!?]/',
-            '/[^.!?]*(?:may cause severe)[^.!?]*[.!?]/',
-            '/[^.!?]*(?:discontinue (?:if|when))[^.!?]*[.!?]/'
-        ],
-        
         'default_severity' => 'Unknown',
     ],
 

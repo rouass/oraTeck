@@ -22,9 +22,7 @@ interface AssistantRepositoryInterface
     ): Assistant;
 
     public function createInvitation(string $email, string $token, int $expirationHours): void;
-
-    public function getPaginated(int $perPage = 15,?string $search = null,?int $departmentId = null,?string $sortField = 'created_at',?string $sortDirection = 'desc'): LengthAwarePaginator;
-
+    public function getPaginated(int $perPage = 15,?string $search = null,?int $departmentId = null,string $sortField = 'created_at',string $sortDirection = 'desc'): LengthAwarePaginator;
     public function getAll(): Collection;
     public function findById(int $id): ?Assistant;
     public function findByUserId(int $userId): ?Assistant;
@@ -32,7 +30,6 @@ interface AssistantRepositoryInterface
     public function update(int $id, array $data): bool;
     public function delete(int $id): bool;
     public function getCount(): int;
-    public function getByDepartment(int $departmentId): Collection;
 
   
 }

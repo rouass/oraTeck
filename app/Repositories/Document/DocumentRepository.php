@@ -40,7 +40,6 @@ class DocumentRepository implements DocumentRepositoryInterface
     public function getMedicalRecordById(int $patientId)
     {
         return $this->patient->findOrFail($patientId)->getMedicalRecordId();
-        log::error( $this->patient->findOrFail($patientId)->getMedicalRecordId());
     }
 
     public function getById(int $id)

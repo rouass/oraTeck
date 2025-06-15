@@ -19,9 +19,7 @@ class CreateAppointmentController extends Controller
         try {
             $data = $this->getAppointmentData($request);
             
-            
             $assistant = getAuthenticatedUser('api')->assistant;
-            log::error($assistant);
             $assistantId = $assistant ? $assistant->id : null;
             $departmentId  = getAuthenticatedUser('api')->assistant->department->id;
 

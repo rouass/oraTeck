@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Services\Admin\UserInvitationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class DeleteInvitationController extends Controller
 {

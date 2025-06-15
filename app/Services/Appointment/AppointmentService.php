@@ -26,10 +26,6 @@ class AppointmentService implements AppointmentServiceInterface
         $this->accessLogService = $accessLogService;
     }
     
-    public function getDepartmentAppointments(int $departmentId, array $filters = [])
-    {
-        return $this->repository->getDepartmentAppointments($departmentId, $filters);
-    }
     
     public function getAppointmentById(int $id, int $departmentId)
     {
@@ -43,9 +39,6 @@ class AppointmentService implements AppointmentServiceInterface
     
     public function createAppointment(int $patientId, int $doctorId, string $dateHour, string $reason, ?string $notes = null, ?string $status = 'scheduled', ?int $departmentId = null, ?int $assistantId = null)
     {
-        if (!$assistantId) {
-            throw new \Exception(trans('messages.appointment.assistant_not_found'),Response::HTTP_BAD_REQUEST);
-        }
 
         $assistant = Assistant::find($assistantId);
 
@@ -53,28 +46,8 @@ class AppointmentService implements AppointmentServiceInterface
             throw new \Exception(trans('messages.appointment.assistant_not_found'),Response::HTTP_BAD_REQUEST);
         }
 
-        if (!$assistant->department_id) {
-            throw new \Exception(trans('messages.appointment.assistant_no_department'),Response::HTTP_BAD_REQUEST);
-        }
-
-        if (!$departmentId || $departmentId <= 0) {
-            $departmentId = $assistant->department_id;
-        }
-
-        if ($departmentId <= 0) {
-            throw new \Exception(trans('messages.appointment.invalid_department'),Response::HTTP_BAD_REQUEST);
-        }
-
         if ($assistant->department_id != $departmentId) {
             throw new \Exception(trans('messages.appointment.not_your_department'),Response::HTTP_FORBIDDEN);
-        }
-
-        if (!$this->repository->checkDoctorBelongsToDepartment($doctorId, $departmentId)) {
-            throw new \Exception(trans('messages.appointment.doctor_not_in_department'),Response::HTTP_FORBIDDEN);
-        }
-
-        if (!$this->repository->checkPatientBelongsToDepartment($patientId, $departmentId)) {
-            throw new \Exception(trans('messages.appointment.patient_not_in_department'),Response::HTTP_FORBIDDEN);
         }
 
         $appointmentData = [
@@ -97,74 +70,6 @@ class AppointmentService implements AppointmentServiceInterface
         return $appointment;
     }
     
-    public function updateAppointment(int $id, int $departmentId, ?int $doctorId = null, ?string $dateHour = null, ?string $reason = null, ?string $notes = null, ?string $status = null, ?int $assistantId = null)
-    {
-        if (!$assistantId) {
-            throw new \Exception(trans('messages.appointment.assistant_not_found'),Response::HTTP_BAD_REQUEST);
-        }
-        
-        $assistant = Assistant::find($assistantId);
-        
-        if (!$assistant) {
-            throw new \Exception(trans('messages.appointment.assistant_not_found'),Response::HTTP_BAD_REQUEST);
-        }
-        
-        if (!$assistant->department_id) {
-            throw new \Exception(trans('messages.appointment.assistant_no_department'),Response::HTTP_BAD_REQUEST);
-        }
-        
-        if ($assistant->department_id != $departmentId) {
-            throw new \Exception(trans('messages.appointment.not_your_department'),Response::HTTP_FORBIDDEN);
-        }
-    
-        if (!$this->repository->checkAppointmentBelongsToDepartment($id, $departmentId)) {
-            throw new \Exception(trans('messages.appointment.not_in_department'),Response::HTTP_FORBIDDEN);
-        }
-        
-        if ($doctorId !== null) {
-            if (!$this->repository->checkDoctorBelongsToDepartment($doctorId, $departmentId)) {
-                throw new \Exception(trans('messages.appointment.doctor_not_in_department'),Response::HTTP_FORBIDDEN);
-            }
-        }
-        
-        $appointmentData = [];
-
-        $appointmentData['doctor_id'] = $doctorId;
-        $appointmentData['date_hour'] = $dateHour;
-        $appointmentData['reason'] = $reason;
-        $appointmentData['notes'] = $notes;
-        $appointmentData['status'] = $status;
-    
-        return $this->repository->updateAppointment($id, $appointmentData);
-    }
-    
-    public function cancelAppointment(int $id, int $departmentId, ?int $assistantId = null)
-    {
-        if (!$assistantId) {
-            throw new \Exception(trans('messages.appointment.assistant_not_found'),Response::HTTP_BAD_REQUEST);
-        }
-        
-        $assistant = Assistant::find($assistantId);
-        
-        if (!$assistant) {
-            throw new \Exception(trans('messages.appointment.assistant_not_found'),Response::HTTP_BAD_REQUEST);
-        }
-        
-        if (!$assistant->department_id) {
-            throw new \Exception(trans('messages.appointment.assistant_no_department'),Response::HTTP_BAD_REQUEST);
-        }
-        
-        if ($assistant->department_id != $departmentId) {
-            throw new \Exception(trans('messages.appointment.not_your_department'),Response::HTTP_FORBIDDEN);
-        }
-        
-        if (!$this->repository->checkAppointmentBelongsToDepartment($id, $departmentId)) {
-            throw new \Exception(trans('messages.appointment.not_in_department'),Response::HTTP_FORBIDDEN);
-        }
-        
-        return $this->repository->deleteAppointment($id);
-    }
-
     public function getDoctorAppointments(int $doctorId, ?string $dateStart = null, ?string $dateEnd = null, ?string $status = null, ?string $search = null, int $perPage = 10, int $page = 1): LengthAwarePaginator
     {
         return $this->repository->getDoctorAppointments($doctorId, $dateStart, $dateEnd, $status, $search, $perPage, $page);

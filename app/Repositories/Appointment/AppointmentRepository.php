@@ -21,22 +21,7 @@ class AppointmentRepository implements AppointmentRepositoryInterface
     {
         $this->model = $model;
     }
-    
-    public function getDepartmentAppointments(int $departmentId, array $filters = []): LengthAwarePaginator
-    {
-        $query = $this->model->where('department_id', $departmentId)
-            ->search($filters['search'] ?? null)
-            ->filterByDate($filters['date'] ?? null)
-            ->filterByDoctor($filters['doctor_id'] ?? null)
-            ->filterByStatus($filters['status'] ?? null)
-            ->orderBy('date_hour');
-
-        $perPage = $filters['per_page'];
-
-        return $query->with(['doctor.user', 'patient.user'])->paginate($perPage);
-    }
-
-    
+        
     public function getAppointmentById(int $id)
     {
         return $this->model->with(['doctor.user', 'patient.user', 'department'])->findOrFail($id);
@@ -45,13 +30,6 @@ class AppointmentRepository implements AppointmentRepositoryInterface
     public function createAppointment(array $appointmentData)
     {
         return $this->model->create($appointmentData);
-    }
-    
-    public function updateAppointment(int $id, array $appointmentData)
-    {
-        $appointment = $this->getAppointmentById($id);
-        $appointment->update($appointmentData);
-        return $appointment;
     }
     
     public function deleteAppointment(int $id): bool
@@ -122,10 +100,6 @@ class AppointmentRepository implements AppointmentRepositoryInterface
         $selectedDate = Carbon::parse($date);
         $dayOfWeek = $selectedDate->dayOfWeek; 
         
-        if (!$this->checkDoctorBelongsToDepartment($doctorId, $departmentId)) {
-            return collect([]);
-        }
-        
         $workingDays = DoctorDepartmentWorkingDay::where('doctor_id', $doctorId)
             ->where('department_id', $departmentId)
             ->where('day', $dayOfWeek)
@@ -177,11 +151,7 @@ class AppointmentRepository implements AppointmentRepositoryInterface
                 $slotDateTimeString = $slotDateTime->format('Y-m-d H:i:s');
                 $slotTimestamp = $slotDateTime->timestamp;
                 
-                if ($slotDateTime->isPast()) {
-                    $currentSlot->addMinutes($slotDuration);
-                    continue;
-                }
-                
+               
                 $isAvailable = !in_array($slotStart, $bookedTimes);
                 
                 if ($isAvailable) {

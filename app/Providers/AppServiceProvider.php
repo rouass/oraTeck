@@ -75,8 +75,6 @@ use App\Repositories\Document\DocumentRepository;
 use App\Services\Document\DocumentService;
 use App\Repositories\MedicalRecord\MedicalRecordAccessRepository;
 use App\Interfaces\MedicalRecord\MedicalRecordAccessInterface;
-use App\Services\OCR\OCRService;
-use App\Services\Document\DocumentOCRService;
 use App\Interfaces\Notification\NotificationServiceInterface;
 use App\Services\Notification\NotificationService;
 use App\Interfaces\NLPServiceInterface;
@@ -134,8 +132,6 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(DocumentRepositoryInterface::class, DocumentRepository::class);
         $this->app->bind(DocumentServiceInterface::class, DocumentService::class);
         $this->app->bind(MedicalRecordAccessInterface::class, MedicalRecordAccessRepository::class);
-        $this->app->singleton(OCRService::class, function ($app) {return new OCRService();});
-        $this->app->singleton(DocumentOCRService::class, function ($app) {return new DocumentOCRService($app->make(OCRService::class));});
         
         $this->app->bind(NotificationServiceInterface::class, NotificationService::class);
         $this->app->bind(NLPServiceInterface::class, NLPService::class);

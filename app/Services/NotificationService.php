@@ -85,23 +85,4 @@ class NotificationService implements NotificationServiceInterface
             ];
         });
     }
-
-    private function createRemindersForExistingPrescriptions(int $patientId)
-    {
-        $prescriptions = Prescription::where('patient_id', $patientId)
-            ->where(function($query) {
-                $query->whereNull('end_date')
-                      ->orWhere('end_date', '>', now()->timestamp);
-            })
-            ->with('medications')
-            ->get();
-
-        if ($prescriptions->isEmpty()) {
-            return;
-        }
-
-        foreach ($prescriptions as $prescription) {
-            $this->prescriptionNotificationService->createDoseReminders($prescription);
-        }
-    }
 }

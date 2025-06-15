@@ -55,11 +55,6 @@ class MedicalRecordAccessMiddleware
             }
         }
         
-        $request->attributes->add([
-            'user_id' => $userId,
-            'user_type' => $userType
-        ]);
-        
         return $next($request);
     }
 }

@@ -22,7 +22,7 @@ class GetDoctorAvailableSlotsController extends Controller
                 throw new \Exception(trans('messages.appointment.department_required'), Response::HTTP_BAD_REQUEST);
             }
             
-            $date = $request->query('date', Carbon::today()->format('Y-m-d'));
+            $date = $request->query('date');
             
             $availableSlots = $this->appointmentService->getDoctorAvailableSlots((int) $doctorId,$date,$departmentId);
             

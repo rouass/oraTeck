@@ -22,26 +22,11 @@ class AssistantDocumentDownloadController
         try {
             $documentData = $this->assistantService->generateDocumentDownload($assistantId, $documentType);
 
-            return ApiResponseClass::sendResponse(
-                $documentData,
-                trans('messages.admin.document_url_generated'),
-                Response::HTTP_OK,
-                true
-            );
+            return ApiResponseClass::sendResponse($documentData,trans('messages.admin.document_url_generated'),Response::HTTP_OK,true);
         } catch (ModelNotFoundException $e) {
-            return ApiResponseClass::sendResponse(
-                null,
-                trans('messages.admin.assistant_not_found'),
-                Response::HTTP_NOT_FOUND,
-                false
-            );
+            return ApiResponseClass::sendResponse(null,trans('messages.admin.assistant_not_found'),Response::HTTP_NOT_FOUND,false);
         } catch (\InvalidArgumentException $e) {
-            return ApiResponseClass::sendResponse(
-                null,
-                $e->getMessage(),
-                Response::HTTP_BAD_REQUEST,
-                false
-            );
+            return ApiResponseClass::sendResponse(null,$e->getMessage(),Response::HTTP_BAD_REQUEST,false);
         } catch (\Exception $e) {
             return ApiResponseClass::throwError($e, trans('messages.admin.error_occurred'));
         }
