@@ -23,7 +23,7 @@ class DoctorCreateRequest extends BaseRequest
         return [
             'first_name'        => 'required|string',
             'last_name'         => 'required|string',
-            'email'             => 'required|email|unique:users,email',
+            'email'             => 'required|email',
             'date_of_birth'     => "required|integer|min:{$minAge}|max:{$maxAge}",
             'phone_number'      => 'required|string',
             'speciality'        => 'required|string',
