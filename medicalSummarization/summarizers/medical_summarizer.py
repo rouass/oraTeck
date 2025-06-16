@@ -58,6 +58,8 @@ class MedicalSummarizer:
         except Exception as e:
             return self._rule_based_summary(text, max_length)
 
+            
+
     def _minimal_preprocess(self, text: str) -> str:
         text = re.sub(r'\s+', ' ', text).strip()
         

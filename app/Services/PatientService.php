@@ -9,6 +9,8 @@ use App\Models\MedicalRecord;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use Exception;
+use App\Mail\PatientAccessKeyMail;
+use Illuminate\Support\Facades\Mail;
 
 class PatientService
 {
@@ -25,43 +27,46 @@ class PatientService
     }
 
     public function createPatient(string $first_name, string $last_name, string $email, string $date_of_birth, string $phone_number, ?string $gender, ?string $blood_group, ?string $emergency_contact_name, ?string $emergency_contact_phone, int $hospital_id, int $department_id, ?int $assistant_id, ?string $cin = null): Patient {
-        try {
-            DB::beginTransaction();
-            
-            $patient = $this->patientRepository->create([
-                'first_name' => $first_name,
-                'last_name' => $last_name,
-                'email' => $email,
-                'date_of_birth' => $date_of_birth,
-                'phone_number' => $phone_number,
-                'gender' => $gender,
-                'blood_group' => $blood_group,
-                'emergency_contact_name' => $emergency_contact_name,
-                'emergency_contact_phone' => $emergency_contact_phone,
-                'cin' => $cin,
-            ]);
-            
-            $this->patientRepository->registerToHospital($patient->id, $hospital_id);
-            
-            $this->departmentPatientRepository->registerPatientToDepartment($patient->id, $department_id);
-            
-            $medicalRecord = $this->patientRepository->createMedicalRecord(
-                $patient->id,
-                $hospital_id,
-                $assistant_id,
-                'Inscription initiale'
-            );
-            
-            $patient = $this->patientRepository->updatePatientMedicalRecordId($patient->id, $medicalRecord->id);
-           
-            DB::commit();
-            
-            return $this->patientRepository->getUserMedicalRecordAndAllergies($patient->id);
-        } catch (Exception $e) {
-            DB::rollBack();
-            throw $e;
-        }
+    try {
+        DB::beginTransaction();
+        
+        $patient = $this->patientRepository->create([
+            'first_name' => $first_name,
+            'last_name' => $last_name,
+            'email' => $email,
+            'date_of_birth' => $date_of_birth,
+            'phone_number' => $phone_number,
+            'gender' => $gender,
+            'blood_group' => $blood_group,
+            'emergency_contact_name' => $emergency_contact_name,
+            'emergency_contact_phone' => $emergency_contact_phone,
+            'cin' => $cin,
+        ]);
+        
+        $this->patientRepository->registerToHospital($patient->id, $hospital_id);
+        
+        $this->departmentPatientRepository->registerPatientToDepartment($patient->id, $department_id);
+        
+        $medicalRecord = $this->patientRepository->createMedicalRecord(
+            $patient->id,
+            $hospital_id,
+            $assistant_id,
+            'Inscription initiale'
+        );
+        
+        $patient = $this->patientRepository->updatePatientMedicalRecordId($patient->id, $medicalRecord->id);
+        
+        $accessKey = $patient->generateAccessKey();
+        
+        Mail::to($email)->send(new PatientAccessKeyMail($patient, $accessKey));
+        DB::commit();
+        
+        return $this->patientRepository->getUserMedicalRecordAndAllergies($patient->id);
+    } catch (Exception $e) {
+        DB::rollBack();
+        throw $e;
     }
+}
     
     public function updatePassword(int $patientId, string $newPassword): bool
     {
