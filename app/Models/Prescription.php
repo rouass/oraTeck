@@ -5,11 +5,45 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use DateTimeInterface;
 use App\Services\ReminderService;
+use Carbon\Carbon;
+use Illuminate\Support\Str;
 
 class Prescription extends Model
 {
-    protected $fillable = ['instructions', 'start_date',  'patient_id','doctor_id'];
+    protected $fillable = ['instructions',
+     'start_date',  'patient_id','doctor_id',
+        'verification_code', 'verification_hash', 'signed_at', 
+        'doctor_signature', 'status', 'email_history', 'pdf_path'
+    ];
+    protected $casts = [
+        'email_history' => 'array', // This will automatically handle JSON encoding/decoding
+    ];
+public function generateVerificationCode(): string
+    {
+        $code = Str::random(32);
+        $this->verification_code = $code;
+        $this->verification_hash = hash('sha256', $code . $this->id . config('app.key'));
+        $this->save();
+        return $code;
+    }
 
+    public function verifyCode(string $code): bool
+    {
+        return hash('sha256', $code . $this->id . config('app.key')) === $this->verification_hash;
+    }
+
+    public function signPrescription(string $signature): bool
+    {
+        $this->doctor_signature = $signature;
+        $this->signed_at = Carbon::now();
+        $this->status = 'signed';
+        return $this->save();
+    }
+
+    public function isVerified(): bool
+    {
+        return !is_null($this->signed_at) && !is_null($this->doctor_signature);
+    }
     public function patient()
     {
         return $this->belongsTo(Patient::class);
@@ -24,6 +58,11 @@ class Prescription extends Model
     {
         return $this->belongsToMany(Medication::class, 'medication_prescriptions')
             ->withPivot('dosage', 'frequency', 'duration');
+    }
+
+    public function doctor()
+    {
+        return $this->belongsTo(Doctor::class);
     }
 
     public function reminders()

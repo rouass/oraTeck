@@ -43,6 +43,7 @@ class AdminSeeder extends Seeder
         $timestamp = Carbon::now()->timestamp;
 
         try {
+            DB::Transaction();
             $user = User::create([
                 'first_name' => config('constants.admin_first_name'),
                 'last_name' => config('constants.admin_last_name'),
@@ -62,9 +63,11 @@ class AdminSeeder extends Seeder
                 'updated_at' => $timestamp,
                 'deleted_at' => NULL,
             ]);
+            DB::Commit();
 
             $this->command->info(trans('messages.admin_created'));
         } catch (\Exception $e) {
+            DB::Rollback();
             $this->command->error(trans('messages.admin_creation_failed') .  $e->getMessage());
         }
     }
